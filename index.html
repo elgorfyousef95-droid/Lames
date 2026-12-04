@@ -670,6 +670,34 @@ body.lames-light .header-search{background:#f6eeeb;border-color:#6f4a4a33}
 body.lames-light .header-search input{color:#2a2022}
 body.lames-light .tool-output{background:#fff;color:#2a2022}
 
+
+/* Final intro visibility + reliable first-screen layout */
+#intro{background:#10070f;isolation:isolate}
+#intro .intro-backdrop{z-index:0!important;inset:0!important;background-image:url('./Screenshot_٢٠٢٦١٢٠٣_١٢٣٣٤٥_WhatsApp.jpg')!important;background-position:center center!important;background-size:cover!important;filter:saturate(1.04) contrast(1.04)!important}
+#intro .intro-backdrop:after{background:linear-gradient(90deg,#10070f70 0%,#10070f24 48%,#10070f66 100%),linear-gradient(0deg,#10070f88 0%,#10070f18 42%,#10070f30 100%)!important}
+#intro .intro-grain{z-index:1!important}
+#intro .intro-vignette{z-index:1!important;background:radial-gradient(ellipse at center,transparent 28%,#09030855 100%)!important}
+#intro .intro-light,#intro .intro-orbit,#intro .intro-stars{z-index:2!important}
+#intro .intro-content{z-index:3!important;width:min(900px,94vw)!important;padding:clamp(16px,3.5vh,38px) clamp(16px,4vw,44px)!important;border:1px solid #ffe4ef35;border-radius:28px;background:linear-gradient(135deg,#160a13a8,#160a1366);backdrop-filter:blur(5px);box-shadow:0 24px 90px #0005}
+#intro .intro-title{font-size:clamp(66px,14vw,150px)!important;margin:clamp(8px,2vh,20px) 0!important}
+#intro .intro-verse{font-size:clamp(14px,2.2vw,22px)!important;line-height:1.85!important}
+#intro .intro-dedication{margin-top:clamp(10px,2vh,20px)!important}
+#intro .intro-rule{margin:clamp(12px,2vh,22px) auto!important}
+@media(max-width:600px){
+ #intro:after{inset:9px!important}
+ #intro .intro-content{width:calc(100% - 28px)!important;padding:18px 14px!important;border-radius:21px}
+ #intro .intro-title{font-size:clamp(62px,19vw,104px)!important}
+ #intro .intro-verse{font-size:14px!important;line-height:1.8!important}
+ #intro .intro-enter{min-width:165px;padding:12px 25px!important}
+}
+@media(max-height:650px){
+ #intro .intro-content{padding:12px 16px!important}
+ #intro .intro-title{font-size:clamp(54px,11vh,90px)!important;margin:5px 0!important}
+ #intro .intro-verse{font-size:14px!important;line-height:1.55!important}
+ #intro .intro-rule{margin:8px auto!important}
+ #intro .intro-dedication{margin-top:6px!important}
+ #intro .intro-content>div:last-child{margin-top:12px!important}
+}
 </style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
 <div class="intro-backdrop"></div><div class="intro-grain"></div><div class="intro-vignette"></div>
 <div class="intro-light one"></div><div class="intro-light two"></div><div class="intro-orbit"></div><div class="intro-stars"></div>
@@ -679,7 +707,29 @@ body.lames-light .tool-output{background:#fff;color:#2a2022}
 <p class="intro-verse"><span>في كل حكاية جميلة بداية تستحق أن تُروى</span><br><span>وفي كل رسالة مساحة لقلب يقول اللي جواه</span><br><span>صور وذكريات وقصائد ومحادثات في عالم واحد</span><br><span>أهلًا بك في لميس… حكايتك تبدأ من هنا</span></p>
 <div class="intro-rule"></div><div class="intro-dedication">مشهد أول… وحكاية لسه بتبدأ</div>
 <div style="margin-top:30px"><button class="intro-enter" id="enterSite">ابدأ الحكاية</button></div>
-</div></div><div id="particles"></div>
+</div></div>
+<script>
+(function(){
+  var done=false;
+  function leaveIntro(){
+    if(done)return;
+    var intro=document.getElementById('intro');
+    if(!intro){document.body.classList.remove('intro-active');done=true;return;}
+    done=true;
+    intro.classList.add('leaving');
+    document.body.classList.remove('intro-active');
+    window.setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},900);
+  }
+  var start=function(){
+    var button=document.getElementById('enterSite');
+    if(button)button.addEventListener('click',leaveIntro,{once:true});
+    window.setTimeout(leaveIntro,6500);
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
+})();
+</script>
+<div id="particles"></div>
 <header class="app-header"><button class="menu-trigger" id="menu" aria-label="فتح القائمة"><span></span><span></span><span></span></button><a class="brand" href="#home" data-page="home">LAMES <b>✦</b></a><div class="header-search"><span>⌕</span><input id="globalSearch" placeholder="ابحث عن صفحة أو خاصية..." autocomplete="off"><div id="globalSearchResults" hidden></div></div><div class="head-actions"><button class="header-action" id="theme" aria-label="تغيير المظهر">◐</button><button class="header-action" data-page="chat">المراسلة</button><button class="profile-chip" data-page="chat"><span class="profile-dot"></span><span>حسابي</span></button></div></header>
 <aside class="app-sidebar" id="appSidebar"><div class="sidebar-brand"><span class="sidebar-mark">L</span><div><strong>مساحة لميس</strong><small>عالمك الخاص</small></div></div><div class="sidebar-scroll"><div class="nav-caption">المساحة الرئيسية</div><nav id="nav" class="side-nav"><button data-page="home" class="active"><i>⌂</i>الرئيسية</button><button data-page="categories"><i>◇</i>المشاعر والتصنيفات</button><button data-page="poems"><i>▤</i>مكتبة القصائد</button><button data-page="studio"><i>✎</i>استوديو الكتابة</button><button data-page="memories"><i>▧</i>دفتر الذكريات</button><button data-page="dates"><i>◷</i>المواعيد والعدادات</button><button data-page="gallery"><i>▦</i>معرض الخلفيات</button><button data-page="gifts"><i>◇</i>استوديو الإهداءات</button><button data-page="diary"><i>▥</i>اليوميات</button><button data-page="chat"><i>◉</i>المراسلة الخاصة</button><button data-page="tools"><i>⌘</i>مكتبة الخصائص</button></nav><div class="nav-caption">مكتبة الخصائص — 64 أداة</div><div id="toolNav"></div><div class="nav-caption">إدارة المساحة</div><nav class="side-nav"><button data-page="about"><i>ⓘ</i>عن لميس والخصوصية</button></nav></div><div class="sidebar-footer"><span class="online-dot"></span> مساحة خاصة وآمنة <small>نسخة LAMES الجديدة</small></div></aside><div class="sidebar-scrim" id="sidebarScrim"></div>
 <main>
