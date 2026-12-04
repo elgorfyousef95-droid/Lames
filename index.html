@@ -527,6 +527,136 @@ footer{background:#08080b;border-color:#ffffff18;color:#bfb0a8}
  .chat-auth{grid-template-columns:1fr}.auth-visual{min-height:190px}
 }
 
+
+/* LAMES 2027 — complete private-world application system */
+:root{--ink:#f7efe8;--muted:#b8a9a2;--bg:#09090e;--panel:#14131a;--panel2:#1c1921;--line:#ffffff19;--rose:#d7a3a0;--wine:#75404d;--gold:#e8cdb0;--sidebar:286px;--header:74px}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:Cairo,"Noto Sans Arabic",system-ui,sans-serif;margin:0}
+.app-header{position:fixed;z-index:120;inset:0 0 auto 0;height:var(--header);display:flex;align-items:center;gap:22px;padding:0 30px 0 calc(var(--sidebar) + 28px);background:#0c0b10ed;border-bottom:1px solid var(--line);backdrop-filter:blur(20px)}
+.app-header .brand{font-size:22px;letter-spacing:3px;color:#f6e8df;text-decoration:none;white-space:nowrap}
+.app-header .brand b{color:var(--rose)}
+.menu-trigger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:#ffffff08;align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu-trigger span{width:17px;height:1.5px;background:#f2d9ce}
+.header-search{position:relative;flex:1;max-width:560px;margin-inline:auto;display:flex;align-items:center;gap:10px;padding:0 15px;height:43px;border:1px solid var(--line);border-radius:11px;background:#ffffff08;color:#cdb9b0}
+.header-search input{width:100%;border:0;outline:0;background:transparent;color:white;font:inherit;font-size:13px}
+#globalSearchResults{position:absolute;top:50px;right:0;left:0;background:#17151c;border:1px solid var(--line);border-radius:12px;padding:7px;box-shadow:0 20px 55px #000a;max-height:55vh;overflow:auto}
+#globalSearchResults button{display:block;width:100%;text-align:right;padding:11px;border:0;border-radius:8px;background:transparent;color:#eee;font:inherit}
+#globalSearchResults button:hover{background:#ffffff12}
+.head-actions{display:flex;align-items:center;gap:9px}
+.header-action,.profile-chip{border:1px solid var(--line);border-radius:10px;background:#ffffff08;color:#eadbd2;padding:10px 13px;font:inherit;font-size:12px;white-space:nowrap}
+.profile-chip{display:flex;gap:8px;align-items:center}.profile-dot,.online-dot{width:8px;height:8px;border-radius:50%;background:#85bd9c;box-shadow:0 0 13px #85bd9c77}
+.app-sidebar{position:fixed;z-index:130;top:0;bottom:0;right:0;width:var(--sidebar);padding:18px 14px;background:#100f15;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.sidebar-brand{height:70px;display:flex;align-items:center;gap:12px;padding:0 12px;border-bottom:1px solid var(--line);margin-bottom:15px}
+.sidebar-mark{width:42px;height:42px;display:grid;place-items:center;border:1px solid #d7a3a066;border-radius:13px;color:#f2d4c6;background:linear-gradient(145deg,#75404d,#21151d);font-family:Georgia,serif;font-size:24px}
+.sidebar-brand strong{display:block;font-size:14px}.sidebar-brand small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.sidebar-scroll{overflow:auto;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#ffffff24 transparent}
+.nav-caption{padding:15px 12px 8px;color:#9e8987;font-size:10px;font-weight:800;letter-spacing:1.4px}
+.side-nav{display:grid;gap:3px}
+.side-nav button,.tool-nav-button{width:100%;display:flex;align-items:center;gap:12px;text-align:right;padding:10px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#cbbdb6;font:inherit;font-size:12px;cursor:pointer}
+.side-nav button i{font-style:normal;width:19px;color:#d7a3a0;text-align:center;font-size:16px}
+.side-nav button:hover,.side-nav button.active,.tool-nav-button:hover,.tool-nav-button.active{background:linear-gradient(90deg,#a66c741e,#ffffff05);border-color:#d7a3a027;color:#fff}
+.tool-nav-button{font-size:11px;padding:8px 12px}.tool-nav-button span{color:#d7a3a0;font-size:9px;width:17px}
+.sidebar-footer{padding:15px 12px 6px;border-top:1px solid var(--line);font-size:11px;color:#cdbdb5}
+.sidebar-footer small{display:block;color:#7f7474;margin:7px 0 0 18px;font-size:9px}
+.sidebar-scrim{display:none}
+main{margin-right:var(--sidebar);padding-top:var(--header);min-height:100vh}
+.page{display:none;min-height:calc(100vh - var(--header));padding:48px clamp(20px,4vw,62px) 90px;background:#0d0c12;position:relative;isolation:isolate}
+.page.active{display:block}
+.page:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 85% 0%,#9c5d6917,transparent 44%),radial-gradient(ellipse at 0% 90%,#b68c6c0a,transparent 40%);pointer-events:none}
+#home{padding:0;background:#09090e}
+#home .hero{min-height:590px;height:min(76vh,820px);display:flex;align-items:center;padding:clamp(25px,5vw,74px);background-image:linear-gradient(90deg,#08080b0b 0%,#08080b45 38%,#08080bd9 100%),linear-gradient(0deg,#08080b99,transparent 45%),url('./Screenshot_٢٠٢٦١٢٠٣_١٢٣٣٤٥_WhatsApp.jpg');background-size:cover;background-position:center 44%;border-bottom:1px solid #e8cdb02b}
+#home .hero-inner{width:min(660px,100%);margin-right:0;margin-left:auto;padding:clamp(25px,4vw,48px);text-align:right;background:linear-gradient(135deg,#100d12d9,#100d1288);border:1px solid #e8cdb033;border-radius:18px;backdrop-filter:blur(8px);box-shadow:0 30px 100px #0009}
+#home .hero h1{font-size:clamp(70px,9vw,126px);line-height:1.1;margin:10px 0;color:#f8e9df;background:linear-gradient(130deg,#fff5e9,#d9a69a 65%,#9d6670);background-clip:text;-webkit-text-fill-color:transparent}
+#home .hero p{font-size:clamp(14px,1.4vw,18px);line-height:2.1;color:#eadbd4;max-width:570px}
+#home .hero .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start}
+#home .featured-poems-wrap,#home>section:not(.hero){padding:48px clamp(20px,4vw,62px)}
+.home-dashboard{padding:36px clamp(20px,4vw,62px) 54px}
+.home-welcome{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.home-welcome h2{font-size:clamp(22px,3vw,32px);margin:0 0 8px}.home-welcome p{margin:0;color:var(--muted);font-size:13px}
+.home-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 34px}
+.home-stat{padding:18px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(140deg,#1a171f,#100f14)}
+.home-stat strong{display:block;font-size:25px;color:#e8cdb0}.home-stat span{font-size:11px;color:#bcaea7}
+.home-shortcuts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.home-shortcut{min-height:130px;text-align:right;padding:19px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(145deg,#211a22,#111016);color:var(--ink);cursor:pointer}
+.home-shortcut b{display:block;color:#e8b9aa;font-size:14px;margin:12px 0 6px}.home-shortcut small{color:#b9aaa3;line-height:1.8}
+.home-shortcut:hover{border-color:#d7a3a066;transform:translateY(-2px)}
+.page .head{max-width:900px;margin:0 auto 28px;text-align:right}
+.page .head h2{font-size:clamp(25px,3vw,38px);margin:9px 0;color:#f3e6dc}
+.page .head p{color:#bcaea7;line-height:1.9;font-size:13px}
+.kicker,.eyebrow{font-size:10px;letter-spacing:2.4px;color:#d6a99b}
+.primary{background:linear-gradient(120deg,#a56a72,#70404d);border:1px solid #d7a3a055;border-radius:9px;padding:12px 18px;color:white;font-weight:800}
+.secondary,.mini,.chip{border-radius:9px}
+.card,.formbox{background:linear-gradient(145deg,#1b1820,#111016);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 45px #0005}
+.card-body{padding:22px}.card h3{color:#e7b9aa}.card p{color:#c6b9b2;line-height:1.9}
+.formbox{max-width:950px;margin:auto;padding:clamp(18px,3vw,30px)}
+.field input,.field textarea,.field select,.toolbar input{background:#0b0a0f!important;border:1px solid #ffffff24!important;border-radius:9px!important;color:#f8eee7!important}
+.field label{color:#e1b8a7}
+.poem,.featured-poem{background:#17131b;border:1px solid #d7a3a02b;border-radius:15px}
+.page .grid{gap:14px}
+.page .result{white-space:pre-wrap}
+.tool-page{padding-top:42px}
+.tool-page .tool-topline{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:18px}
+.tool-page .tool-breadcrumb{font-size:10px;color:#a99491}
+.tool-page .tool-heading{max-width:800px;margin-bottom:26px}
+.tool-page .tool-heading h2{font-size:clamp(27px,3.6vw,42px);margin:10px 0;color:#f5e5dc}
+.tool-page .tool-heading p{color:#bdaea8;line-height:1.9;font-size:13px}
+.tool-workspace{max-width:920px;border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#19161f,#100f14);padding:clamp(18px,3vw,32px);box-shadow:0 24px 75px #0006}
+.tool-workspace textarea,.tool-workspace input,.tool-workspace select{width:100%;padding:13px 14px;border-radius:9px;border:1px solid #ffffff22;background:#0b0a0f;color:#f7eee8;font:inherit;font-size:13px;outline:0}
+.tool-workspace textarea{min-height:175px;resize:vertical;line-height:1.9}
+.tool-workspace label{display:block;font-size:12px;color:#d9b5a8;margin:0 0 9px}
+.tool-controls{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:14px}
+.tool-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+.tool-output{display:none;margin-top:20px;padding:20px;border:1px solid #d7a3a033;border-radius:12px;background:#0c0b10;white-space:pre-wrap;line-height:2;color:#f4e7df;overflow-wrap:anywhere}
+.tool-output.show{display:block}
+.tool-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.tool-library-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-height:150px;text-align:right;padding:17px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#1c1921,#100f15);color:#f5e9e2;cursor:pointer}
+.tool-library-card:hover{border-color:#d7a3a077;transform:translateY(-2px)}
+.tool-library-card .tool-index{font-size:10px;color:#d8a69d;letter-spacing:1.5px}
+.tool-library-card strong{font-size:14px}.tool-library-card small{font-size:11px;color:#b9aaa4;line-height:1.8}
+.tool-filter-row{display:flex;gap:7px;flex-wrap:wrap;margin:20px 0}
+.tool-filter-row button{border:1px solid var(--line);background:#17151b;color:#d6c5bd;border-radius:30px;padding:8px 13px;font:inherit;font-size:11px}
+.tool-filter-row button.active{background:#74424c;border-color:#d7a3a0;color:white}
+#toolNav{display:grid;gap:1px}
+#toolNav .tool-nav-button{padding:7px 12px}
+.mobile-dock{display:none}
+#intro{background:#07060a!important}
+#intro .intro-backdrop{background-image:url('./Screenshot_٢٠٢٦١٢٠٣_١٢٣٣٤٥_WhatsApp.jpg')!important;background-position:center center!important;background-size:cover!important;filter:none!important}
+#intro .intro-content{background:linear-gradient(180deg,#08060b30,transparent 25%,#08060b40 65%,#08060bbd)!important}
+#intro .intro-title{font-size:clamp(65px,12vw,124px)!important}
+#intro .intro-verse{text-shadow:0 2px 18px #000!important}
+#intro .intro-enter{background:linear-gradient(120deg,#e8cdb0,#c28f84)!important;color:#26171b!important}
+#gallery .gallery-item{border-radius:13px;overflow:hidden}
+#chat{padding:35px clamp(12px,2vw,28px) 80px}
+footer{margin-right:var(--sidebar);padding:30px;background:#09090d;border-top:1px solid var(--line)}
+@media(max-width:1150px){:root{--sidebar:250px}.app-header{padding-right:20px;gap:13px}.tool-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:820px){
+ :root{--header:62px;--sidebar:0px}
+ .app-header{padding:0 12px;gap:10px}.menu-trigger{display:flex;flex:0 0 auto}.app-header .brand{font-size:18px}
+ .header-search{height:39px;padding:0 10px}.header-search input{font-size:11px}
+ .head-actions{gap:5px}.header-action{padding:8px;font-size:10px}.profile-chip{display:none}
+ .app-sidebar{width:min(310px,86vw);right:0;transform:translateX(105%);transition:transform .25s ease;box-shadow:-25px 0 70px #0009}
+ body.sidebar-open .app-sidebar{transform:translateX(0)}
+ .sidebar-scrim{position:fixed;z-index:125;inset:0;background:#0009;backdrop-filter:blur(3px)}body.sidebar-open .sidebar-scrim{display:block}
+ main{margin:0;padding-top:var(--header);padding-bottom:76px}
+ .page{padding:35px 15px 70px;min-height:calc(100vh - var(--header))}
+ #home .hero{min-height:550px;height:calc(78svh - 62px);background-position:58% center;padding:18px}
+ #home .hero-inner{width:100%;margin:0 auto;padding:22px 18px}
+ #home .hero h1{font-size:clamp(60px,18vw,90px)}
+ #home .hero p{font-size:13px}
+ .home-dashboard{padding:27px 15px 90px}.home-welcome{display:block}
+ .home-stats{grid-template-columns:repeat(2,1fr);gap:8px}.home-stat{padding:14px}
+ .home-shortcuts{grid-template-columns:repeat(2,1fr);gap:8px}
+ .tool-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .tool-library-card{padding:13px;min-height:145px}
+ .tool-controls{grid-template-columns:1fr}
+ .mobile-dock{position:fixed;z-index:115;bottom:0;right:0;left:0;height:68px;padding:5px 7px calc(5px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(5,1fr);background:#100f15f2;border-top:1px solid var(--line);backdrop-filter:blur(18px)}
+ .mobile-dock button{border:0;background:transparent;color:#a99b96;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+ .mobile-dock button i{font-style:normal;font-size:18px}.mobile-dock button small{font-size:9px}.mobile-dock button.active{color:#e7b6a9}
+ footer{margin:0;padding-bottom:85px}
+ #chat .chat-app{height:calc(100svh - 230px);min-height:540px}
+}
+@media(max-width:420px){.header-search{max-width:none}.app-header .brand{font-size:15px;letter-spacing:1px}.tool-library-grid{grid-template-columns:1fr}.home-shortcuts{grid-template-columns:1fr 1fr}}
+
 </style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
 <div class="intro-backdrop"></div><div class="intro-grain"></div><div class="intro-vignette"></div>
 <div class="intro-light one"></div><div class="intro-light two"></div><div class="intro-orbit"></div><div class="intro-stars"></div>
@@ -537,7 +667,8 @@ footer{background:#08080b;border-color:#ffffff18;color:#bfb0a8}
 <div class="intro-rule"></div><div class="intro-dedication">مشهد أول… وحكاية لسه بتبدأ</div>
 <div style="margin-top:30px"><button class="intro-enter" id="enterSite">ابدأ الحكاية</button></div>
 </div></div><div id="particles"></div>
-<header><a class="brand" href="#home" data-page="home">LAMES <b>♥</b></a><button class="icon-btn menu" id="menu">☰</button><nav id="nav"><button data-page="home" class="active">الرئيسية</button><button data-page="categories">التصنيفات</button><button data-page="poems">مكتبة القصائد</button><button data-page="studio">استوديو الرسائل</button><button data-page="letter">جواب حب</button><button data-page="memories">دفتر الذكريات</button><button data-page="dates">مواعيدنا</button><button data-page="gallery">معرض الخلفيات</button><button data-page="gifts">بطاقات الإهداء</button><button data-page="diary">يومياتي</button><button data-page="about">عن لميس</button><button data-page="chat" class="chat-nav">المراسلة</button></nav><div class="head-actions"><button class="icon-btn" id="theme" aria-label="تغيير المظهر">☾</button><button class="pill" id="dailyTop">رسالة اليوم</button><button class="pill chat-head-btn" data-go="chat">افتح المحادثات</button></div></header>
+<header class="app-header"><button class="menu-trigger" id="menu" aria-label="فتح القائمة"><span></span><span></span><span></span></button><a class="brand" href="#home" data-page="home">LAMES <b>✦</b></a><div class="header-search"><span>⌕</span><input id="globalSearch" placeholder="ابحث عن صفحة أو خاصية..." autocomplete="off"><div id="globalSearchResults" hidden></div></div><div class="head-actions"><button class="header-action" id="theme" aria-label="تغيير المظهر">◐</button><button class="header-action" data-page="chat">المراسلة</button><button class="profile-chip" data-page="chat"><span class="profile-dot"></span><span>حسابي</span></button></div></header>
+<aside class="app-sidebar" id="appSidebar"><div class="sidebar-brand"><span class="sidebar-mark">L</span><div><strong>مساحة لميس</strong><small>عالمك الخاص</small></div></div><div class="sidebar-scroll"><div class="nav-caption">المساحة الرئيسية</div><nav id="nav" class="side-nav"><button data-page="home" class="active"><i>⌂</i>الرئيسية</button><button data-page="categories"><i>◇</i>المشاعر والتصنيفات</button><button data-page="poems"><i>▤</i>مكتبة القصائد</button><button data-page="studio"><i>✎</i>استوديو الكتابة</button><button data-page="memories"><i>▧</i>دفتر الذكريات</button><button data-page="dates"><i>◷</i>المواعيد والعدادات</button><button data-page="gallery"><i>▦</i>معرض الخلفيات</button><button data-page="gifts"><i>◇</i>استوديو الإهداءات</button><button data-page="diary"><i>▥</i>اليوميات</button><button data-page="chat"><i>◉</i>المراسلة الخاصة</button><button data-page="tools"><i>⌘</i>مكتبة الخصائص</button></nav><div class="nav-caption">مكتبة الخصائص — 60 أداة</div><div id="toolNav"></div><div class="nav-caption">إدارة المساحة</div><nav class="side-nav"><button data-page="about"><i>ⓘ</i>عن لميس والخصوصية</button></nav></div><div class="sidebar-footer"><span class="online-dot"></span> مساحة خاصة وآمنة <small>نسخة LAMES الجديدة</small></div></aside><div class="sidebar-scrim" id="sidebarScrim"></div><div class="sidebar-scrim" id="sidebarScrim"></div>
 <main>
 <section class="page active" id="home" style="padding:0"><div class="hero"><div class="hero-inner"><div class="eyebrow">LAMES — YOUR PRIVATE WORLD</div><h1>لميس</h1><p>عالم متكامل للحكايات والمشاعر؛ قصائد ورسائل وصور وذكريات، ومعاه مساحة مراسلة خاصة تجمع الكلام اللي بينكم في مكان واحد.</p><div class="actions"><button class="primary" data-go="poems">ادخل مكتبة الحب</button><button class="secondary" data-go="studio">اكتب رسالة مخصوص</button><button class="secondary" data-go="gallery">شوف عالم الصور</button><button class="secondary" data-go="chat">ابدأ محادثة خاصة</button></div><div class="scroll">كل تفصيلة هنا معمولة علشان تحكي إحساس ♥</div></div></div><section class="featured-poems-wrap"><div class="head"><div class="kicker">WORDS FROM THE HEART</div><h2>قصائد لميس — بحجم الحكاية</h2><p>قصائد كاملة، واضحة، وكل واحدة فيها عشرين سطر من الإحساس.</p></div><div class="featured-poems-grid" id="featuredPoems"></div><div style="text-align:center;margin-top:28px"><button class="primary" data-go="poems">افتح مكتبة القصائد كاملة</button></div></section><div style="padding:55px 5vw"><div class="head"><div class="kicker">WELCOME TO LAMES</div><h2>عالم كامل… مش مجرد صفحة</h2><p>اختار من تجارب مختلفة، وكل تجربة ليها أدواتها وتفاصيلها.</p></div><div class="grid four"><div class="card card-body"><div class="stat">01</div><h3>قصائد بالمصري</h3><p>مكتبة وتصنيفات ومفضلة ونسخ ومشاركة.</p><button class="mini" data-go="poems">افتح المكتبة</button></div><div class="card card-body"><div class="stat">02</div><h3>استوديو الرسائل</h3><p>رسائل بالاسم والمزاج والتفاصيل اللي تختارها.</p><button class="mini" data-go="studio">ابدأ الكتابة</button></div><div class="card card-body"><div class="stat">03</div><h3>دفتر الذكريات</h3><p>احفظ لحظاتك وتواريخك على جهازك.</p><button class="mini" data-go="memories">افتح الدفتر</button></div><div class="card card-body"><div class="stat">04</div><h3>بطاقات الإهداء</h3><p>صمم بطاقة بكلامك وانسخها أو شاركها.</p><button class="mini" data-go="gifts">صمم بطاقة</button></div></div></div></section>
 <section class="page" id="categories"><div class="head"><div class="kicker">CHOOSE YOUR FEELING</div><h2>التصنيفات والمشاعر</h2><p>كل حالة وليها بابها… اختار اللي قريب من قلبك.</p></div><div class="grid"><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=850&q=85')"><div><h3>غرام وحب</h3><small>كلام دافي واعترافات</small><p><button class="mini" data-go="poems">اكتشف القصائد</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=850&q=85')"><div><h3>اشتياق وحنين</h3><small>لما المسافة تطول</small><p><button class="mini" data-go="poems">اكتشف القصائد</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=850&q=85')"><div><h3>عتاب ومصالحة</h3><small>كلام يرجع القلوب لبعض</small><p><button class="mini" data-go="studio">اكتب رسالة</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=850&q=85')"><div><h3>صباح ومساء</h3><small>رسائل لبداية اليوم ونهايته</small><p><button class="mini" data-go="studio">اكتب رسالة</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=850&q=85')"><div><h3>وعود واهتمام</h3><small>السند والأمان</small><p><button class="mini" data-go="poems">اكتشف القصائد</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=850&q=85')"><div><h3>ذكريات ولقاء</h3><small>أول مرة وأحلى لحظة</small><p><button class="mini" data-go="memories">سجل ذكرى</button></p></div></div></div></section>
@@ -599,7 +730,7 @@ footer{background:#08080b;border-color:#ffffff18;color:#bfb0a8}
   <div class="chat-modal" id="chatNewModal" hidden><div class="chat-modal-card"><button class="chat-modal-close" id="chatNewClose">×</button><div class="kicker">CREATE A PRIVATE CHAT</div><h3>محادثة جديدة</h3><div class="field"><label for="chatNewUser">اسم المستخدم</label><input id="chatNewUser" placeholder="اكتب اسم المستخدم بدون @"></div><div class="field"><label for="chatGroupTitle">اسم المجموعة (اختياري)</label><input id="chatGroupTitle" placeholder="اتركه فارغًا لمحادثة فردية"></div><p class="auth-note">لإنشاء مجموعة، اكتب أسماء المستخدمين مفصولة بفاصلة، واسم المجموعة.</p><button class="primary" id="chatCreateConversation">إنشاء وفتح المحادثة</button></div></div>
   <div class="chat-modal" id="chatProfileModal" hidden><div class="chat-modal-card"><button class="chat-modal-close" id="chatProfileClose">×</button><div class="kicker">YOUR LAMES IDENTITY</div><h3>تعديل ملفك</h3><div class="field"><label for="chatEditName">الاسم الظاهر</label><input id="chatEditName" maxlength="60"></div><div class="field"><label for="chatEditAbout">نبذة قصيرة</label><input id="chatEditAbout" maxlength="120"></div><button class="primary" id="chatSaveProfile">حفظ التعديلات</button></div></div>
 </section>
-</main><footer><div class="brand">LAMES <b>♥</b></div><p>لميس — كل حكاية حلوة تستاهل تتكتب.</p><button class="mini" data-go="about">عن لميس والخصوصية</button><p>صُنعت بكل حب — لميس</p></footer><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<section class="page" id="tools"><div class="head"><div class="kicker">LAMES FEATURE LIBRARY</div><h2>مكتبة لميس — أكثر من 60 خاصية</h2><p>كل أداة لها صفحة مستقلة ووظيفة محددة. استخدم البحث أو اختار القسم المناسب.</p></div><div class="tool-filter-row" id="toolFilters"></div><div class="tool-library-grid" id="toolLibraryGrid"></div></section><div id="featurePages"></div></main><footer><div class="brand">LAMES <b>♥</b></div><p>لميس — كل حكاية حلوة تستاهل تتكتب.</p><button class="mini" data-go="about">عن لميس والخصوصية</button><p>صُنعت بكل حب — لميس</p></footer><nav class="mobile-dock" id="mobileDock"><button data-page="home" class="active"><i>⌂</i><small>الرئيسية</small></button><button data-page="poems"><i>▤</i><small>القصائد</small></button><button data-page="tools"><i>⌘</i><small>الخصائص</small></button><button data-page="memories"><i>▧</i><small>الذكريات</small></button><button data-page="chat"><i>◉</i><small>المراسلة</small></button></nav><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
 <script>
 const poems=[
 {t:'إنت الحكاية',c:'غرام',p:'إنت الحكاية اللي نفسي أعيدها\nوإنت الضحكة اللي الدنيا بتهديها\nلو كل الناس سألت قلبي عليك\nيقول ده العمر كله… ومش هكفيها'},
@@ -679,6 +810,134 @@ document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','0'].includes(e.key)){e.preventDefault()}});
 go('home');renderPoems();renderFeaturedPoems();
+
+const lamesFeatures=[{"id":"love-letter","cat":"الكتابة","title":"كاتب رسالة حب","desc":"اكتب رسالة كاملة باسم الشخص وبالإحساس اللي تختاره.","mode":"write"},{"id":"apology","cat":"الكتابة","title":"رسالة اعتذار","desc":"صياغة اعتذار هادي وواضح من غير مبالغة.","mode":"write"},{"id":"morning-note","cat":"الكتابة","title":"رسالة صباحية","desc":"رسالة صباح مختلفة كل مرة.","mode":"random"},{"id":"night-note","cat":"الكتابة","title":"رسالة قبل النوم","desc":"كلمات هادية لنهاية اليوم.","mode":"random"},{"id":"longing-note","cat":"الكتابة","title":"رسالة اشتياق","desc":"حوّل الشوق لكلام مرتب.","mode":"write"},{"id":"birthday-note","cat":"الكتابة","title":"تهنئة عيد ميلاد","desc":"جهّز تهنئة بالاسم والتفاصيل.","mode":"write"},{"id":"anniversary-note","cat":"الكتابة","title":"رسالة ذكرى سنوية","desc":"اكتب رسالة لمناسبة خاصة.","mode":"write"},{"id":"promise-note","cat":"الكتابة","title":"رسالة وعد","desc":"اكتب وعدًا شخصيًا واحفظه.","mode":"save"},{"id":"compliment","cat":"الكتابة","title":"مولّد مجاملات","desc":"اختار مجاملة لطيفة عشوائية.","mode":"random"},{"id":"conversation-starter","cat":"الكتابة","title":"فاتح كلام","desc":"أسئلة تبدأ حوارًا جديدًا.","mode":"random"},{"id":"poem-maker","cat":"الكتابة","title":"مساعد القصيدة","desc":"حوّل فكرتك لمسودة شعرية قابلة للتعديل.","mode":"write"},{"id":"caption-maker","cat":"الكتابة","title":"كاتب وصف الصور","desc":"اكتب وصفًا مناسبًا لصورة أو ذكرى.","mode":"write"},{"id":"quote-maker","cat":"الكتابة","title":"صانع اقتباس","desc":"جهّز اقتباسًا قصيرًا من كلماتك.","mode":"write"},{"id":"text-cleaner","cat":"الكتابة","title":"تنظيف النص","desc":"احذف المسافات الزائدة والأسطر الفارغة.","mode":"clean"},{"id":"text-uppercase","cat":"الكتابة","title":"تحويل الحروف لكبيرة","desc":"تنسيق الحروف الإنجليزية الكبيرة.","mode":"upper"},{"id":"text-lowercase","cat":"الكتابة","title":"تحويل الحروف لصغيرة","desc":"تنسيق الحروف الإنجليزية الصغيرة.","mode":"lower"},{"id":"text-reverse","cat":"الكتابة","title":"عكس النص","desc":"اعكس ترتيب الحروف أو الجملة.","mode":"reverse"},{"id":"duplicate-lines","cat":"الكتابة","title":"حذف السطور المكررة","desc":"احتفظ بكل سطر مرة واحدة.","mode":"unique"},{"id":"word-counter","cat":"الكتابة","title":"عداد الكلمات","desc":"احسب الكلمات والحروف والجمل.","mode":"counter"},{"id":"reading-time","cat":"الكتابة","title":"وقت القراءة","desc":"قدّر وقت قراءة النص بالدقائق.","mode":"reading"},{"id":"private-notes","cat":"الذاكرة","title":"مفكرتي الخاصة","desc":"احفظ ملاحظاتك الشخصية في مكتبتك.","mode":"save"},{"id":"future-letter","cat":"الذاكرة","title":"رسالة للمستقبل","desc":"اكتب رسالة لنفسك بتاريخ مستقبلي.","mode":"save"},{"id":"gratitude-journal","cat":"الذاكرة","title":"دفتر الامتنان","desc":"سجّل ثلاثة أشياء ممتن لها.","mode":"save"},{"id":"mood-journal","cat":"الذاكرة","title":"متابعة الحالة","desc":"دوّن حالتك وملاحظاتك اليومية.","mode":"save"},{"id":"promise-vault","cat":"الذاكرة","title":"خزنة الوعود","desc":"احتفظ بالوعود والتعهدات المهمة.","mode":"save"},{"id":"wish-list","cat":"الذاكرة","title":"قائمة الأمنيات","desc":"اجمع الأمنيات والأهداف المشتركة.","mode":"save"},{"id":"memory-timeline","cat":"الذاكرة","title":"خط زمني للذكريات","desc":"سجّل محطة مهمة في الحكاية.","mode":"save"},{"id":"memory-search","cat":"الذاكرة","title":"البحث في ذكرياتي","desc":"ابحث في دفتر الذكريات والملاحظات.","mode":"search"},{"id":"daily-message","cat":"الذاكرة","title":"رسالة اليوم","desc":"اعرض رسالة عشوائية لليوم.","mode":"random"},{"id":"mood-picker","cat":"المشاعر","title":"اختيار الإحساس","desc":"اختار وصفًا لحالتك من قائمة مشاعر.","mode":"random"},{"id":"relationship-questions","cat":"المشاعر","title":"أسئلة نتعرف بيها","desc":"أسئلة لطيفة تفتح حوارًا أعمق.","mode":"random"},{"id":"date-ideas","cat":"المشاعر","title":"أفكار خروجات","desc":"اقتراحات بسيطة لموعد مختلف.","mode":"random"},{"id":"gift-ideas","cat":"المشاعر","title":"أفكار هدايا","desc":"أفكار هدايا حسب المناسبة.","mode":"random"},{"id":"compliment-game","cat":"المشاعر","title":"لعبة المجاملة","desc":"اسحب تحديًا لطيفًا بينكم.","mode":"random"},{"id":"love-language","cat":"المشاعر","title":"اكتشف طريقة التعبير","desc":"اختبار خفيف للتعبير عن الاهتمام.","mode":"quiz"},{"id":"relationship-checkin","cat":"المشاعر","title":"جلسة تفاهم","desc":"أسئلة مراجعة هادئة للعلاقة.","mode":"quiz"},{"id":"date-difference","cat":"المواعيد","title":"حاسبة فرق الأيام","desc":"احسب الفرق بين تاريخين.","mode":"date"},{"id":"anniversary-countdown","cat":"المواعيد","title":"عداد المناسبة","desc":"اعرف المتبقي على يوم مهم.","mode":"date"},{"id":"birthday-countdown","cat":"المواعيد","title":"عداد عيد الميلاد","desc":"احسب موعد عيد الميلاد القادم.","mode":"date"},{"id":"first-meeting","cat":"المواعيد","title":"من أول لقاء","desc":"احسب الأيام منذ تاريخ البداية.","mode":"date"},{"id":"monthly-reminder","cat":"المواعيد","title":"تذكير شهري","desc":"سجّل تذكيرًا بتاريخ تختاره.","mode":"save"},{"id":"event-planner","cat":"المواعيد","title":"منظم مناسبة","desc":"اكتب تفاصيل المناسبة وخطواتها.","mode":"save"},{"id":"gift-card","cat":"التصميم","title":"مصمم بطاقة إهداء","desc":"أنشئ نص بطاقة باسم الشخص.","mode":"card"},{"id":"quote-card","cat":"التصميم","title":"بطاقة اقتباس","desc":"حوّل اقتباسك لبطاقة قابلة للنسخ.","mode":"card"},{"id":"color-studio","cat":"التصميم","title":"استوديو الألوان","desc":"كوّن لوحة ألوان واحفظ أكوادها.","mode":"color"},{"id":"wallpaper-gallery","cat":"التصميم","title":"مكتبة الخلفيات","desc":"افتح معرض الخلفيات الأصلي.","mode":"gallery"},{"id":"photo-caption","cat":"التصميم","title":"عبارات للصور","desc":"اكتب عبارة قصيرة للصورة.","mode":"write"},{"id":"photo-preview","cat":"التصميم","title":"معاينة صورة","desc":"اعرض صورة من جهازك دون رفعها.","mode":"image"},{"id":"profile-bio","cat":"الحساب","title":"نبذة الملف الشخصي","desc":"جهّز نبذة قصيرة لحسابك.","mode":"write"},{"id":"account-card","cat":"الحساب","title":"بطاقة حسابي","desc":"اعرض بيانات الحساب بعد تسجيل الدخول.","mode":"account"},{"id":"privacy-center","cat":"الحساب","title":"مركز الخصوصية","desc":"راجع خيارات حفظ بياناتك وتسجيل الخروج.","mode":"privacy"},{"id":"private-chat","cat":"التواصل","title":"المراسلة الخاصة","desc":"افتح المحادثات الفردية والجماعية.","mode":"chat"},{"id":"message-vault","cat":"التواصل","title":"أرشيف الرسائل","desc":"احفظ نصوصًا مهمة للرجوع إليها.","mode":"save"},{"id":"voice-reader","cat":"التواصل","title":"قارئ النصوص الصوتي","desc":"استمع للنص عبر صوت الجهاز إن كان مدعومًا.","mode":"speech"},{"id":"speech-dictation","cat":"التواصل","title":"الإملاء الصوتي","desc":"حوّل كلامك إلى نص إذا دعم المتصفح ذلك.","mode":"dictation"},{"id":"copy-center","cat":"الأدوات","title":"مركز النسخ والمشاركة","desc":"انسخ النص أو شاركه من مكان واحد.","mode":"copy"},{"id":"focus-session","cat":"الأدوات","title":"جلسة تركيز","desc":"ابدأ جلسة كتابة هادئة مع عداد زمني.","mode":"timer"},{"id":"random-poem","cat":"الأدوات","title":"قصيدة عشوائية","desc":"افتح قصيدة مختلفة من المكتبة.","mode":"randomPoem"},{"id":"favorites-library","cat":"المكتبات","title":"مكتبة المفضلة","desc":"استعرض القصائد المحفوظة لديك.","mode":"favorites"},{"id":"poetry-library","cat":"المكتبات","title":"مكتبة القصائد الكاملة","desc":"ابحث وصنّف واحفظ القصائد.","mode":"poems"},{"id":"memories-library","cat":"المكتبات","title":"مكتبة الذكريات","desc":"افتح دفتر الذكريات المحفوظة.","mode":"memories"},{"id":"diary-library","cat":"المكتبات","title":"مكتبة اليوميات","desc":"افتح يومياتك الخاصة.","mode":"diary"},{"id":"gift-library","cat":"المكتبات","title":"مكتبة الإهداءات","desc":"صمم واحتفظ بنصوص الإهداءات.","mode":"gifts"},{"id":"gallery-library","cat":"المكتبات","title":"مكتبة الصور والخلفيات","desc":"تصفح الخلفيات واختيارات الصور.","mode":"gallery"}];
+const lamesToolStore=()=>{const v=store.get('tools');return Array.isArray(v)?v:[]};
+const lamesEsc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const featurePage=(f,i)=>'<section class="page tool-page" id="tool-'+f.id+'"><div class="tool-topline"><button class="mini" data-page="tools">← مكتبة الخصائص</button><span class="tool-breadcrumb">لميس / '+lamesEsc(f.cat)+' / '+lamesEsc(f.title)+'</span></div><div class="tool-heading"><div class="kicker">LAMES PERSONAL TOOL · '+String(i+1).padStart(2,'0')+'</div><h2>'+lamesEsc(f.title)+'</h2><p>'+lamesEsc(f.desc)+'</p></div><div class="tool-workspace">'+toolForm(f)+'</div><div class="tool-output" id="out-'+f.id+'"></div></section>';
+function toolForm(f){
+ let fields='';
+ if(f.mode==='date')fields='<div class="tool-controls"><div><label>التاريخ الأول</label><input type="date" id="a-'+f.id+'"></div><div><label>التاريخ الثاني أو الموعد</label><input type="date" id="b-'+f.id+'"></div></div><div><label>اسم المناسبة (اختياري)</label><input id="name-'+f.id+'" placeholder="اسم اليوم أو المناسبة"></div>';
+ else if(f.mode==='image')fields='<label>اختار صورة من جهازك</label><input type="file" id="file-'+f.id+'" accept="image/*"><div id="preview-'+f.id+'" class="tool-output"></div>';
+ else if(f.mode==='quiz')fields='<div class="tool-controls"><div><label>أكتر حاجة بتعبّر عنك</label><select id="a-'+f.id+'"><option>الكلام والتقدير</option><option>الوقت والاهتمام</option><option>المساعدة والأفعال</option><option>الهدايا واللفتات</option><option>القرب والاحتواء</option></select></div><div><label>إيه اللي يهمك وقت الخلاف؟</label><select id="b-'+f.id+'"><option>نتكلم بهدوء</option><option>مساحة ووقت</option><option>اعتذار واضح</option><option>حل عملي</option></select></div></div>';
+ else if(f.mode==='color')fields='<div class="tool-controls"><div><label>اللون الأساسي</label><input type="color" id="a-'+f.id+'" value="#9a5866"></div><div><label>اللون المساعد</label><input type="color" id="b-'+f.id+'" value="#e8cdb0"></div></div>';
+ else if(f.mode==='account'||f.mode==='privacy'||f.mode==='chat'||f.mode==='poems'||f.mode==='favorites'||f.mode==='memories'||f.mode==='diary'||f.mode==='gifts'||f.mode==='gallery')fields='<p style="color:#c6b8b1;line-height:2">افتح المساحة المرتبطة بالأداة من الزر التالي.</p>';
+ else if(f.mode==='timer')fields='<div class="tool-controls"><div><label>مدة الجلسة بالدقائق</label><input id="a-'+f.id+'" type="number" min="1" max="180" value="15"></div><div><label>عنوان الجلسة</label><input id="b-'+f.id+'" placeholder="وقت أكتب لنفسي"></div></div><div id="timer-'+f.id+'" class="tool-output"></div>';
+ else if(f.mode==='speech'||f.mode==='dictation')fields='<label>النص أو الكلام</label><textarea id="input-'+f.id+'" placeholder="اكتب هنا أو استخدم الميكروفون..."></textarea>';
+ else fields='<div class="tool-controls"><div><label>عنوان أو اسم (اختياري)</label><input id="name-'+f.id+'" placeholder="اكتب عنوانًا"></div><div><label>التصنيف</label><select id="kind-'+f.id+'"><option>'+lamesEsc(f.cat)+'</option><option>شخصي</option><option>ذكرى</option><option>رسالة</option><option>فكرة</option></select></div></div><label>اكتب أو الصق النص هنا</label><textarea id="input-'+f.id+'" placeholder="اكتب اللي في بالك..."></textarea>';
+ let actions='';
+ if(['poems','favorites','memories','diary','gifts','gallery','chat','account','privacy'].includes(f.mode))actions='<button class="primary" onclick="openFeatureDestination(\''+f.mode+'\')">افتح الصفحة</button>';
+ else if(f.mode==='speech')actions='<button class="primary" onclick="runFeature(\''+f.id+'\')">استمع للنص</button><button class="mini" onclick="stopFeatureSpeech()">إيقاف الصوت</button>';
+ else if(f.mode==='dictation')actions='<button class="primary" onclick="runFeature(\''+f.id+'\')">ابدأ الإملاء الصوتي</button><button class="mini" onclick="stopFeatureDictation()">إيقاف</button>';
+ else if(f.mode==='image')actions='<button class="mini" onclick="clearFeatureImage(\''+f.id+'\')">مسح الصورة</button>';
+ else if(f.mode==='timer')actions='<button class="primary" onclick="runFeature(\''+f.id+'\')">ابدأ الجلسة</button><button class="mini" onclick="stopFeatureTimer()">إيقاف</button>';
+ else actions='<button class="primary" onclick="runFeature(\''+f.id+'\')">'+(f.mode==='save'?'احفظ في مكتبتي':f.mode==='random'||f.mode==='randomPoem'?'اعرض اقتراحًا':f.mode==='date'?'احسب النتيجة':f.mode==='color'?'كوّن لوحة الألوان':f.mode==='copy'?'انسخ وشارك':f.mode==='card'?'صمم البطاقة':'نفّذ الأداة')+'</button><button class="mini" onclick="copyFeatureOutput(\''+f.id+'\')">نسخ النتيجة</button>';
+ return fields+'<div class="tool-actions">'+actions+'</div>';
+}
+document.getElementById('featurePages').innerHTML=lamesFeatures.map(featurePage).join('');
+const toolNav=document.getElementById('toolNav');
+toolNav.innerHTML=lamesFeatures.map((f,i)=>'<button class="tool-nav-button" data-page="tool-'+f.id+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+lamesEsc(f.title)+'</button>').join('');
+const toolFilters=['الكل',...new Set(lamesFeatures.map(f=>f.cat))];
+document.getElementById('toolFilters').innerHTML=toolFilters.map((v,i)=>'<button class="'+(i===0?'active':'')+'" data-tool-filter="'+lamesEsc(v)+'">'+lamesEsc(v)+'</button>').join('');
+function renderToolLibrary(filter='الكل',query=''){
+ const list=lamesFeatures.filter(f=>(filter==='الكل'||f.cat===filter)&&(f.title+' '+f.desc+' '+f.cat).toLowerCase().includes(query.toLowerCase()));
+ document.getElementById('toolLibraryGrid').innerHTML=list.map(f=>{const i=lamesFeatures.indexOf(f);return '<button class="tool-library-card" data-page="tool-'+f.id+'"><span class="tool-index">FEATURE '+String(i+1).padStart(2,'0')+' / '+lamesEsc(f.cat)+'</span><strong>'+lamesEsc(f.title)+'</strong><small>'+lamesEsc(f.desc)+'</small></button>'}).join('')||'<p>مفيش أدوات مطابقة للبحث.</p>';
+}
+renderToolLibrary();
+document.getElementById('toolFilters').addEventListener('click',e=>{const b=e.target.closest('[data-tool-filter]');if(!b)return;document.querySelectorAll('[data-tool-filter]').forEach(x=>x.classList.toggle('active',x===b));renderToolLibrary(b.dataset.toolFilter,document.getElementById('globalSearch').value)});
+document.getElementById('globalSearch').addEventListener('input',e=>{
+ const q=e.target.value.trim();const matches=lamesFeatures.filter(f=>(f.title+' '+f.desc+' '+f.cat).toLowerCase().includes(q.toLowerCase())).slice(0,8);
+ const box=document.getElementById('globalSearchResults');box.innerHTML=q?matches.map(f=>'<button data-page="tool-'+f.id+'">'+lamesEsc(f.title)+' <small style="color:#a99">— '+lamesEsc(f.cat)+'</small></button>').join(''):'';
+ box.hidden=!q||!matches.length;
+ if(document.getElementById('tools').classList.contains('active'))renderToolLibrary('الكل',q);
+});
+document.addEventListener('click',e=>{if(!e.target.closest('.header-search'))document.getElementById('globalSearchResults').hidden=true});
+document.getElementById('sidebarScrim').onclick=()=>document.body.classList.remove('sidebar-open');
+document.getElementById('menu').onclick=()=>document.body.classList.toggle('sidebar-open');
+document.getElementById('theme').onclick=()=>{document.body.classList.toggle('lames-light');toast(document.body.classList.contains('lames-light')?'تم تفعيل المظهر الفاتح':'تم تفعيل المظهر الداكن')};
+const randomSets={
+ 'morning-note':['صباحك هدوء يشبه قلبك، وفرحة صغيرة تكبر مع كل ساعة.','صباح الخير لحد وجوده بيخلّي اليوم أخف وأجمل.','أتمنى يومك يبتدي بابتسامة وينتهي بحاجة تفرح قلبك.'],
+ 'night-note':['تصبح على راحة بال، وعلى حلم حلو يستاهل تصحى عشانه.','قبل ما اليوم يخلص، حبيت أقولك إن وجودك فرق جميل.','ليلة هادية وقلب مطمّن وأحلام تشبهك.'],
+ 'compliment':['فيك تفصيلة بتخلّي الكلام معاك مريح.','طريقتك في الاهتمام بتسيب أثر حلو.','وجودك بيضيف هدوء للمكان.','ضحكتك من الحاجات اللي بتتفتكر.'],
+ 'conversation-starter':['إيه تفصيلة صغيرة بتفرّحك ومحدش بياخد باله منها؟','لو نقدر نعيد يوم واحد، تختار أنهي يوم؟','إيه حاجة نفسك نتعلمها أو نجربها سوا؟','إيه أكتر ذكرى بتحب تحكيها؟'],
+ 'date-ideas':['تمشية هادية وقت الغروب مع صور للذكرى.','قهوة في مكان جديد وتجربة حاجة أول مرة.','ليلة فيلم واختيار كل واحد لفيلم.','نزهة بسيطة مع قائمة أغاني مشتركة.'],
+ 'gift-ideas':['رسالة مكتوبة بخط اليد مع صورة مطبوعة.','كتاب صغير عليه إهداء شخصي.','صندوق ذكريات فيه تذاكر وصور.','هدية عملية مرتبطة بهواية الشخص.'],
+ 'compliment-game':['قول 3 تفاصيل بتقدّرها في الطرف التاني.','احكوا عن موقف ضحكتوا فيه من قلبكم.','كل واحد يختار أغنية تفتكره بالتاني.'],
+ 'daily-message':['كل يوم جديد فرصة نضيف ذكرى حلوة.','الكلمة الطيبة بتفضل في القلب أطول من وقتها.','خلي الاهتمام فعل صغير يتكرر، مش وعد كبير.'],
+ 'mood-picker':['محتاج هدوء ومساحة لنفسك.','ممتن لحاجة بسيطة حصلت النهارده.','عندك شوق محتاج يتحكي.','متحمس لبداية أو تجربة جديدة.'],
+ 'relationship-questions':['إيه أكتر تصرف بيخليك تحس بالتقدير؟','لما تكون مضغوط، بتحب اللي قدامك يساعدك إزاي؟','إيه عادة بسيطة تحب نعملها سوا؟']
+};
+function featureOutput(id,text){const el=document.getElementById('out-'+id);if(el){el.textContent=text;el.classList.add('show')}}
+function runFeature(id){
+ const f=lamesFeatures.find(x=>x.id===id);if(!f)return;
+ const val=document.getElementById('input-'+id)?.value||'',name=document.getElementById('name-'+id)?.value.trim()||'',out=document.getElementById('out-'+id);
+ let result='';
+ if(f.mode==='save'){
+  if(!val.trim())return toast('اكتب المحتوى الأول.');
+  const items=lamesToolStore();items.push({id:Date.now()+'-'+Math.random().toString(36).slice(2,7),title:name||f.title,text:val.trim(),kind:document.getElementById('kind-'+id)?.value||f.cat,created_at:new Date().toISOString()});store.set('tools',items);result='اتحفظ في مكتبتك الخاصة بنجاح. تقدر ترجع له من نفس الحساب بعد تسجيل الدخول.';
+ }else if(f.mode==='write'||f.mode==='card'){
+  const templates={
+   'love-letter':'وجودك في حياتي مش تفصيلة عابرة؛ إنت من الحاجات اللي بتخلّي الأيام أحنّ. بحب أشاركك التفاصيل الصغيرة قبل الكبيرة، وأفضل أختار وجودك كل يوم.',
+   'apology':'أنا مقدّر زعلك ومش هقلل من إحساسك. لو تصرف مني ضايقك فأنا آسف، وعايز أفهم منك وأصلّح اللي أقدر عليه بالفعل مش بالكلام بس.',
+   'longing-note':'في غيابك تفاصيل كتير بتفكرني بيك. وحشني الكلام العادي والضحكة اللي بتيجي من غير ترتيب. أتمنى المسافة تقصر ونتقابل قريب.',
+   'birthday-note':'كل سنة وإنت طيب، ويكون عامك الجديد مليان راحة ونجاحات ولحظات تليق بقلبك. أتمنى تفضل دايمًا محاط بالناس اللي بتحبك بصدق.',
+   'anniversary-note':'في يوم زي ده بدأت ذكرى ليها مكان مختلف. ممتن لكل لحظة اتعلمنا فيها وفهمنا بعض أكتر، ويا رب اللي جاي يكون أهدى وأجمل.',
+   'poem-maker':'من بين زحمة الأيام لقيت في قربك سكينة\nوبقيت أشوف في أبسط لحظة حكاية ثمينة\nلو للكلام آخر، فإحساسي لسه بيحاول\nيوصف مكانك في القلب من غير ما يبالغ.'
+  };
+  result=val.trim()?(name?name+'،\n\n':'')+val.trim():(templates[id]||('إلى '+(name||'الشخص الغالي')+'،\n\n'+(randomSets['daily-message'][Math.floor(Math.random()*3)])));
+  if(id==='quote-maker')result='«'+(val.trim()||'التفاصيل الصغيرة هي اللي بتصنع الذكريات الكبيرة.')+'»';
+  if(id==='caption-maker'||id==='photo-caption')result=(name?name+' — ':'')+(val.trim()||'لحظة بسيطة، لكنها هتفضل ذكرى جميلة.');
+  if(id==='profile-bio')result=(val.trim()||'بحب التفاصيل الهادية، والذكريات اللي بتفضل، والكلام الصادق.');
+  if(id==='gift-card'||id==='quote-card')result='✦ '+(name||'إهداء من القلب')+' ✦\n\n'+(val.trim()||'وجودك أجمل تفصيلة في الحكاية.')+'\n\nLAMES';
+ }else if(f.mode==='random'){
+  const a=randomSets[id]||randomSets['daily-message'];result=a[Math.floor(Math.random()*a.length)];
+ }else if(f.mode==='clean')result=val.replace(/[ \t]+/g,' ').replace(/\n\s*\n+/g,'\n\n').trim();
+ else if(f.mode==='upper')result=val.toUpperCase();
+ else if(f.mode==='lower')result=val.toLowerCase();
+ else if(f.mode==='reverse')result=[...val].reverse().join('');
+ else if(f.mode==='unique')result=[...new Set(val.split('\n').map(x=>x.trim()).filter(Boolean))].join('\n');
+ else if(f.mode==='counter')result='الكلمات: '+(val.trim()?val.trim().split(/\s+/).length:0)+'\nالحروف: '+val.replace(/\s/g,'').length+'\nكل الحروف مع المسافات: '+val.length+'\nالجمل التقريبية: '+(val.match(/[.!؟?]+/g)||[]).length;
+ else if(f.mode==='reading')result='عدد الكلمات: '+(val.trim()?val.trim().split(/\s+/).length:0)+'\nوقت القراءة التقريبي: '+Math.max(1,Math.ceil((val.trim()?val.trim().split(/\s+/).length:0)/180))+' دقيقة.';
+ else if(f.mode==='date'){
+  const a=document.getElementById('a-'+id)?.value,b=document.getElementById('b-'+id)?.value;
+  if(!a||!b)return toast('اختار التاريخين الأول.');
+  const diff=Math.round((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000);
+  result='الفرق بين التاريخين: '+Math.abs(diff)+' يوم.\n'+(diff>0?'التاريخ الثاني بعد الأول.':diff<0?'التاريخ الثاني قبل الأول.':'التاريخان في نفس اليوم.');
+  if(id==='anniversary-countdown'||id==='birthday-countdown'){const target=new Date(b+'T00:00:00'),now=new Date();let next=new Date(now.getFullYear(),target.getMonth(),target.getDate());if(next<new Date(now.getFullYear(),now.getMonth(),now.getDate()))next.setFullYear(next.getFullYear()+1);result='فاضل '+Math.ceil((next-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000)+' يوم على الموعد القادم.'}
+ }else if(f.mode==='color'){
+  const a=document.getElementById('a-'+id).value,b=document.getElementById('b-'+id).value;result='اللون الأول: '+a+'\nاللون الثاني: '+b+'\nتدرج CSS:\nlinear-gradient(120deg, '+a+', '+b+')';
+ }else if(f.mode==='quiz'){
+  const a=document.getElementById('a-'+id).value,b=document.getElementById('b-'+id).value;result='إجاباتك بتوضح إنك بتميل إلى: '+a+'.\nوفي وقت الخلاف تفضّل: '+b+'.\nده تمرين للتفكير وفتح الحوار، مش اختبارًا علميًا أو حكمًا على العلاقة.';
+ }else if(f.mode==='copy')result=val;
+ else if(f.mode==='randomPoem'){const p=poems[Math.floor(Math.random()*poems.length)];result=p.t+'\n\n'+p.p;}
+ else if(f.mode==='timer'){
+  const mins=Math.max(1,Math.min(180,Number(document.getElementById('a-'+id).value)||15));startFeatureTimer(mins*60,document.getElementById('b-'+id).value||'جلسة تركيز',id);return;
+ }
+ else return toast('الأداة دي بتفتح من الصفحة المخصصة.');
+ featureOutput(id,result||'اكتب محتوى علشان نبدأ.');
+}
+function copyFeatureOutput(id){const el=document.getElementById('out-'+id);if(el?.textContent)copyText(el.textContent);else{const input=document.getElementById('input-'+id);if(input?.value)copyText(input.value);else toast('مفيش نتيجة لنسخها لسه.')}}
+function openFeatureDestination(mode){const map={chat:'chat',poems:'poems',favorites:'poems',memories:'memories',diary:'diary',gifts:'gifts',gallery:'gallery',account:'chat',privacy:'about'};go(map[mode]||'tools');if(mode==='favorites'){document.querySelector('[data-filter="مفضلة"]')?.click()}}
+let featureTimer=null;
+function startFeatureTimer(seconds,label,id){stopFeatureTimer();let left=seconds;const box=document.getElementById('timer-'+id);box.classList.add('show');const tick=()=>{const m=Math.floor(left/60),s=left%60;box.textContent=label+'\n'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');if(left<=0){clearInterval(featureTimer);featureTimer=null;toast('انتهت جلسة التركيز. خد استراحة قصيرة.');return}left--};tick();featureTimer=setInterval(tick,1000)}
+function stopFeatureTimer(){if(featureTimer){clearInterval(featureTimer);featureTimer=null;toast('تم إيقاف الجلسة.')}}
+let activeSpeech=null,activeDictation=null;
+function stopFeatureSpeech(){if('speechSynthesis'in window)window.speechSynthesis.cancel();activeSpeech=null}
+function stopFeatureDictation(){if(activeDictation){activeDictation.stop();activeDictation=null}}
+function clearFeatureImage(id){const input=document.getElementById('file-'+id),preview=document.getElementById('preview-'+id);if(input)input.value='';if(preview){preview.innerHTML='';preview.classList.remove('show')}}
+document.addEventListener('change',e=>{
+ if(e.target.matches('input[type=file][id^="file-"]')){const id=e.target.id.slice(5),file=e.target.files?.[0],preview=document.getElementById('preview-'+id);if(!file||!file.type.startsWith('image/'))return toast('اختار ملف صورة صالح.');if(file.size>12*1024*1024)return toast('حجم الصورة أكبر من 12 ميجابايت.');const url=URL.createObjectURL(file);preview.innerHTML='<img src="'+url+'" alt="معاينة الصورة" style="width:100%;max-height:440px;object-fit:contain;border-radius:10px"><p>معاينة محلية — لم يتم رفع الصورة لأي خادم.</p>';preview.classList.add('show')}
+});
+function runFeatureSpeech(id){const t=document.getElementById('input-'+id)?.value||'';if(!t.trim())return toast('اكتب النص الأول.');if(!('speechSynthesis'in window))return toast('المتصفح لا يدعم قراءة النصوص صوتيًا.');stopFeatureSpeech();activeSpeech=new SpeechSynthesisUtterance(t);activeSpeech.lang='ar-EG';speechSynthesis.speak(activeSpeech)}
+function runFeatureDictation(id){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('الإملاء الصوتي غير مدعوم في المتصفح الحالي.');const rec=new SR();rec.lang='ar-EG';rec.continuous=true;rec.interimResults=true;rec.onresult=e=>{let s='';for(let i=0;i<e.results.length;i++)s+=e.results[i][0].transcript+' ';document.getElementById('input-'+id).value=s.trim()};rec.onerror=()=>toast('تعذر استخدام الميكروفون. راجع الأذونات.');rec.start();activeDictation=rec}
+const originalRunFeature=runFeature;
+runFeature=function(id){const f=lamesFeatures.find(x=>x.id===id);if(f?.mode==='speech')return runFeatureSpeech(id);if(f?.mode==='dictation')return runFeatureDictation(id);return originalRunFeature(id)};
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-page]');if(b){document.body.classList.remove('sidebar-open');document.querySelectorAll('.mobile-dock [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===b.dataset.page));document.querySelectorAll('#toolNav [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===b.dataset.page))}
+});
+const oldGo=go;
+go=function(id){oldGo(id);document.body.classList.remove('sidebar-open');document.querySelectorAll('.mobile-dock [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='tools')renderToolLibrary();};
+
 </script>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
