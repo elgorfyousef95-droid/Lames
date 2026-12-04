@@ -775,6 +775,37 @@ body.light-theme{background:#eaf3ef;color:#152c28}body.light-theme .app-header,b
 .chat-messages[data-wallpaper="forest"]{background:radial-gradient(ellipse at 50% 0%,#2c6c4b44,transparent 50%),#0b2019!important}
 .chat-messages[data-wallpaper="aurora"]{background:radial-gradient(ellipse at 70% 10%,#1b786244,transparent 40%),radial-gradient(ellipse at 0% 85%,#214f7544,transparent 45%),#091c1b!important}
 #lamesConversationSettingsModal .field select{width:100%;padding:12px;border-radius:12px;background:#071c1a;color:#eafff7;border:1px solid #ffffff22}
+/* LAMES home v2 — clean hierarchy, image-led hero, responsive cards */
+.lames-home-v2{padding-top:26px}
+.lames-home-welcome{display:grid;grid-template-columns:1.03fr .97fr;gap:clamp(22px,4vw,54px);align-items:stretch;padding:clamp(18px,3vw,34px);border:1px solid #ffffff16;border-radius:30px;background:linear-gradient(135deg,#102b29,#0b201f 65%,#102d29);box-shadow:0 24px 70px #0005;overflow:hidden}
+.lames-home-welcome-copy{align-self:center;padding:clamp(8px,2vw,24px)}
+.lames-home-greeting{margin:25px 0 5px;color:#8be4c7;font-size:14px;font-weight:800}
+.lames-home-welcome-copy h1{font-size:clamp(38px,5.2vw,68px);line-height:1.25;margin:8px 0 16px;color:#f2fff9}
+.lames-home-welcome-copy h1 em{font-style:normal;color:#63d9b2}
+.lames-home-lead{max-width:570px;color:#b5d0c7;font-size:15px;line-height:2.15}
+.lames-home-trust{display:flex;gap:16px;flex-wrap:wrap;margin-top:26px;color:#a6c6bb;font-size:11px}
+.lames-home-trust span{display:flex;align-items:center;gap:7px}.lames-home-trust i{width:7px;height:7px;border-radius:50%;background:#4bd3a8;box-shadow:0 0 12px #4bd3a8}
+.lames-home-photo{min-height:380px;position:relative;border-radius:23px;overflow:hidden;background:#173b35;isolation:isolate}
+.lames-home-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:saturate(1.04) contrast(1.04)}
+.lames-photo-shade{position:absolute;inset:0;background:linear-gradient(0deg,#061714d9 0%,transparent 55%),linear-gradient(90deg,#06171424,transparent 55%)}
+.lames-photo-caption{position:absolute;right:25px;bottom:24px;display:grid;gap:8px;text-shadow:0 2px 15px #000}
+.lames-photo-caption small{font-size:9px;letter-spacing:2.5px;color:#a9f0d7}.lames-photo-caption b{font-size:clamp(19px,2.4vw,29px);color:#fff}
+.lames-photo-stamp{position:absolute;top:18px;left:18px;padding:8px 13px;border:1px solid #ffffff66;border-radius:999px;background:#071b1a66;backdrop-filter:blur(12px);font-size:11px;letter-spacing:3px;color:#fff}
+.lames-home-sectionbar{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 2px 14px}.lames-home-sectionbar small{font-size:10px;letter-spacing:3px;color:#70dcb8;font-weight:900}.lames-home-sectionbar h2{margin:5px 0 0;font-size:25px}.lames-home-sectionbar>span{font-size:11px;color:var(--app-muted)}
+.lames-home-grid-v2{margin-top:0}.lames-home-grid-v2 .lames-feature-tile{min-height:205px}
+.tile-status{background:linear-gradient(145deg,#3c3442,#20202b)}
+.lames-home-lower-v2{grid-template-columns:1fr 1fr}
+.lames-home-moments,.lames-home-personal{min-width:0}
+.lames-home-memory-strip{margin-top:20px;padding:26px 30px;border:1px solid #56d5ad35;border-radius:24px;background:radial-gradient(circle at 10% 20%,#35bd9130,transparent 35%),linear-gradient(110deg,#102c29,#143d35);display:flex;align-items:center;justify-content:space-between;gap:25px}
+.lames-home-memory-strip small{color:#78dfbc;font-size:9px;letter-spacing:3px;font-weight:900}.lames-home-memory-strip h2{margin:7px 0;font-size:clamp(20px,3vw,30px)}.lames-home-memory-strip p{margin:0;color:#b4d2c7;font-size:12px;line-height:1.9}
+.lames-memory-actions{display:flex;gap:9px;flex-wrap:wrap}.lames-memory-actions button{border:1px solid #6dddbb55;border-radius:12px;padding:11px 15px;background:#ffffff0b;color:#eafff7;font-weight:800;white-space:nowrap}
+.lames-home-v2 .lames-home-panel{margin-top:0}
+@media(max-width:900px){.lames-home-welcome{grid-template-columns:1fr}.lames-home-photo{min-height:330px;order:-1}.lames-home-lower-v2{grid-template-columns:1fr}.lames-home-grid-v2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.lames-home-v2{padding:13px 12px 88px}.lames-home-welcome{padding:12px;border-radius:22px;gap:14px}.lames-home-photo{min-height:250px;border-radius:16px}.lames-home-welcome-copy{padding:8px 7px 13px}.lames-home-greeting{margin-top:8px}.lames-home-welcome-copy h1{font-size:39px}.lames-home-lead{font-size:13px}.lames-home-trust{gap:9px;font-size:9px}.lames-home-sectionbar{margin-top:25px}.lames-home-sectionbar h2{font-size:21px}.lames-home-sectionbar>span{font-size:9px}.lames-home-grid-v2{gap:10px}.lames-home-grid-v2 .lames-feature-tile{min-height:190px;padding:14px}.lames-home-memory-strip{padding:19px;display:block}.lames-memory-actions{margin-top:17px}.lames-memory-actions button{flex:1;padding:10px 8px;font-size:11px}.lames-home-lower-v2{gap:12px}.lames-home-moments,.lames-home-personal{padding:17px}}
+body.light-theme .lames-home-welcome,body.light-theme .lames-home-panel,body.light-theme .lames-stories-preview{background:#fff;border-color:#dce9e3;color:#17352e}
+body.light-theme .lames-home-welcome-copy h1{color:#183b32}
+body.light-theme .lames-home-lead,body.light-theme .lames-home-trust{color:#56756a}
+body.light-theme .lames-home-memory-strip{color:#effaf7}
 </style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
 <div class="intro-backdrop"></div><div class="intro-grain"></div><div class="intro-vignette"></div>
 <div class="intro-light one"></div><div class="intro-light two"></div><div class="intro-orbit"></div><div class="intro-stars"></div>
@@ -821,24 +852,34 @@ body.light-theme{background:#eaf3ef;color:#152c28}body.light-theme .app-header,b
 </nav><div class="nav-caption">مكتبة الخصائص — 64 أداة</div><div id="toolNav"></div><div class="nav-caption">الذكريات والأدوات الإضافية</div><nav class="side-nav"><button data-page="categories"><i>◇</i>التصنيفات</button><button data-page="poems"><i>▤</i>مكتبة القصائد</button><button data-page="studio"><i>✎</i>استوديو الكتابة</button><button data-page="dates"><i>◷</i>المواعيد والعدادات</button><button data-page="gallery"><i>▦</i>معرض الخلفيات</button><button data-page="gifts"><i>◇</i>استوديو الإهداءات</button><button data-page="diary"><i>▥</i>اليوميات</button><button data-page="tools"><i>⌘</i>كل الخصائص والأدوات</button><button data-page="about"><i>ⓘ</i>عن لميس والخصوصية</button></nav></div><div class="sidebar-footer"><span class="online-dot"></span> مساحة خاصة وآمنة <small>نسخة LAMES الجديدة</small></div></aside><div class="sidebar-scrim" id="sidebarScrim"></div>
 <main>
 <section class="page active" id="home" style="padding:0">
- <div class="lames-home-shell">
-  <div class="lames-home-top">
-   <div class="lames-home-copy"><span class="lames-eyebrow">LAMES • YOUR WORLD, YOUR PEOPLE</span><h1>كل حكاياتك، <em>في مكان واحد.</em></h1><p>مراسلة فورية، مكالمات، حالات، ذكريات، ومساحة شخصية بتفاصيلك أنت.</p>
-    <div class="lames-home-actions"><button class="lames-cta" data-go="chat">افتح المحادثات <span>←</span></button><button class="lames-ghost" data-go="memories">ارجع لذكرياتك</button></div>
+ <div class="lames-home-shell lames-home-v2">
+  <div class="lames-home-welcome">
+   <div class="lames-home-welcome-copy">
+    <span class="lames-eyebrow">LAMES / YOUR PRIVATE WORLD</span>
+    <p class="lames-home-greeting">مساحتك… على مزاجك</p>
+    <h1>كل اللي يهمك، <em>قريب منك.</em></h1>
+    <p class="lames-home-lead">اتكلم، شارك لحظاتك، احتفظ بذكرياتك، وخلي كل تفاصيل عالمك في مكان واحد.</p>
+    <div class="lames-home-actions"><button class="lames-cta" data-go="chat">ابدأ محادثة <span>←</span></button><button class="lames-ghost" data-go="status">شارك حالة جديدة</button></div>
+    <div class="lames-home-trust"><span><i></i> مساحة شخصية</span><span>محادثاتك في مكان واحد</span><span>ذكرياتك محفوظة</span></div>
    </div>
-   <div class="lames-home-art"><div class="art-orbit"></div><div class="art-card art-back"></div><div class="art-card art-front"><img src="./Screenshot_٢٠٢٦١٢٠٣_١٢٣٣٤٥_WhatsApp.jpg" alt="LAMES"><span>YOUR PRIVATE SPACE</span><b>LAMES</b></div><div class="art-glow"></div></div>
+   <div class="lames-home-photo">
+    <img src="./Screenshot_٢٠٢٦١٢٠٣_١٢٣٣٤٥_WhatsApp.jpg" alt="الصورة الرئيسية لمساحة لميس">
+    <div class="lames-photo-shade"></div><div class="lames-photo-caption"><small>YOUR MOMENTS. YOUR STORY.</small><b>حكايتك تستاهل مساحة</b></div>
+    <span class="lames-photo-stamp">LAMES</span>
+   </div>
   </div>
-  <section class="lames-stories-preview"><div class="lames-section-heading"><div><small>LIVE MOMENTS</small><h2>الحالات واللحظات</h2></div><button class="lames-text-btn" data-go="status">عرض الكل ←</button></div><div class="lames-story-rail" id="lamesHomeStories"><button class="lames-story-add" data-go="status"><span>＋</span><b>أضف حالتك</b></button><div class="lames-story-placeholder">سجّل دخولك علشان تظهر حالاتك وحالات أصحابك.</div></div></section>
-  <section class="lames-home-grid">
-   <button class="lames-feature-tile tile-chat" data-go="chat"><span class="tile-icon">◉</span><small>MESSENGER</small><b>المحادثات</b><p>رسائل، صور، ملفات، صوت، ردود وتفاعلات.</p><i>افتح المحادثات ←</i></button>
-   <button class="lames-feature-tile tile-calls" data-go="calls"><span class="tile-icon">⌁</span><small>VOICE & VIDEO</small><b>المكالمات</b><p>اتصالات صوت وفيديو وسجل مكالماتك.</p><i>سجل المكالمات ←</i></button>
-   <button class="lames-feature-tile tile-memory" data-go="memories"><span class="tile-icon">▤</span><small>TIME CAPSULE</small><b>الذكريات</b><p>احفظ لحظاتك وصورك ويومياتك ومناسباتك.</p><i>افتح الذكريات ←</i></button>
-   <button class="lames-feature-tile tile-people" data-go="contacts"><span class="tile-icon">◎</span><small>YOUR PEOPLE</small><b>الأشخاص</b><p>اكتشف الحسابات وابدأ محادثة جديدة.</p><i>ابحث عن شخص ←</i></button>
+  <div class="lames-home-sectionbar"><div><small>YOUR SPACE</small><h2>اختصاراتك اليومية</h2></div><span>كل حاجة على بُعد لمسة</span></div>
+  <section class="lames-home-grid lames-home-grid-v2">
+   <button class="lames-feature-tile tile-chat" data-go="chat"><span class="tile-icon">◉</span><small>MESSAGES</small><b>المحادثات</b><p>رسائل خاصة، ردود، تفاعلات، ملفات وصوت.</p><i>افتح محادثاتك ←</i></button>
+   <button class="lames-feature-tile tile-calls" data-go="calls"><span class="tile-icon">⌁</span><small>CALLS</small><b>المكالمات</b><p>ابدأ اتصالًا صوتيًا أو مرئيًا وراجع سجلك.</p><i>افتح المكالمات ←</i></button>
+   <button class="lames-feature-tile tile-status" data-go="status"><span class="tile-icon">◌</span><small>DAILY MOMENTS</small><b>الحالات</b><p>شارك صورة أو فكرة قصيرة وتابع لحظات الآخرين.</p><i>شاهد الحالات ←</i></button>
+   <button class="lames-feature-tile tile-people" data-go="contacts"><span class="tile-icon">◎</span><small>PEOPLE</small><b>الأشخاص</b><p>ابحث عن أصحابك وابدأ مساحة كلام جديدة.</p><i>اكتشف الأشخاص ←</i></button>
   </section>
-  <section class="lames-home-lower">
-   <div class="lames-home-panel"><div class="lames-section-heading"><div><small>MAKE IT YOURS</small><h2>خصص عالمك</h2></div></div><div class="lames-quick-links"><button data-go="account"><b>ملفي الشخصي</b><span>الصورة والاسم ورقم الحساب</span></button><button data-go="settings"><b>المظهر والخصوصية</b><span>الخلفية، الثيم، وإعدادات الظهور</span></button><button data-go="saved"><b>الرسائل المحفوظة</b><span>ارجع للحاجات المهمة بسرعة</span></button><button data-go="gallery"><b>الخلفيات والوسائط</b><span>اختار شكل المساحة بتاعتك</span></button></div></div>
-   <div class="lames-home-panel lames-memory-callout"><small>YOUR STORY NEVER ENDS</small><h2>في تفاصيل صغيرة تستاهل تفضل.</h2><p>اكتب ذكرى، احتفظ برسالة، أو وثّق يوم مميز. كل حاجة تقدر ترجع لها وقت ما تحب.</p><button class="lames-cta" data-go="memories">افتح دفتر الذكريات ←</button></div>
-  </section>
+  <div class="lames-home-lower lames-home-lower-v2">
+   <section class="lames-home-panel lames-home-moments"><div class="lames-section-heading"><div><small>LIVE MOMENTS</small><h2>لحظات من عالم لميس</h2></div><button class="lames-text-btn" data-go="status">كل الحالات ←</button></div><div class="lames-story-rail" id="lamesHomeStories"><button class="lames-story-add" data-go="status"><span>＋</span><b>أضف حالتك</b></button><div class="lames-story-placeholder">سجّل دخولك علشان تظهر حالاتك وحالات أصحابك.</div></div></section>
+   <section class="lames-home-panel lames-home-personal"><div class="lames-section-heading"><div><small>MAKE IT YOURS</small><h2>ظبط مساحتك</h2></div></div><div class="lames-quick-links"><button data-go="account"><b>ملفي الشخصي</b><span>صورتك واسمك ورقم حسابك</span></button><button data-go="settings"><b>الإعدادات والخصوصية</b><span>المظهر والظهور وإيصالات القراءة</span></button><button data-go="saved"><b>المحفوظات</b><span>كل رسالة مهمة حفظتها</span></button><button data-go="gallery"><b>الخلفيات</b><span>اختار شكل يناسب ذوقك</span></button></div></section>
+  </div>
+  <section class="lames-home-memory-strip"><div><small>KEEP WHAT MATTERS</small><h2>مش كل اللحظات ينفع تعدّي.</h2><p>اكتب يومياتك، خزّن صورك، وسجّل التواريخ اللي ليها معنى عندك.</p></div><div class="lames-memory-actions"><button data-go="memories">الذكريات</button><button data-go="diary">اليوميات</button><button data-go="dates">المواعيد المهمة</button></div></section>
  </div>
 </section>
 <section class="page" id="status"><div class="lames-page-wrap"><div class="lames-page-title"><small>LAMES MOMENTS</small><h2>الحالات</h2><p>شارك لحظة قصيرة تختفي تلقائيًا بعد 24 ساعة، وشوف لحظات الناس اللي تتابعهم.</p></div><div class="lames-status-compose"><div><b>شارك حالتك الجديدة</b><p>اكتب جملة أو فكرة أو لحظة من يومك.</p></div><textarea id="lamesStoryText" maxlength="1800" placeholder="إيه اللي حابب تشاركه النهارده؟"></textarea><div class="lames-status-compose-foot"><select id="lamesStoryBackground"><option value="midnight">ليلة هادئة</option><option value="ocean">أزرق عميق</option><option value="rose">وردي دافئ</option><option value="forest">أخضر طبيعي</option><option value="sunset">غروب</option></select><button class="lames-cta" id="lamesPublishStory">نشر الحالة</button></div></div><div class="lames-status-feed" id="lamesStatusFeed"><div class="lames-empty">سجّل دخولك علشان تشوف الحالات وتنشر حالتك.</div></div></div></section>
@@ -1279,7 +1320,13 @@ $c('chatAuthForm').addEventListener('submit',async e=>{
    chatToast('أهلًا بيك في لميس.');
   }
   await syncLamesData();setChatSignedIn(true);await loadChatList();
- }catch(err){chatToast(err.message||'تعذر إتمام العملية.');$c('authNote').textContent=err.message||'تعذر إتمام العملية.';}
+ }catch(err){
+  const message=err?.message||'تعذر إتمام العملية.';
+  chatToast(message);$c('authNote').textContent=message;
+  // لو تم إنشاء الجلسة بالفعل وتعثر رفع الصورة أو مزامنة الملف، لا نترك المستخدم عالقًا خارج حسابه.
+  try{const {data:{user}}=await sb.auth.getUser();if(user){chatUser=user;await ensureChatProfile(user);await syncLamesData();setChatSignedIn(true);await loadChatList();}}
+  catch(recoveryError){console.warn('LAMES account recovery:',recoveryError?.message||recoveryError);}
+ }
  finally{$c('authSubmit').disabled=false;$c('authSubmit').textContent=authMode==='login'?'دخول إلى حسابي':'إنشاء حساب جديد';}
 });
 let lamesChatFilter='all';
