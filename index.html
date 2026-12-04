@@ -634,7 +634,7 @@ const poemLines={
 poems.forEach(p=>{const original=String(p.p||'').split(/\\n|\n/).filter(Boolean);const bank=poemLines[p.c]||poemLines['رومانسي'];const extra=[];for(let i=0;i<16;i++)extra.push(bank[i]);p.p=original.slice(0,4).concat(extra).slice(0,20).join('\n')});
 const galleryItems=[['ورود وحنان','ورود','photo-1490750967868-88aa4486c946'],['ليلة رومانسية','ليل','photo-1518199266791-5375a83190b7'],['لحظة حب','لحظات','photo-1516589178581-6cd7833ae3b2'],['زهور ناعمة','ورود','photo-1518895949257-7621c3c786d7'],['غروب واشتياق','طبيعة','photo-1470252649378-9c29740c9fa8'],['سماء واسعة','طبيعة','photo-1500530855697-b586d89ba3ee'],['شموع ودفء','ليل','photo-1511988617509-a57c8a288659'],['طريق الذكريات','لحظات','photo-1500534623283-312aade485b7'],['حديقة الورد','ورود','photo-1494972308805-463bc619d34e'],['قمر وليل','ليل','photo-1519681393784-d120267933ba'],['بحر هادي','طبيعة','photo-1507525428034-b723cf961d3e'],['لحظة هدوء','لحظات','photo-1470770841072-f978cf4d019e']];
 const $=id=>document.getElementById(id),toast=s=>{const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2400)};
-const store={get(k){try{return JSON.parse(localStorage.getItem('lames-'+k)||'[]')}catch(e){return[]}},set(k,v){localStorage.setItem('lames-'+k,JSON.stringify(v))}};
+const store={get(k){try{return JSON.parse(localStorage.getItem('lames-'+k)||'[]')}catch(e){return[]}},set(k,v){localStorage.setItem('lames-'+k,JSON.stringify(v));if(window.lamesCloudSave)window.lamesCloudSave(k,v)}};
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const p=$(id);if(p)p.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('nav').classList.remove('open');history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'});if(id==='memories')renderMemories();if(id==='diary')renderDiary();if(id==='gallery')renderGallery();if(id==='poems')renderPoems()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-page]');if(b){e.preventDefault();go(b.dataset.go||b.dataset.page)}});
 $('menu').onclick=()=>$('nav').classList.toggle('open');
@@ -687,6 +687,29 @@ const LAMES_SUPABASE_KEY='sb_publishable_imzPFzby1Qvb7GsNmBxJoA_Yz2wztpX';
 const sb=createClient(LAMES_SUPABASE_URL,LAMES_SUPABASE_KEY);
 const $c=id=>document.getElementById(id);
 let chatUser=null,chatProfile=null,activeChat=null,chatMembers=[],replyTarget=null,authMode='login',chatChannel=null,mediaRecorder=null,recordChunks=[];
+const LAMES_SYNC_KEYS=['favorites','memories','diary'];
+async function syncLamesData(){
+ if(!chatUser)return;
+ const {data:rows,error}=await sb.from('lames_user_data').select('data_key,payload').eq('user_id',chatUser.id);
+ if(error){console.warn('Lames cloud sync read:',error.message);return}
+ const cloud=new Map((rows||[]).map(row=>[row.data_key,Array.isArray(row.payload)?row.payload:[]]));
+ for(const key of LAMES_SYNC_KEYS){
+  let local=[];try{local=JSON.parse(localStorage.getItem('lames-'+key)||'[]')}catch{}
+  const remote=cloud.get(key)||[];
+  const merged=[...(Array.isArray(local)?local:[])];
+  const seen=new Set(merged.map(item=>JSON.stringify(item)));
+  for(const item of remote){const signature=JSON.stringify(item);if(!seen.has(signature)){seen.add(signature);merged.push(item)}}
+  localStorage.setItem('lames-'+key,JSON.stringify(merged));
+  const {error:saveError}=await sb.from('lames_user_data').upsert({user_id:chatUser.id,data_key:key,payload:merged,updated_at:new Date().toISOString()},{onConflict:'user_id,data_key'});
+  if(saveError)console.warn('Lames cloud sync write:',saveError.message);
+ }
+}
+window.lamesCloudSave=async(key,value)=>{
+ if(!chatUser||!LAMES_SYNC_KEYS.includes(key))return;
+ const {error}=await sb.from('lames_user_data').upsert({user_id:chatUser.id,data_key:key,payload:Array.isArray(value)?value:[],updated_at:new Date().toISOString()},{onConflict:'user_id,data_key'});
+ if(error)console.warn('Lames cloud save:',error.message);
+};
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const initials=s=>(s||'L').trim().slice(0,1).toUpperCase();
 function chatToast(s){const t=$c('toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}
@@ -767,7 +790,7 @@ function setChatSignedIn(signed){
 async function loadChatProfile(){
  const {data:{user},error}=await sb.auth.getUser();if(error)throw error;
  if(!user){chatUser=null;chatProfile=null;setChatSignedIn(false);return}
- chatUser=user;await ensureChatProfile(user);setChatSignedIn(true);await loadChatList();
+ chatUser=user;await ensureChatProfile(user);await syncLamesData();setChatSignedIn(true);await loadChatList();
 }
 async function callAccountAuth(payload){
  const response=await fetch(LAMES_SUPABASE_URL+'/functions/v1/lames-account-auth',{
@@ -807,7 +830,7 @@ $c('chatAuthForm').addEventListener('submit',async e=>{
    await ensureChatProfile(chatUser);
    chatToast('أهلًا بيك في لميس.');
   }
-  setChatSignedIn(true);await loadChatList();
+  await syncLamesData();setChatSignedIn(true);await loadChatList();
  }catch(err){chatToast(err.message||'تعذر إتمام العملية.');$c('authNote').textContent=err.message||'تعذر إتمام العملية.';}
  finally{$c('authSubmit').disabled=false;$c('authSubmit').textContent=authMode==='login'?'دخول إلى حسابي':'إنشاء حساب جديد';}
 });
