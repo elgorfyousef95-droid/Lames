@@ -1233,7 +1233,7 @@ async function loadChatList(){
   const mineMember=(members||[]).find(x=>x.conversation_id===conv.id);let unread=0;if(mineMember?.last_read_at){const {count}=await sb.from('lames_messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',chatUser.id).gt('created_at',mineMember.last_read_at);unread=count||0}else{const {count}=await sb.from('lames_messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',chatUser.id);unread=count||0} rows.push({conv,peer,profiles,last,unread});
  }
  const query=$c('chatSearchPeople').value.trim().toLowerCase();
- const filtered=rows.filter(r=>(r.conv.title||r.peer?.display_name||r.peer?.username||'محادثة').toLowerCase().includes(query)||(r.peer?.username||'').includes(query));
+ const filtered=rows.filter(r=>(r.conv.title||r.peer?.display_name||r.peer?.username||'محادثة').toLowerCase().includes(query)||(r.peer?.username||'').includes(query)||(r.last?.body||'').toLowerCase().includes(query));
  $c('chatConversationList').innerHTML='';
  filtered.forEach(r=>{
   const title=r.conv.kind==='group'?(r.conv.title||'مجموعة لميس'):(r.peer?.display_name||r.peer?.username||'محادثة');
@@ -1333,6 +1333,7 @@ $c('chatVoiceBtn').onclick=async()=>{
  try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(stream);recordChunks=[];mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});const file=new File([blob],'voice-message.webm',{type:blob.type});try{await sendChatMessage('',file,'audio');chatToast('تم إرسال الرسالة الصوتية.')}catch(e){chatToast(e.message)}};mediaRecorder.start();$c('chatVoiceBtn').textContent='إيقاف التسجيل';chatToast('التسجيل شغال. اضغط إيقاف للإرسال.')}catch(e){chatToast('اسمح باستخدام الميكروفون أولًا.')}
 };
 $c('chatProfileEdit').onclick=()=>{$c('chatEditName').value=chatProfile.display_name||'';$c('chatEditAbout').value=chatProfile.about||'';$c('chatProfileModal').hidden=false};
+$c('chatSignOut').onclick=async()=>{const {error}=await sb.auth.signOut();if(error)chatToast('تعذر تسجيل الخروج: '+error.message);else chatToast('تم تسجيل الخروج بأمان.')};
 $c('chatProfileClose').onclick=()=>$c('chatProfileModal').hidden=true;
 $c('chatSaveProfile').onclick=async()=>{const display_name=$c('chatEditName').value.trim(),about=$c('chatEditAbout').value.trim();if(!display_name)return chatToast('اكتب الاسم الظاهر.');const {data,error}=await sb.from('lames_profiles').update({display_name,about}).eq('id',chatUser.id).select().single();if(error)return chatToast(error.message);chatProfile=data;$c('chatProfileModal').hidden=true;setChatSignedIn(true);await loadChatList();chatToast('تم تحديث الملف الشخصي.')};
 $c('chatProfileModal').addEventListener('click',e=>{if(e.target===$c('chatProfileModal'))$c('chatProfileModal').hidden=true});
