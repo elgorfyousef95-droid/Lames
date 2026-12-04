@@ -1561,6 +1561,8 @@ document.querySelectorAll('[data-page="status"]').forEach(b=>b.addEventListener(
 document.querySelectorAll('[data-page="settings"]').forEach(b=>b.addEventListener('click',()=>loadLamesSettings()));
 document.querySelectorAll('[data-page="saved"]').forEach(b=>b.addEventListener('click',()=>loadLamesSaved()));
 document.querySelectorAll('[data-page="home"]').forEach(b=>b.addEventListener('click',()=>loadLamesStories()));
+document.querySelectorAll('[data-go="status"]').forEach(b=>b.addEventListener('click',()=>loadLamesStories()));
+sb.auth.onAuthStateChange((event,session)=>{if(session?.user)queueMicrotask(()=>{loadLamesStories().catch(()=>{});loadLamesSettings().catch(()=>{})})});
 
 if(chatUser){loadLamesStories().catch(()=>{});loadLamesSettings().catch(()=>{});}
 </script>
