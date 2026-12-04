@@ -85,7 +85,65 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 img{max-width:100%;height:auto}
 @media(max-width:700px){#intro .intro-backdrop{background-position:55% center}#intro .intro-orbit{inset:16% 2%}.intro-mark{letter-spacing:2px!important}.hero{background-position:55% center}}
 @media(prefers-reduced-motion:reduce){#intro .intro-backdrop,#intro .intro-mark,#intro .intro-title,#intro .intro-verse,#intro .intro-dedication,#intro .intro-enter,.intro-orbit,.intro-light,.hero:after,.hero-inner,.hero h1,.hero p,.hero .actions{animation:none!important}}
-body.soft-theme{--bg:#241522;--panel:#392238;--text:#fff7fa;--muted:#f0cbd9;background:radial-gradient(ellipse at 15% 10%,#a8496c55,transparent 36%),#241522}body.soft-theme .card,body.soft-theme .featured-poem{background:linear-gradient(145deg,#63334bcf,#2a1728ee)}body.soft-theme header{background:#281725eF}</style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
+body.soft-theme{--bg:#241522;--panel:#392238;--text:#fff7fa;--muted:#f0cbd9;background:radial-gradient(ellipse at 15% 10%,#a8496c55,transparent 36%),#241522}body.soft-theme .card,body.soft-theme .featured-poem{background:linear-gradient(145deg,#63334bcf,#2a1728ee)}body.soft-theme header{background:#281725eF}
+/* LAMES — focused layout and cinematic image clarity */
+@media(min-width:0px){
+  .grid,.grid.two,.grid.four,.featured-poems-grid,.gallery{
+    grid-template-columns:minmax(0,1fr)!important;
+    width:min(100%,900px)!important;
+    max-width:900px!important;
+    margin-inline:auto!important;
+    gap:22px!important;
+  }
+  .grid .card,.featured-poem,.gallery-item{width:100%;min-width:0}
+  .gallery-item{height:clamp(230px,42vw,390px)}
+  .category{min-height:230px}
+}
+#intro{background:#10070f!important}
+#intro:before{background:linear-gradient(110deg,#10070f45 0%,#250d2030 48%,#12070c40 100%),radial-gradient(ellipse at 50% 45%,#ed669022,transparent 62%)!important}
+#intro .intro-backdrop{
+  inset:0!important;
+  background-position:center 42%!important;
+  background-size:cover!important;
+  filter:saturate(1.08) contrast(1.12) brightness(1.08)!important;
+  animation:cinemaDrift 22s ease-in-out infinite alternate!important;
+}
+#intro .intro-backdrop:after{
+  background:linear-gradient(90deg,#10070f55 0%,#1d09172b 48%,#10070f55 100%),linear-gradient(0deg,#10070f55 0%,transparent 38%,#10070f22 100%)!important;
+}
+#intro .intro-vignette{background:radial-gradient(ellipse at center,transparent 42%,#09030855 100%)!important}
+#intro .intro-grain{opacity:.075!important}
+#intro .intro-content{
+  width:min(1000px,92vw)!important;
+  padding:clamp(20px,4vw,54px)!important;
+  border:1px solid #ffe5ef38;
+  border-radius:30px;
+  background:linear-gradient(145deg,#16091455,#16091422);
+  box-shadow:0 25px 90px #0005, inset 0 1px #ffffff20;
+  backdrop-filter:blur(3px);
+}
+#intro .intro-title{
+  text-shadow:0 5px 28px #210817cc,0 0 55px #ff7ba777!important;
+  filter:drop-shadow(0 12px 34px #160711cc)!important;
+}
+#intro .intro-verse{
+  color:#fff!important;
+  text-shadow:0 2px 5px #160711,0 8px 28px #000d!important;
+}
+#intro .intro-mark,#intro .intro-dedication{
+  color:#fff0d9!important;
+  text-shadow:0 2px 12px #000!important;
+}
+#intro .intro-enter{box-shadow:0 12px 38px #ed6a9a77,0 0 0 5px #fff1!important}
+@media(max-width:700px){
+  #intro .intro-backdrop{background-position:center center!important}
+  #intro .intro-content{width:92vw!important;padding:22px 15px!important;border-radius:22px}
+  #intro .intro-title{font-size:clamp(72px,22vw,125px)!important}
+  #intro .intro-verse{font-size:clamp(15px,4.2vw,19px)!important}
+  .grid,.grid.two,.grid.four,.featured-poems-grid,.gallery{gap:16px!important}
+}
+
+</style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
 <div class="intro-backdrop"></div><div class="intro-grain"></div><div class="intro-vignette"></div>
 <div class="intro-light one"></div><div class="intro-light two"></div><div class="intro-orbit"></div><div class="intro-stars"></div>
 <div class="intro-content">
