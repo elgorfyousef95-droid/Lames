@@ -807,7 +807,7 @@ body.lames-light .tool-output{background:#fff;color:#2a2022}
   </div>
   <div class="chat-modal" id="chatNewModal" hidden><div class="chat-modal-card"><button class="chat-modal-close" id="chatNewClose">×</button><div class="kicker">CREATE A PRIVATE CHAT</div><h3>محادثة جديدة</h3><div class="field"><label for="chatNewUser">اسم المستخدم</label><input id="chatNewUser" placeholder="اكتب اسم المستخدم بدون @"></div><div class="field"><label for="chatGroupTitle">اسم المجموعة (اختياري)</label><input id="chatGroupTitle" placeholder="اتركه فارغًا لمحادثة فردية"></div><p class="auth-note">لإنشاء مجموعة، اكتب أسماء المستخدمين مفصولة بفاصلة، واسم المجموعة.</p><button class="primary" id="chatCreateConversation">إنشاء وفتح المحادثة</button></div></div>
   <div class="chat-modal" id="chatProfileModal" hidden><div class="chat-modal-card"><button class="chat-modal-close" id="chatProfileClose">×</button><div class="kicker">YOUR LAMES IDENTITY</div><h3>تعديل ملفك</h3><div class="field"><label for="chatEditName">الاسم الظاهر</label><input id="chatEditName" maxlength="60"></div><div class="field"><label for="chatEditAbout">نبذة قصيرة</label><input id="chatEditAbout" maxlength="120"></div><button class="primary" id="chatSaveProfile">حفظ التعديلات</button></div></div>
-<div class="lames-call-overlay" id="lamesCallOverlay" hidden><div class="lames-call-panel"><div class="lames-call-head"><div><small id="lamesCallMode">LAMES SECURE CALL</small><h3 id="lamesCallName">مكالمة لميس</h3><p id="lamesCallState">جاري تجهيز الاتصال...</p></div><button class="mini" id="lamesCallClose" aria-label="إغلاق">×</button></div><div class="lames-call-stage"><div class="lames-call-avatar" id="lamesCallAvatar">L</div><video id="lamesRemoteVideo" autoplay playsinline></video><video id="lamesLocalVideo" autoplay playsinline muted></video></div><div class="lames-call-actions"><button class="mini" id="lamesCallMic">كتم الميكروفون</button><button class="mini" id="lamesCallCamera">إيقاف الكاميرا</button><button class="mini accept" id="lamesCallAccept" hidden>قبول المكالمة</button><button class="mini reject" id="lamesCallReject" hidden>رفض</button><button class="mini hangup" id="lamesCallHangup">إنهاء المكالمة</button></div></div></div></section>
+<div class="lames-call-overlay" id="lamesCallOverlay" hidden><div class="lames-call-panel"><div class="lames-call-head"><div><small id="lamesCallMode">LAMES SECURE CALL</small><h3 id="lamesCallName">مكالمة لميس</h3><p id="lamesCallState">جاري تجهيز الاتصال...</p></div><button class="mini" id="lamesCallClose" aria-label="إغلاق">×</button></div><div class="lames-call-stage"><div class="lames-call-avatar" id="lamesCallAvatar">L</div><video id="lamesRemoteVideo" autoplay playsinline></video><video id="lamesLocalVideo" autoplay playsinline muted></video><audio id="lamesRemoteAudio" autoplay></audio></div><div class="lames-call-actions"><button class="mini" id="lamesCallMic">كتم الميكروفون</button><button class="mini" id="lamesCallCamera">إيقاف الكاميرا</button><button class="mini accept" id="lamesCallAccept" hidden>قبول المكالمة</button><button class="mini reject" id="lamesCallReject" hidden>رفض</button><button class="mini hangup" id="lamesCallHangup">إنهاء المكالمة</button></div></div></div></section>
 <section class="page" id="tools"><div class="head"><div class="kicker">LAMES FEATURE LIBRARY</div><h2>مكتبة لميس — 64 خاصية</h2><p>كل أداة لها صفحة مستقلة ووظيفة محددة. استخدم البحث أو اختار القسم المناسب.</p></div><div class="tool-filter-row" id="toolFilters"></div><div class="tool-library-grid" id="toolLibraryGrid"></div></section><div id="featurePages"></div></main><footer><div class="brand">LAMES <b>♥</b></div><p>لميس — كل حكاية حلوة تستاهل تتكتب.</p><button class="mini" data-go="about">عن لميس والخصوصية</button><p>صُنعت بكل حب — لميس</p></footer><nav class="mobile-dock" id="mobileDock"><button data-page="home" class="active"><i>⌂</i><small>الرئيسية</small></button><button data-page="poems"><i>▤</i><small>القصائد</small></button><button data-page="tools"><i>⌘</i><small>الخصائص</small></button><button data-page="memories"><i>▧</i><small>الذكريات</small></button><button data-page="chat"><i>◉</i><small>المراسلة</small></button></nav><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
 <script>
 const poems=[
@@ -1133,7 +1133,7 @@ function setChatSignedIn(signed){
 async function loadChatProfile(){
  const {data:{user},error}=await sb.auth.getUser();if(error)throw error;
  if(!user){chatUser=null;chatProfile=null;setChatSignedIn(false);return}
- chatUser=user;await ensureChatProfile(user);await syncLamesData();setChatSignedIn(true);await loadChatList();await startCallInbox();await startCallInbox();
+ chatUser=user;await ensureChatProfile(user);await syncLamesData();setChatSignedIn(true);await loadChatList();await startCallInbox();
 }
 async function callAccountAuth(payload){
  const response=await fetch(LAMES_SUPABASE_URL+'/functions/v1/lames-account-auth',{
@@ -1308,7 +1308,7 @@ function showCallControls(incoming){$c('lamesCallAccept').hidden=!incoming;$c('l
 function showCallMedia(type){const v=type==='video';$c('lamesRemoteVideo').style.display=v?'block':'none';$c('lamesLocalVideo').style.display=v?'block':'none';$c('lamesCallAvatar').style.display=v?'none':'grid'}
 function attachCallMedia(){
  if(!callPc)return;
- callPc.ontrack=e=>{if(e.streams[0])$c('lamesRemoteVideo').srcObject=e.streams[0];callStatus('متصل — المكالمة شغالة')};
+ callPc.ontrack=e=>{if(e.streams[0]){$c('lamesRemoteVideo').srcObject=e.streams[0];$c('lamesRemoteAudio').srcObject=e.streams[0];$c('lamesRemoteAudio').muted=activeCallType==='video'}callStatus('متصل — المكالمة شغالة')};
  callPc.onicecandidate=async e=>{if(!e.candidate)return;const row={call_id:activeCallId,user_id:chatUser.id,candidate:e.candidate.toJSON()};if(!activeCallId){pendingLocalIce.push(row);return}const {error}=await sb.from('lames_call_ice_candidates').insert(row);if(error)console.warn('Lames call ICE:',error.message)};
  callPc.onconnectionstatechange=()=>{const s=callPc?.connectionState;if(s==='connected')callStatus('متصل — جودة الاتصال مستقرة');else if(s==='connecting')callStatus('جاري توصيل الطرفين...');else if(s==='failed')callStatus('فشل الاتصال. قد تحتاج الشبكة إلى خادم TURN.')};
 }
@@ -1324,7 +1324,7 @@ async function attachCallChannel(id){
   if(callIsCaller&&row.answer&&callPc&&!callPc.remoteDescription){try{await callPc.setRemoteDescription(new RTCSessionDescription(row.answer));await flushRemoteIce();callStatus('تم الرد — جاري توصيل الصوت والصورة')}catch(e){callStatus('تعذر استقبال الرد: '+e.message)}}
   if(['rejected','ended','missed','cancelled'].includes(row.status)){callStatus(row.status==='rejected'?'تم رفض المكالمة':'انتهت المكالمة');cleanupCall(false)}
  }).subscribe(async status=>{
-  if(status==='SUBSCRIBED'){const {data}=await sb.from('lames_call_ice_candidates').select('user_id,candidate').eq('call_id',id).order('created_at');for(const row of data||[])if(row.user_id!==chatUser.id)await addRemoteIce(row.candidate)}
+  if(status==='SUBSCRIBED'){const {data}=await sb.from('lames_call_ice_candidates').select('user_id,candidate').eq('call_id',id).order('created_at');for(const row of data||[])if(row.user_id!==chatUser.id)await addRemoteIce(row.candidate);if(callIsCaller){const {data:session}=await sb.from('lames_call_sessions').select('answer,status').eq('id',id).maybeSingle();if(session?.answer&&callPc&&!callPc.remoteDescription){await callPc.setRemoteDescription(new RTCSessionDescription(session.answer));await flushRemoteIce()}if(session&&['rejected','ended','missed','cancelled'].includes(session.status))cleanupCall(false)}}
  });
 }
 async function startCallInbox(){
@@ -1372,7 +1372,7 @@ async function cleanupCall(updateStatus=true){
  if(callPc){callPc.ontrack=null;callPc.onicecandidate=null;callPc.close();callPc=null}
  if(localCallStream){localCallStream.getTracks().forEach(t=>t.stop());localCallStream=null}
  if(remoteCallStream){remoteCallStream.getTracks().forEach(t=>t.stop());remoteCallStream=null}
- $c('lamesRemoteVideo').srcObject=null;$c('lamesLocalVideo').srcObject=null;activeCallId=null;activeCallPeer=null;incomingCall=null;pendingRemoteIce=[];pendingLocalIce=[];callOverlay(false)
+ $c('lamesRemoteVideo').srcObject=null;$c('lamesLocalVideo').srcObject=null;$c('lamesRemoteAudio').srcObject=null;activeCallId=null;activeCallPeer=null;incomingCall=null;pendingRemoteIce=[];pendingLocalIce=[];callOverlay(false)
 }
 $c('chatAudioCall').onclick=()=>startLamesCall('audio').catch(e=>chatToast(e.message));
 $c('chatVideoCall').onclick=()=>startLamesCall('video').catch(e=>chatToast(e.message));
@@ -1381,7 +1381,7 @@ $c('lamesCallHangup').onclick=()=>cleanupCall(true);$c('lamesCallClose').onclick
 $c('lamesCallMic').onclick=()=>{const t=localCallStream?.getAudioTracks()[0];if(t){t.enabled=!t.enabled;$c('lamesCallMic').textContent=t.enabled?'كتم الميكروفون':'تشغيل الميكروفون'}};
 $c('lamesCallCamera').onclick=()=>{const t=localCallStream?.getVideoTracks()[0];if(t){t.enabled=!t.enabled;$c('lamesCallCamera').textContent=t.enabled?'إيقاف الكاميرا':'تشغيل الكاميرا'}};
 
-sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){if(callInboxChannel)sb.removeChannel(callInboxChannel);callInboxChannel=null;cleanupCall(false);chatUser=null;chatProfile=null;setChatSignedIn(false)}else if(session?.user){chatUser=session.user;queueMicrotask(async()=>{try{await ensureChatProfile(session.user);setChatSignedIn(true);await loadChatList()}catch(e){chatToast(e.message)}})}});
+sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){if(callInboxChannel)sb.removeChannel(callInboxChannel);callInboxChannel=null;cleanupCall(false);chatUser=null;chatProfile=null;setChatSignedIn(false)}else if(session?.user){chatUser=session.user;queueMicrotask(async()=>{try{await ensureChatProfile(session.user);setChatSignedIn(true);await loadChatList();await startCallInbox()}catch(e){chatToast(e.message)}})}});
 document.querySelectorAll('[data-go="chat"],[data-page="chat"]').forEach(b=>b.addEventListener('click',()=>{if(chatUser)loadChatList().catch(e=>chatToast(e.message))}));
 try{await loadChatProfile()}catch(e){console.error(e);chatToast('تعذر الاتصال بخدمة المحادثات. تحقق من اتصال الإنترنت.')}
 </script>
