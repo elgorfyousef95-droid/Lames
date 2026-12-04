@@ -311,19 +311,157 @@ body.soft-theme{--bg:#241522;--panel:#392238;--text:#fff7fa;--muted:#f0cbd9;back
 @media(max-width:700px){.poem-cinematic{border-radius:22px!important}.featured-poem.poem-cinematic{min-height:250px!important}}
 @media(prefers-reduced-motion:reduce){.poem-cinematic:before{animation:none!important}}
 
+
+/* LAMES complete cinematic refresh */
+:root{--rose-ink:#160913;--rose-panel:#21101d;--rose-line:rgba(255,221,235,.16);--rose-accent:#ed8caf}
+header{height:78px;padding-inline:clamp(14px,3vw,48px);background:rgba(12,5,12,.84);border-bottom-color:rgba(255,220,235,.18)}
+.brand{font-size:27px;letter-spacing:3px}
+nav{gap:4px}nav button{font-size:12px;padding:10px 12px}
+nav button.chat-nav{background:linear-gradient(120deg,#8f3157,#d76d92);color:#fff;border:1px solid #ffc4d9}
+.head-actions{align-items:center}.chat-head-btn{font-size:12px;padding:9px 14px}
+.page:not(#home){position:relative;isolation:isolate;min-height:calc(100vh - 78px);padding-top:clamp(48px,7vw,88px);padding-bottom:90px;background-size:cover;background-position:center;background-attachment:fixed}
+.page:not(#home):before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,5,13,.86),rgba(18,7,17,.9)),radial-gradient(ellipse at 50% 10%,rgba(205,75,120,.16),transparent 55%)}
+#categories{background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1800&q=88')}
+#poems{background-image:url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=1800&q=88')}
+#studio{background-image:url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1800&q=88')}
+#letter{background-image:url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=1800&q=88')}
+#memories{background-image:url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1800&q=88')}
+#dates{background-image:url('https://images.unsplash.com/photo-1500530850850-0a7e9c8f4d8e?auto=format&fit=crop&w=1800&q=88')}
+#gallery{background-image:url('https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=88')}
+#gifts{background-image:url('https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=1800&q=88')}
+#diary{background-image:url('https://images.unsplash.com/photo-1455390582262-044ccharge?auto=format&fit=crop&w=1800&q=88')}
+#about{background-image:url('https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1800&q=88')}
+.hero{min-height:calc(100svh - 78px);background-image:linear-gradient(180deg,rgba(10,4,11,.42),rgba(12,4,11,.68)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2200&q=90')!important;background-position:center 43%!important}
+.hero-inner{max-width:980px;padding:30px 20px}
+.hero h1{font-size:clamp(76px,15vw,170px);letter-spacing:4px}
+.hero p{max-width:760px;font-size:clamp(16px,2.1vw,22px)}
+.hero .actions{gap:12px}
+.hero .actions button{min-height:48px;padding-inline:22px}
+.featured-poems-wrap{background:linear-gradient(180deg,rgba(15,6,14,.96),rgba(39,14,31,.96),rgba(15,6,14,.97))}
+.card,.formbox,.featured-poem{backdrop-filter:blur(12px);border-color:rgba(255,221,235,.22)}
+.head h2{font-size:clamp(30px,5vw,52px)}
+.formbox{background:linear-gradient(145deg,rgba(54,21,43,.94),rgba(17,8,17,.94));box-shadow:0 25px 90px rgba(0,0,0,.35)}
+.category{border-radius:24px;min-height:245px}
+footer{background:linear-gradient(180deg,#100710,#080408);border-top-color:rgba(255,221,235,.2)}
+#intro .intro-backdrop{background-image:url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=2200&q=90')!important;background-position:center 42%!important}
+#intro .intro-backdrop:after{background:linear-gradient(180deg,rgba(8,3,9,.28),rgba(8,3,9,.06) 45%,rgba(8,3,9,.65))!important}
+.chat-page-head{max-width:1400px;margin:0 auto 26px;display:flex;align-items:flex-end;justify-content:space-between;gap:18px}
+.chat-page-head h2{font-size:clamp(29px,4vw,46px);margin:7px 0;color:#ffe6ef}
+.chat-page-head p{color:#e5c6d3;margin:0;line-height:1.9}
+.chat-head-actions{display:flex;align-items:center;gap:10px}
+.chat-secure-label{font-size:11px;color:#f1cad9;border:1px solid var(--rose-line);border-radius:999px;padding:9px 13px;background:#fff1}
+.chat-auth,.chat-app{width:min(1400px,100%);margin:0 auto;border:1px solid rgba(255,220,235,.22);border-radius:28px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.42);background:rgba(19,9,18,.92);backdrop-filter:blur(18px)}
+.chat-auth{display:grid;grid-template-columns:1.05fr .95fr;min-height:530px}
+.auth-visual{position:relative;isolation:isolate;overflow:hidden;padding:clamp(28px,5vw,68px);display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,rgba(29,8,24,.5),rgba(13,5,14,.85)),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1200&q=88') center/cover}
+.auth-visual h3{font-size:clamp(30px,4vw,48px);line-height:1.35;margin:14px 0;color:#fff0f5;max-width:560px}
+.auth-visual p{max-width:500px;line-height:2;color:#f2dce5}
+.auth-points{display:flex;flex-wrap:wrap;gap:9px;margin-top:20px}
+.auth-points span{border:1px solid #fff4;border-radius:999px;padding:8px 12px;font-size:11px;background:#180b17a6}
+.auth-orb{position:absolute;z-index:-1;width:260px;height:260px;border-radius:50%;right:-70px;top:-80px;background:#ef83ae33;filter:blur(15px)}
+.auth-form-wrap{padding:clamp(24px,4vw,54px);display:flex;flex-direction:column;justify-content:center}
+.auth-mode{display:flex;gap:8px;margin-bottom:26px;padding:5px;background:#fff1;border-radius:14px}
+.auth-mode-btn{flex:1;border:0;border-radius:10px;padding:11px;background:transparent;color:#e9ced9;font-weight:800}
+.auth-mode-btn.active{background:linear-gradient(120deg,#a43b65,#df83a3);color:white}
+.auth-submit{width:100%;margin-top:8px;min-height:48px}
+.auth-note{font-size:11px;line-height:1.9;color:#cdb2c0}
+.chat-app{display:grid;grid-template-columns:340px minmax(0,1fr);min-height:680px;height:min(76vh,850px);background:#130b13}
+.chat-sidebar{min-width:0;display:flex;flex-direction:column;border-left:1px solid var(--rose-line);background:linear-gradient(180deg,rgba(43,18,36,.97),rgba(20,10,20,.98))}
+.chat-me-row{display:flex;align-items:center;gap:10px;padding:17px;border-bottom:1px solid var(--rose-line)}
+.chat-avatar{width:44px;height:44px;flex:0 0 44px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f3b2ca,#8f3158);color:#321021;font-weight:900;font-size:18px;overflow:hidden;background-size:cover;background-position:center}
+.chat-me-meta{display:grid;gap:2px;min-width:0;flex:1}.chat-me-meta strong{font-size:13px}.chat-me-meta small{font-size:10px;color:#cbaebe}
+.chat-tools{padding:14px;display:grid;gap:9px}
+.chat-tools input,.chat-room-tools input{min-width:0;width:100%;border:1px solid var(--rose-line);background:#fff1;color:#fff;border-radius:12px;padding:11px 13px;outline:none}
+.chat-tools .primary{width:100%;padding:10px}
+.chat-list-title{padding:4px 17px 10px;display:flex;justify-content:space-between;color:#f4d7e3;font-weight:800;font-size:12px}
+.chat-list-title small{color:#d99ab4}
+.chat-conversation-list{overflow:auto;flex:1;padding:4px 8px}
+.chat-contact{width:100%;border:0;border-radius:15px;background:transparent;color:#fff;display:flex;align-items:center;gap:10px;text-align:right;padding:11px 9px;cursor:pointer}
+.chat-contact:hover,.chat-contact.active{background:linear-gradient(90deg,#d46b9222,#fff1)}
+.chat-contact-info{min-width:0;flex:1;display:grid;gap:4px}
+.chat-contact-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chat-contact-top strong{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-contact-top small,.chat-contact-preview{font-size:10px;color:#c6a8b7}
+.chat-contact-preview{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chat-unread{background:#e78cac;color:#351225;border-radius:999px;min-width:18px;height:18px;display:grid;place-items:center;font-size:10px;font-weight:900}
+.chat-sidebar-foot{padding:13px 17px;border-top:1px solid var(--rose-line);font-size:10px;letter-spacing:1px;color:#e7b4c8;display:flex;justify-content:space-between}
+.chat-sidebar-foot span{letter-spacing:0;color:#a88b9a}
+.chat-conversation{min-width:0;position:relative;background:linear-gradient(180deg,rgba(15,7,15,.9),rgba(29,12,25,.95)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85') center/cover}
+.chat-welcome{height:100%;min-height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.welcome-mark{width:92px;height:92px;border:1px solid #ffc4d944;border-radius:28px;display:grid;place-items:center;font:900 48px Georgia;color:#f5bfd2;background:linear-gradient(135deg,#a33b6544,#fff1);box-shadow:0 20px 60px #0005}
+.chat-welcome h3{font-size:27px;margin:22px 0 6px}.chat-welcome p{color:#cdb6c2;line-height:1.9;max-width:400px}
+.chat-room{height:100%;display:flex;flex-direction:column;min-height:0}
+.chat-room-head{min-height:76px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(29,12,25,.92);border-bottom:1px solid var(--rose-line)}
+.chat-room-person{display:flex;align-items:center;gap:10px;min-width:0}
+.chat-room-person>div:last-child{display:grid;gap:3px}.chat-room-person strong{font-size:13px}.chat-room-person small{font-size:10px;color:#c9aab9}
+.chat-room-tools{display:flex;align-items:center;gap:8px}.chat-room-tools input{width:min(220px,22vw);padding:9px}
+.chat-messages{flex:1;overflow:auto;padding:22px clamp(12px,3vw,35px);display:flex;flex-direction:column;gap:11px;scroll-behavior:smooth}
+.chat-day-divider{text-align:center;color:#d9bdca;font-size:10px;margin:8px auto;padding:6px 12px;border:1px solid var(--rose-line);border-radius:99px;background:#1b101b}
+.chat-bubble{max-width:min(78%,560px);align-self:flex-start;position:relative;padding:11px 13px 8px;border:1px solid rgba(255,255,255,.1);border-radius:17px 17px 17px 5px;background:rgba(53,31,49,.92);box-shadow:0 8px 24px #0002;overflow-wrap:anywhere}
+.chat-bubble.mine{align-self:flex-end;background:linear-gradient(135deg,rgba(139,49,88,.97),rgba(91,31,63,.97));border-radius:17px 17px 5px 17px}
+.chat-bubble-author{font-size:10px;color:#f4b6ce;margin-bottom:5px;font-weight:800}
+.chat-bubble-text{font-size:13px;line-height:1.8;white-space:pre-wrap;color:#fff3f7}
+.chat-bubble-meta{display:flex;justify-content:flex-end;align-items:center;gap:7px;color:#d4b6c5;font-size:9px;margin-top:5px}
+.chat-bubble-actions{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
+.chat-bubble-actions button{border:1px solid #fff2;background:#fff1;color:#f9dce7;border-radius:8px;padding:4px 7px;font-size:9px}
+.chat-reply-quote{border-right:2px solid #f4a9c5;padding:5px 8px;margin-bottom:7px;background:#fff1;border-radius:7px;font-size:10px;color:#efd0dc}
+.chat-media{display:block;max-width:min(100%,340px);max-height:290px;border-radius:12px;margin-top:7px}
+.chat-file-link{display:inline-block;color:#ffd7e5;text-decoration:underline;margin-top:8px;font-size:12px}
+.chat-reaction-row{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap}
+.chat-reaction-row button{border:1px solid #fff2;background:#fff1;color:white;border-radius:99px;padding:3px 8px;font-size:10px}
+.chat-reply-preview{padding:8px 15px;display:flex;align-items:center;justify-content:space-between;background:#3a1a30;border-top:1px solid var(--rose-line);font-size:11px}
+.chat-reply-preview button{border:0;background:none;color:#f7b6ce}
+.chat-composer{display:flex;align-items:flex-end;gap:8px;padding:12px 14px;background:rgba(25,11,22,.97);border-top:1px solid var(--rose-line)}
+.chat-composer textarea{flex:1;min-width:0;max-height:130px;resize:none;border:1px solid #fff2;border-radius:15px;background:#fff1;color:white;padding:12px 13px;outline:none;line-height:1.6}
+.chat-attach,.chat-voice,.chat-send{border:1px solid var(--rose-line);border-radius:12px;padding:11px 12px;color:#ffe3ed;background:#fff1;font-size:11px;font-weight:800;cursor:pointer;white-space:nowrap}
+.chat-send{background:linear-gradient(120deg,#b54773,#e183a3);color:white;border:0;min-width:70px}
+.chat-composer-hint{text-align:center;color:#a88c9b;font-size:9px;padding:0 10px 9px;background:#190c17}
+.chat-empty-small{padding:22px 12px;text-align:center;color:#bfa7b4;font-size:11px;line-height:1.8}
+.chat-modal{position:fixed;inset:0;z-index:100;background:rgba(5,2,6,.82);backdrop-filter:blur(12px);display:grid;place-items:center;padding:18px}
+.chat-modal[hidden]{display:none}
+.chat-modal-card{width:min(480px,100%);position:relative;padding:28px;border:1px solid #ffd7e533;border-radius:23px;background:linear-gradient(145deg,#3b1a31,#170a17);box-shadow:0 25px 90px #0009}
+.chat-modal-card h3{font-size:25px;margin:8px 0 22px}
+.chat-modal-close{position:absolute;left:15px;top:10px;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+.chat-modal-card .primary{width:100%;margin-top:10px}
+[hidden]{display:none!important}
+@media(max-width:1050px){nav{max-height:75vh;overflow:auto}.chat-app{grid-template-columns:290px minmax(0,1fr)}.chat-room-tools input{width:150px}}
+@media(max-width:760px){
+ header{height:66px}.brand{font-size:22px}.head-actions .chat-head-btn{display:none}
+ .page:not(#home){min-height:calc(100svh - 66px);padding:48px 4vw 70px;background-attachment:scroll}
+ .hero{min-height:calc(100svh - 66px)}
+ .chat-page-head{align-items:flex-start;flex-direction:column}
+ .chat-auth{grid-template-columns:1fr;min-height:0}
+ .auth-visual{min-height:240px;padding:25px}.auth-visual h3{font-size:29px}.auth-visual p{font-size:12px}
+ .auth-form-wrap{padding:22px}
+ .chat-app{height:calc(100svh - 220px);min-height:620px;grid-template-columns:1fr;position:relative;overflow:hidden}
+ .chat-sidebar{position:absolute;inset:0;z-index:2;transition:transform .3s ease;transform:translateX(0);border:0}
+ .chat-app.room-open .chat-sidebar{transform:translateX(105%)}
+ .chat-conversation{position:absolute;inset:0;z-index:1}
+ .chat-room-head{min-height:68px;padding:9px 12px}
+ .chat-room-tools input{width:120px;font-size:10px}
+ .chat-messages{padding:15px 10px}
+ .chat-bubble{max-width:88%}
+ .chat-composer{padding:9px 8px;gap:5px}
+ .chat-attach,.chat-voice{padding:10px 8px;font-size:10px}
+ .chat-send{min-width:56px;padding:10px 9px}
+ .chat-welcome{min-height:620px}
+ .chat-room-person .chat-avatar{width:38px;height:38px;flex-basis:38px}
+ .chat-room-tools .mini{font-size:9px;padding:7px}
+}
+@media(max-width:420px){.chat-room-tools input{width:85px}.chat-composer-hint{font-size:8px}.chat-page-head p{font-size:12px}}
+
 </style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
 <div class="intro-backdrop"></div><div class="intro-grain"></div><div class="intro-vignette"></div>
 <div class="intro-light one"></div><div class="intro-light two"></div><div class="intro-orbit"></div><div class="intro-stars"></div>
 <div class="intro-content">
 <div class="intro-mark">A STORY WRITTEN WITH THE HEART</div>
 <div class="intro-title">لميس</div>
-<p class="intro-verse"><span>يا لميس يا حكاية مرسومة على نور</span><br><span>يا وردة في عز الشتا بتفتح ألف سور</span><br><span>كل صورة ليها ذكرى، وكل نبضة ليها كلام</span><br><span>والليلة دي نبدأ حكاية تليق بأحلى الأحلام</span></p>
+<p class="intro-verse"><span>في كل حكاية جميلة بداية تستحق أن تُروى</span><br><span>وفي كل رسالة مساحة لقلب يقول اللي جواه</span><br><span>صور وذكريات وقصائد ومحادثات في عالم واحد</span><br><span>أهلًا بك في لميس… حكايتك تبدأ من هنا</span></p>
 <div class="intro-rule"></div><div class="intro-dedication">مشهد أول… وحكاية لسه بتبدأ</div>
 <div style="margin-top:30px"><button class="intro-enter" id="enterSite">ابدأ الحكاية</button></div>
 </div></div><div id="particles"></div>
-<header><a class="brand" href="#home" data-page="home">LAMES <b>♥</b></a><button class="icon-btn menu" id="menu">☰</button><nav id="nav"><button data-page="home" class="active">الرئيسية</button><button data-page="categories">التصنيفات</button><button data-page="poems">مكتبة القصائد</button><button data-page="studio">استوديو الرسائل</button><button data-page="letter">جواب حب</button><button data-page="memories">دفتر الذكريات</button><button data-page="dates">مواعيدنا</button><button data-page="gallery">معرض الخلفيات</button><button data-page="gifts">بطاقات الإهداء</button><button data-page="diary">يومياتي</button><button data-page="about">عن لميس</button></nav><div class="head-actions"><button class="icon-btn" id="theme">☾</button><button class="pill" id="dailyTop">رسالة اليوم ♥</button></div></header>
+<header><a class="brand" href="#home" data-page="home">LAMES <b>♥</b></a><button class="icon-btn menu" id="menu">☰</button><nav id="nav"><button data-page="home" class="active">الرئيسية</button><button data-page="categories">التصنيفات</button><button data-page="poems">مكتبة القصائد</button><button data-page="studio">استوديو الرسائل</button><button data-page="letter">جواب حب</button><button data-page="memories">دفتر الذكريات</button><button data-page="dates">مواعيدنا</button><button data-page="gallery">معرض الخلفيات</button><button data-page="gifts">بطاقات الإهداء</button><button data-page="diary">يومياتي</button><button data-page="about">عن لميس</button><button data-page="chat" class="chat-nav">المراسلة</button></nav><div class="head-actions"><button class="icon-btn" id="theme" aria-label="تغيير المظهر">☾</button><button class="pill" id="dailyTop">رسالة اليوم</button><button class="pill chat-head-btn" data-go="chat">افتح المحادثات</button></div></header>
 <main>
-<section class="page active" id="home" style="padding:0"><div class="hero"><div class="hero-inner"><div class="eyebrow">A LITTLE UNIVERSE MADE OF LOVE</div><h1>لميس</h1><p>مش مجرد موقع… دي مساحة للحكايات اللي بنحبها، والكلام اللي بيتقال بصعوبة، والذكريات اللي تستاهل تفضل عايشة.</p><div class="actions"><button class="primary" data-go="poems">ادخل مكتبة الحب</button><button class="secondary" data-go="studio">اكتب رسالة مخصوص</button><button class="secondary" data-go="gallery">شوف عالم الصور</button></div><div class="scroll">كل تفصيلة هنا معمولة علشان تحكي إحساس ♥</div></div></div><section class="featured-poems-wrap"><div class="head"><div class="kicker">WORDS FROM THE HEART</div><h2>قصائد لميس — بحجم الحكاية</h2><p>قصائد كاملة، واضحة، وكل واحدة فيها عشرين سطر من الإحساس.</p></div><div class="featured-poems-grid" id="featuredPoems"></div><div style="text-align:center;margin-top:28px"><button class="primary" data-go="poems">افتح مكتبة القصائد كاملة</button></div></section><div style="padding:55px 5vw"><div class="head"><div class="kicker">WELCOME TO LAMES</div><h2>عالم كامل… مش مجرد صفحة</h2><p>اختار من تجارب مختلفة، وكل تجربة ليها أدواتها وتفاصيلها.</p></div><div class="grid four"><div class="card card-body"><div class="stat">01</div><h3>قصائد بالمصري</h3><p>مكتبة وتصنيفات ومفضلة ونسخ ومشاركة.</p><button class="mini" data-go="poems">افتح المكتبة</button></div><div class="card card-body"><div class="stat">02</div><h3>استوديو الرسائل</h3><p>رسائل بالاسم والمزاج والتفاصيل اللي تختارها.</p><button class="mini" data-go="studio">ابدأ الكتابة</button></div><div class="card card-body"><div class="stat">03</div><h3>دفتر الذكريات</h3><p>احفظ لحظاتك وتواريخك على جهازك.</p><button class="mini" data-go="memories">افتح الدفتر</button></div><div class="card card-body"><div class="stat">04</div><h3>بطاقات الإهداء</h3><p>صمم بطاقة بكلامك وانسخها أو شاركها.</p><button class="mini" data-go="gifts">صمم بطاقة</button></div></div></div></section>
+<section class="page active" id="home" style="padding:0"><div class="hero"><div class="hero-inner"><div class="eyebrow">LAMES — YOUR PRIVATE WORLD</div><h1>لميس</h1><p>عالم متكامل للحكايات والمشاعر؛ قصائد ورسائل وصور وذكريات، ومعاه مساحة مراسلة خاصة تجمع الكلام اللي بينكم في مكان واحد.</p><div class="actions"><button class="primary" data-go="poems">ادخل مكتبة الحب</button><button class="secondary" data-go="studio">اكتب رسالة مخصوص</button><button class="secondary" data-go="gallery">شوف عالم الصور</button><button class="secondary" data-go="chat">ابدأ محادثة خاصة</button></div><div class="scroll">كل تفصيلة هنا معمولة علشان تحكي إحساس ♥</div></div></div><section class="featured-poems-wrap"><div class="head"><div class="kicker">WORDS FROM THE HEART</div><h2>قصائد لميس — بحجم الحكاية</h2><p>قصائد كاملة، واضحة، وكل واحدة فيها عشرين سطر من الإحساس.</p></div><div class="featured-poems-grid" id="featuredPoems"></div><div style="text-align:center;margin-top:28px"><button class="primary" data-go="poems">افتح مكتبة القصائد كاملة</button></div></section><div style="padding:55px 5vw"><div class="head"><div class="kicker">WELCOME TO LAMES</div><h2>عالم كامل… مش مجرد صفحة</h2><p>اختار من تجارب مختلفة، وكل تجربة ليها أدواتها وتفاصيلها.</p></div><div class="grid four"><div class="card card-body"><div class="stat">01</div><h3>قصائد بالمصري</h3><p>مكتبة وتصنيفات ومفضلة ونسخ ومشاركة.</p><button class="mini" data-go="poems">افتح المكتبة</button></div><div class="card card-body"><div class="stat">02</div><h3>استوديو الرسائل</h3><p>رسائل بالاسم والمزاج والتفاصيل اللي تختارها.</p><button class="mini" data-go="studio">ابدأ الكتابة</button></div><div class="card card-body"><div class="stat">03</div><h3>دفتر الذكريات</h3><p>احفظ لحظاتك وتواريخك على جهازك.</p><button class="mini" data-go="memories">افتح الدفتر</button></div><div class="card card-body"><div class="stat">04</div><h3>بطاقات الإهداء</h3><p>صمم بطاقة بكلامك وانسخها أو شاركها.</p><button class="mini" data-go="gifts">صمم بطاقة</button></div></div></div></section>
 <section class="page" id="categories"><div class="head"><div class="kicker">CHOOSE YOUR FEELING</div><h2>التصنيفات والمشاعر</h2><p>كل حالة وليها بابها… اختار اللي قريب من قلبك.</p></div><div class="grid"><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=850&q=85')"><div><h3>غرام وحب</h3><small>كلام دافي واعترافات</small><p><button class="mini" data-go="poems">اكتشف القصائد</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=850&q=85')"><div><h3>اشتياق وحنين</h3><small>لما المسافة تطول</small><p><button class="mini" data-go="poems">اكتشف القصائد</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=850&q=85')"><div><h3>عتاب ومصالحة</h3><small>كلام يرجع القلوب لبعض</small><p><button class="mini" data-go="studio">اكتب رسالة</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=850&q=85')"><div><h3>صباح ومساء</h3><small>رسائل لبداية اليوم ونهايته</small><p><button class="mini" data-go="studio">اكتب رسالة</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1518895949257-7621c3c786d7?auto=format&fit=crop&w=850&q=85')"><div><h3>وعود واهتمام</h3><small>السند والأمان</small><p><button class="mini" data-go="poems">اكتشف القصائد</button></p></div></div><div class="card category" style="background-image:linear-gradient(0deg,#17091488,#17091422),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=850&q=85')"><div><h3>ذكريات ولقاء</h3><small>أول مرة وأحلى لحظة</small><p><button class="mini" data-go="memories">سجل ذكرى</button></p></div></div></div></section>
 <section class="page" id="poems"><div class="head"><div class="kicker">THE POETRY LIBRARY</div><h2>مكتبة قصائد لميس</h2><p>قصائد عامية مصرية أصلية، مع بحث وتصنيف ومفضلة ونسخ ومشاركة.</p></div><div class="toolbar"><input id="poemSearch" placeholder="ابحث بعنوان القصيدة أو كلمة..." style="max-width:290px;background:#ffffff0b;border:1px solid var(--line);color:white;border-radius:99px;padding:10px 16px"><button class="chip active" data-filter="الكل">الكل</button><button class="chip" data-filter="غرام">غرام</button><button class="chip" data-filter="اشتياق">اشتياق</button><button class="chip" data-filter="عتاب">عتاب</button><button class="chip" data-filter="رومانسي">رومانسي</button><button class="chip" data-filter="صباح">صباح</button><button class="chip" data-filter="مفضلة">المفضلة ♡</button></div><div class="grid" id="poemGrid"></div></section>
 <section class="page" id="studio"><div class="head"><div class="kicker">MESSAGE CREATOR</div><h2>استوديو الرسائل</h2><p>ركّب رسالتك بنفسك: الاسم، المناسبة، الإحساس، وطريقتك في الكلام.</p></div><div class="formbox"><div class="fields"><div class="field"><label>اسم الشخص</label><input id="recipient" placeholder="مثلاً: يا لميس"></div><div class="field"><label>نوع الرسالة</label><select id="messageMood"><option value="غرام">اعتراف حب</option><option value="اشتياق">اشتياق وغياب</option><option value="اعتذار">اعتذار ومصالحة</option><option value="صباح">صباح الخير</option><option value="مساء">مساء الخير</option><option value="عيد">تهنئة ومناسبة</option></select></div><div class="field"><label>أسلوب الكلام</label><select id="messageStyle"><option value="حنين">حنين وهدوء</option><option value="شاعري">شاعري وقافية</option><option value="بسيط">بسيط ومن القلب</option><option value="جريء">صريح وجريء</option></select></div><div class="field"><label>طول الرسالة</label><select id="messageLength"><option value="قصيرة">قصيرة</option><option value="متوسطة" selected>متوسطة</option><option value="طويلة">طويلة</option></select></div><div class="field full"><label>تفصيلة خاصة أو ذكرى بينكم</label><textarea id="messageDetail" placeholder="ضحكتها، أول مقابلة، موقف مش هتنساه..."></textarea></div></div><button class="primary" id="generateMessage">اكتب الرسالة ♥</button><div class="result" id="messageOutput"></div><div class="toolbar-row"><button class="mini" id="copyGenerated">نسخ الرسالة</button><button class="mini" id="shareGenerated">مشاركة</button><button class="mini" id="againGenerated">اكتب واحدة تانية</button></div></div></section>
@@ -334,7 +472,54 @@ body.soft-theme{--bg:#241522;--panel:#392238;--text:#fff7fa;--muted:#f0cbd9;back
 <section class="page" id="gifts"><div class="head"><div class="kicker">MAKE A LITTLE GIFT</div><h2>استوديو بطاقات الإهداء</h2><p>اكتب اسم الشخص وجملة قصيرة، واختار شكل البطاقة ثم انسخها أو شاركها.</p></div><div class="formbox"><div class="fields"><div class="field"><label>اسم الشخص</label><input id="giftName" placeholder="إلى لميس"></div><div class="field"><label>لون البطاقة</label><select id="giftColor"><option value="rose">وردي ملكي</option><option value="wine">نبيتي</option><option value="night">ليلة النجوم</option><option value="gold">ذهبي دافئ</option></select></div><div class="field full"><label>رسالتك</label><textarea id="giftText" placeholder="وجودك أحلى هدية في حياتي..."></textarea></div></div><button class="primary" id="createGift">صمم البطاقة</button><div id="giftCard" class="card card-body" style="display:none;margin-top:22px;text-align:center;background:linear-gradient(120deg,#9b315c,#e76b9a)"><div class="kicker">A GIFT FROM THE HEART</div><h2 id="giftTitle">إلى أجمل إنسانة</h2><p id="giftWords"></p><strong>♥ LAMES</strong></div><div class="toolbar-row"><button class="mini" id="copyGift">انسخ نص البطاقة</button><button class="mini" id="shareGift">شارك البطاقة</button></div></div></section>
 <section class="page" id="diary"><div class="head"><div class="kicker">PRIVATE LITTLE JOURNAL</div><h2>يومياتي ومشاعري</h2><p>اكتب لنفسك، من غير أحكام. مذكراتك محفوظة محليًا على جهازك.</p></div><div class="formbox"><div class="fields"><div class="field"><label>عنوان اليوم</label><input id="diaryTitle" placeholder="يوم مش هنساه"></div><div class="field"><label>إحساسك دلوقتي</label><select id="diaryMood"><option>مبسوط</option><option>مشتاق</option><option>محتار</option><option>زعلان</option><option>ممتن</option><option>متفائل</option></select></div><div class="field full"><label>فضفض براحتك</label><textarea id="diaryText" style="min-height:190px" placeholder="النهارده حاسس إن..."></textarea></div></div><button class="primary" id="saveDiary">احفظ يومياتي</button></div><div id="diaryList" style="max-width:850px;margin:30px auto"></div></section>
 <section class="page" id="about"><div class="head"><div class="kicker">ABOUT LAMES</div><h2>حكاية لميس</h2><p>مكان بيجمع القصيدة والرسالة والصورة والذكرى في تجربة واحدة.</p></div><div class="grid two"><div class="card card-body"><h3>خصوصيتك</h3><p>القصائد المفضلة والمذكرات والذكريات تُحفظ في التخزين المحلي بمتصفحك، ولا يتم إرسالها إلى خادم في هذه النسخة.</p></div><div class="card card-body"><h3>عالم بيتجدد</h3><p>المحتوى قابل للتوسع بإضافة قصائد وتصنيفات وأدوات جديدة. الخلفيات الخارجية تحتاج الإنترنت.</p></div></div></section>
-</main><footer><div class="brand">LAMES <b>♥</b></div><p>لميس — كل حكاية حلوة تستاهل تتكتب.</p><button class="mini" data-go="about">عن لميس والخصوصية</button><p>صُنعت بكل حب ♥</p></footer><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+
+<section class="page" id="chat">
+  <div class="chat-page-head">
+    <div><div class="kicker">LAMES PRIVATE MESSENGER</div><h2>مساحة الكلام اللي بينكم</h2><p>محادثات خاصة، رسائل فورية، صور وملفات ورسائل صوتية، مع تحكم في الخصوصية.</p></div>
+    <div class="chat-head-actions"><span class="chat-secure-label">اتصال آمن عبر حسابك</span><button class="mini" id="chatSignOut" hidden>تسجيل الخروج</button></div>
+  </div>
+  <div class="chat-auth" id="chatAuth">
+    <div class="auth-visual"><div class="auth-orb"></div><div class="kicker">A PRIVATE PLACE FOR TWO</div><h3>الكلام الحلو يستاهل مساحة خاصة</h3><p>سجّل حسابك أو ادخل بحسابك لبدء المحادثة. كل مستخدم يشوف المحادثات اللي هو عضو فيها فقط.</p><div class="auth-points"><span>رسائل مباشرة</span><span>صور وملفات</span><span>رسائل صوتية</span><span>إيصالات قراءة</span></div></div>
+    <div class="auth-form-wrap">
+      <div class="auth-mode"><button class="auth-mode-btn active" id="authLoginTab">تسجيل الدخول</button><button class="auth-mode-btn" id="authSignupTab">إنشاء حساب</button></div>
+      <form id="chatAuthForm">
+        <div class="field" id="authNameField" hidden><label for="authDisplayName">الاسم الظاهر</label><input id="authDisplayName" autocomplete="name" placeholder="اسمك داخل لميس"></div>
+        <div class="field" id="authUsernameField" hidden><label for="authUsername">اسم المستخدم</label><input id="authUsername" autocomplete="username" placeholder="مثال: lames_user"></div>
+        <div class="field"><label for="authEmail">البريد الإلكتروني</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div>
+        <div class="field"><label for="authPassword">كلمة المرور</label><input id="authPassword" type="password" minlength="6" autocomplete="current-password" required placeholder="6 أحرف على الأقل"></div>
+        <button class="primary auth-submit" id="authSubmit" type="submit">دخول إلى المحادثات</button>
+        <p class="auth-note" id="authNote">قد تحتاج لتأكيد بريدك الإلكتروني بعد إنشاء الحساب، حسب إعدادات الأمان.</p>
+      </form>
+    </div>
+  </div>
+  <div class="chat-app" id="chatApp" hidden>
+    <aside class="chat-sidebar">
+      <div class="chat-me-row"><div class="chat-avatar" id="chatMyAvatar">L</div><div class="chat-me-meta"><strong id="chatMyName">حسابي</strong><small id="chatMyHandle"></small></div><button class="mini" id="chatProfileEdit">تعديل الملف</button></div>
+      <div class="chat-tools"><input id="chatSearchPeople" placeholder="ابحث في المحادثات..." aria-label="ابحث في المحادثات"><button class="primary" id="chatNew">محادثة جديدة</button></div>
+      <div class="chat-list-title"><span>المحادثات</span><small id="chatCount">0</small></div>
+      <div class="chat-conversation-list" id="chatConversationList"><div class="chat-empty-small">سجّل الدخول لعرض محادثاتك.</div></div>
+      <div class="chat-sidebar-foot">LAMES MESSENGER <span>خصوصيتك أولًا</span></div>
+    </aside>
+    <section class="chat-conversation" id="chatConversation">
+      <div class="chat-welcome" id="chatWelcome"><div class="welcome-mark">L</div><h3>ابدأ حكاية جديدة</h3><p>اختار محادثة من القائمة أو ابدأ محادثة جديدة باسم المستخدم.</p><button class="primary" id="chatWelcomeNew">ابدأ محادثة</button></div>
+      <div class="chat-room" id="chatRoom" hidden>
+        <div class="chat-room-head"><div class="chat-room-person"><div class="chat-avatar" id="chatPeerAvatar">L</div><div><strong id="chatPeerName">المحادثة</strong><small id="chatPeerStatus">متصل عند فتح المحادثة</small></div></div><div class="chat-room-tools"><input id="chatSearchMessages" placeholder="ابحث في الرسائل"><button class="mini" id="chatRoomInfo">تفاصيل</button></div></div>
+        <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+        <div class="chat-reply-preview" id="chatReplyPreview" hidden><span id="chatReplyText"></span><button id="chatCancelReply" aria-label="إلغاء الرد">إلغاء</button></div>
+        <div class="chat-composer">
+          <label class="chat-attach" for="chatFileInput" title="إرفاق صورة أو ملف">إرفاق</label><input id="chatFileInput" type="file" accept="image/*,application/pdf" hidden>
+          <button class="chat-voice" id="chatVoiceBtn" title="تسجيل رسالة صوتية">صوت</button>
+          <textarea id="chatMessageInput" rows="1" placeholder="اكتب رسالتك هنا..." aria-label="نص الرسالة"></textarea>
+          <button class="chat-send" id="chatSendBtn">إرسال</button>
+        </div>
+        <div class="chat-composer-hint" id="chatComposerHint">Enter للإرسال · Shift + Enter لسطر جديد · الملفات حتى 25 ميجابايت</div>
+      </div>
+    </section>
+  </div>
+  <div class="chat-modal" id="chatNewModal" hidden><div class="chat-modal-card"><button class="chat-modal-close" id="chatNewClose">×</button><div class="kicker">CREATE A PRIVATE CHAT</div><h3>محادثة جديدة</h3><div class="field"><label for="chatNewUser">اسم المستخدم</label><input id="chatNewUser" placeholder="اكتب اسم المستخدم بدون @"></div><div class="field"><label for="chatGroupTitle">اسم المجموعة (اختياري)</label><input id="chatGroupTitle" placeholder="اتركه فارغًا لمحادثة فردية"></div><p class="auth-note">لإنشاء مجموعة، اكتب أسماء المستخدمين مفصولة بفاصلة، واسم المجموعة.</p><button class="primary" id="chatCreateConversation">إنشاء وفتح المحادثة</button></div></div>
+  <div class="chat-modal" id="chatProfileModal" hidden><div class="chat-modal-card"><button class="chat-modal-close" id="chatProfileClose">×</button><div class="kicker">YOUR LAMES IDENTITY</div><h3>تعديل ملفك</h3><div class="field"><label for="chatEditName">الاسم الظاهر</label><input id="chatEditName" maxlength="60"></div><div class="field"><label for="chatEditAbout">نبذة قصيرة</label><input id="chatEditAbout" maxlength="120"></div><button class="primary" id="chatSaveProfile">حفظ التعديلات</button></div></div>
+</section>
+</main><footer><div class="brand">LAMES <b>♥</b></div><p>لميس — كل حكاية حلوة تستاهل تتكتب.</p><button class="mini" data-go="about">عن لميس والخصوصية</button><p>صُنعت بكل حب — لميس</p></footer><div class="toast" id="toast"></div><div class="modal" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
 <script>
 const poems=[
 {t:'إنت الحكاية',c:'غرام',p:'إنت الحكاية اللي نفسي أعيدها\nوإنت الضحكة اللي الدنيا بتهديها\nلو كل الناس سألت قلبي عليك\nيقول ده العمر كله… ومش هكفيها'},
@@ -414,4 +599,183 @@ document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
 document.addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&['+','=','-','0'].includes(e.key)){e.preventDefault()}});
 go('home');renderPoems();renderFeaturedPoems();
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const LAMES_SUPABASE_URL='https://ejmraawueuvfjiwoxmgm.supabase.co';
+const LAMES_SUPABASE_KEY='sb_publishable_imzPFzby1Qvb7GsNmBxJoA_Yz2wztpX';
+const sb=createClient(LAMES_SUPABASE_URL,LAMES_SUPABASE_KEY);
+const $c=id=>document.getElementById(id);
+let chatUser=null,chatProfile=null,activeChat=null,chatMembers=[],replyTarget=null,authMode='login',chatChannel=null,mediaRecorder=null,recordChunks=[];
+const esc=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const initials=s=>(s||'L').trim().slice(0,1).toUpperCase();
+function chatToast(s){const t=$c('toast');if(t){t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600)}}
+function setAuthMode(mode){authMode=mode;$c('authLoginTab').classList.toggle('active',mode==='login');$c('authSignupTab').classList.toggle('active',mode==='signup');$c('authNameField').hidden=mode!=='signup';$c('authUsernameField').hidden=mode!=='signup';$c('authSubmit').textContent=mode==='login'?'دخول إلى المحادثات':'إنشاء حساب جديد';$c('authPassword').autocomplete=mode==='login'?'current-password':'new-password';}
+$c('authLoginTab').onclick=()=>setAuthMode('login');$c('authSignupTab').onclick=()=>setAuthMode('signup');
+function usernameClean(v){return v.toLowerCase().trim().replace(/^@/,'').replace(/[^a-z0-9_.]/g,'').slice(0,24)}
+async function ensureChatProfile(user){
+ const {data:found}=await sb.from('lames_profiles').select('*').eq('id',user.id).maybeSingle();
+ if(found){chatProfile=found;return found}
+ const meta=user.user_metadata||{},base=usernameClean(meta.username||user.email?.split('@')[0]||'lames_user')||'lames_user';
+ let username=base,attempt=1;
+ while(true){const {data:exists}=await sb.from('lames_profiles').select('id').eq('username',username).maybeSingle();if(!exists)break;attempt++;username=(base.slice(0,19)+attempt).slice(0,24);if(attempt>99)throw new Error('تعذر إنشاء اسم مستخدم فريد. جرّب اسمًا آخر.')}
+ const row={id:user.id,username,display_name:(meta.display_name||username).slice(0,60)};
+ const {data,error}=await sb.from('lames_profiles').insert(row).select().single();
+ if(error)throw error;chatProfile=data;return data;
+}
+function setChatSignedIn(signed){
+ $c('chatAuth').hidden=signed;$c('chatApp').hidden=!signed;$c('chatSignOut').hidden=!signed;
+ if(!signed){$c('chatConversationList').innerHTML='<div class="chat-empty-small">سجّل الدخول لعرض محادثاتك.</div>';return}
+ $c('chatMyName').textContent=chatProfile.display_name;$c('chatMyHandle').textContent='@'+chatProfile.username;$c('chatMyAvatar').textContent=initials(chatProfile.display_name);
+ if(chatProfile.avatar_url)$c('chatMyAvatar').style.backgroundImage='url('+JSON.stringify(chatProfile.avatar_url)+')';
+}
+async function loadChatProfile(){
+ const {data:{user},error}=await sb.auth.getUser();if(error)throw error;
+ if(!user){chatUser=null;chatProfile=null;setChatSignedIn(false);return}
+ chatUser=user;await ensureChatProfile(user);setChatSignedIn(true);await loadChatList();
+}
+$c('chatAuthForm').addEventListener('submit',async e=>{
+ e.preventDefault();const email=$c('authEmail').value.trim(),password=$c('authPassword').value;
+ $c('authSubmit').disabled=true;$c('authSubmit').textContent='لحظة واحدة...';
+ try{
+  if(authMode==='signup'){
+   const username=usernameClean($c('authUsername').value);
+   const display_name=$c('authDisplayName').value.trim();
+   if(username.length<3)throw new Error('اسم المستخدم لازم يكون 3 أحرف على الأقل.');
+   if(!display_name)throw new Error('اكتب الاسم اللي هيظهر للناس.');
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{username,display_name}}});
+   if(error)throw error;
+   if(data.session){chatUser=data.user;await ensureChatProfile(data.user);setChatSignedIn(true);await loadChatList();chatToast('أهلًا بيك في لميس.')}
+   else{$c('authNote').textContent='تم إنشاء الحساب. افتح رسالة التأكيد في بريدك الإلكتروني، وبعدها ارجع وسجّل الدخول.';chatToast('راجع بريدك لتأكيد الحساب.')}
+  }else{
+   const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;
+   chatUser=data.user;await ensureChatProfile(data.user);setChatSignedIn(true);await loadChatList();chatToast('تم تسجيل الدخول.');
+  }
+ }catch(err){chatToast(err.message||'تعذر إتمام العملية.')}
+ finally{$c('authSubmit').disabled=false;setAuthMode(authMode)}
+});
+$c('chatSignOut').onclick=async()=>{await sb.auth.signOut();chatUser=null;chatProfile=null;activeChat=null;setChatSignedIn(false);$c('chatWelcome').hidden=false;$c('chatRoom').hidden=true;chatToast('تم تسجيل الخروج.')};
+async function loadChatList(){
+ if(!chatUser)return;
+ const {data:members,error}=await sb.from('lames_conversation_members').select('conversation_id,last_read_at').eq('user_id',chatUser.id);
+ if(error)throw error;
+ const ids=(members||[]).map(x=>x.conversation_id);$c('chatCount').textContent=String(ids.length);
+ if(!ids.length){$c('chatConversationList').innerHTML='<div class="chat-empty-small">لسه مفيش محادثات. ابدأ واحدة جديدة باسم المستخدم.</div>';return}
+ const {data:convs,error:ce}=await sb.from('lames_conversations').select('*').in('id',ids).order('updated_at',{ascending:false});
+ if(ce)throw ce;
+ const rows=[];
+ for(const conv of (convs||[])){
+  const {data:mem}=await sb.from('lames_conversation_members').select('user_id').eq('conversation_id',conv.id);
+  const uids=(mem||[]).map(x=>x.user_id);const {data:profiles}=await sb.from('lames_profiles').select('id,username,display_name,avatar_url,last_seen_at').in('id',uids);
+  const peer=(profiles||[]).find(x=>x.id!==chatUser.id);
+  const {data:last}=await sb.from('lames_messages').select('body,message_type,created_at,sender_id').eq('conversation_id',conv.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
+  rows.push({conv,peer,profiles,last});
+ }
+ const query=$c('chatSearchPeople').value.trim().toLowerCase();
+ const filtered=rows.filter(r=>(r.conv.title||r.peer?.display_name||r.peer?.username||'محادثة').toLowerCase().includes(query)||(r.peer?.username||'').includes(query));
+ $c('chatConversationList').innerHTML='';
+ filtered.forEach(r=>{
+  const title=r.conv.kind==='group'?(r.conv.title||'مجموعة لميس'):(r.peer?.display_name||r.peer?.username||'محادثة');
+  const preview=r.last?(r.last.message_type==='image'?'صورة':r.last.message_type==='audio'?'رسالة صوتية':r.last.body):'ابدأوا أول رسالة';
+  const b=document.createElement('button');b.className='chat-contact'+(activeChat?.id===r.conv.id?' active':'');
+  const av=document.createElement('div');av.className='chat-avatar';av.textContent=initials(title);if(r.peer?.avatar_url&&r.conv.kind==='direct')av.style.backgroundImage='url('+JSON.stringify(r.peer.avatar_url)+')';
+  const info=document.createElement('div');info.className='chat-contact-info';
+  const top=document.createElement('div');top.className='chat-contact-top';const strong=document.createElement('strong');strong.textContent=title;const time=document.createElement('small');time.textContent=r.last?new Date(r.last.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'';
+  const p=document.createElement('div');p.className='chat-contact-preview';p.textContent=preview;
+  top.append(strong,time);info.append(top,p);b.append(av,info);b.onclick=()=>openChat(r.conv,r.peer,r.profiles);$c('chatConversationList').append(b);
+ });
+}
+$c('chatSearchPeople').oninput=()=>loadChatList().catch(e=>chatToast(e.message));
+async function createChat(){
+ const raw=$c('chatNewUser').value.trim();if(!raw)throw new Error('اكتب اسم مستخدم واحد على الأقل.');
+ const names=raw.split(',').map(usernameClean).filter(Boolean);
+ const title=$c('chatGroupTitle').value.trim();
+ if(names.length>1&&!title)throw new Error('اكتب اسمًا للمجموعة.');
+ const {data:people,error}=await sb.from('lames_profiles').select('id,username,display_name,avatar_url,last_seen_at').in('username',names);
+ if(error)throw error;
+ const missing=names.filter(n=>!people.some(p=>p.username===n));if(missing.length)throw new Error('مش لاقي أسماء المستخدمين دي: '+missing.join(', '));
+ const unique=[...new Map(people.map(p=>[p.id,p])).values()].filter(p=>p.id!==chatUser.id);
+ if(!unique.length)throw new Error('اكتب اسم مستخدم مختلف عن حسابك.');
+ if(unique.length===1&&!title){
+  const {data:mine}=await sb.from('lames_conversation_members').select('conversation_id').eq('user_id',chatUser.id);
+  for(const m of mine||[]){const {data:conv}=await sb.from('lames_conversations').select('*').eq('id',m.conversation_id).eq('kind','direct').maybeSingle();if(!conv)continue;const {data:mem}=await sb.from('lames_conversation_members').select('user_id').eq('conversation_id',conv.id);if((mem||[]).length===2&&(mem||[]).some(x=>x.user_id===unique[0].id)){await openChat(conv,unique[0],[chatProfile,unique[0]]);$c('chatNewModal').hidden=true;return}}
+ }
+ const {data:conv,error:ce}=await sb.from('lames_conversations').insert({kind:title?'group':'direct',title:title||null,created_by:chatUser.id}).select().single();if(ce)throw ce;
+ const memberRows=[chatUser.id,...unique.map(x=>x.id)].map(user_id=>({conversation_id:conv.id,user_id,member_role:user_id===chatUser.id?'owner':'member'}));
+ const {error:me}=await sb.from('lames_conversation_members').insert(memberRows);if(me)throw me;
+ $c('chatNewModal').hidden=true;$c('chatNewUser').value='';$c('chatGroupTitle').value='';await loadChatList();await openChat(conv,unique[0],[chatProfile,...unique]);chatToast(title?'تم إنشاء المجموعة.':'تم إنشاء المحادثة.');
+}
+$c('chatNew').onclick=()=>$c('chatNewModal').hidden=false;$c('chatWelcomeNew').onclick=()=>$c('chatNewModal').hidden=false;$c('chatNewClose').onclick=()=>$c('chatNewModal').hidden=true;$c('chatCreateConversation').onclick=async()=>{try{await createChat()}catch(e){chatToast(e.message)}};
+$c('chatNewModal').addEventListener('click',e=>{if(e.target===$c('chatNewModal'))$c('chatNewModal').hidden=true});
+async function openChat(conv,peer,profiles){
+ activeChat=conv;chatMembers=profiles||[];$c('chatWelcome').hidden=true;$c('chatRoom').hidden=false;$c('chatApp').classList.add('room-open');
+ const title=conv.kind==='group'?(conv.title||'مجموعة لميس'):(peer?.display_name||peer?.username||'محادثة');
+ $c('chatPeerName').textContent=title;$c('chatPeerAvatar').textContent=initials(title);
+ if(peer?.avatar_url&&conv.kind==='direct')$c('chatPeerAvatar').style.backgroundImage='url('+JSON.stringify(peer.avatar_url)+')';else $c('chatPeerAvatar').style.backgroundImage='';
+ $c('chatPeerStatus').textContent=peer?.last_seen_at?'آخر ظهور '+new Date(peer.last_seen_at).toLocaleString('ar-EG'):'محادثة خاصة';
+ await loadMessages();
+ if(chatChannel)await sb.removeChannel(chatChannel);
+ chatChannel=sb.channel('lames-room-'+conv.id).on('postgres_changes',{event:'*',schema:'public',table:'lames_messages',filter:'conversation_id=eq.'+conv.id},()=>{loadMessages().catch(e=>console.error(e));loadChatList().catch(()=>{})}).subscribe();
+}
+async function signedMedia(path){if(!path)return null;const {data,error}=await sb.storage.from('lames-chat-media').createSignedUrl(path,3600);return error?null:data?.signedUrl}
+async function loadMessages(){
+ if(!activeChat)return;
+ const {data:messages,error}=await sb.from('lames_messages').select('*').eq('conversation_id',activeChat.id).order('created_at',{ascending:true}).limit(120);if(error)throw error;
+ const {data:profiles}=await sb.from('lames_profiles').select('id,display_name,username').in('id',[...new Set((messages||[]).map(m=>m.sender_id))]);
+ const byId=Object.fromEntries((profiles||[]).map(p=>[p.id,p]));
+ const {data:reactions}=await sb.from('lames_message_reactions').select('*').in('message_id',(messages||[]).map(m=>m.id).length?(messages||[]).map(m=>m.id):['00000000-0000-0000-0000-000000000000']);
+ const search=$c('chatSearchMessages').value.trim().toLowerCase();
+ const host=$c('chatMessages');host.innerHTML='';
+ for(const m of messages||[]){
+  const text=m.deleted_at?'تم حذف الرسالة':m.body;
+  if(search&&!text.toLowerCase().includes(search))continue;
+  const mine=m.sender_id===chatUser.id,author=byId[m.sender_id];
+  const bubble=document.createElement('article');bubble.className='chat-bubble'+(mine?' mine':'');
+  if(activeChat.kind==='group'&&!mine){const who=document.createElement('div');who.className='chat-bubble-author';who.textContent=author?.display_name||author?.username||'مستخدم';bubble.append(who)}
+  if(m.reply_to){const parent=(messages||[]).find(x=>x.id===m.reply_to);if(parent){const quote=document.createElement('div');quote.className='chat-reply-quote';quote.textContent=(parent.body||'مرفق').slice(0,140);bubble.append(quote)}}
+  if(m.body&&!m.deleted_at){const body=document.createElement('div');body.className='chat-bubble-text';body.textContent=m.body;bubble.append(body)}
+  if(m.media_path&&!m.deleted_at){const url=await signedMedia(m.media_path);if(url){if(m.message_type==='image'){const img=document.createElement('img');img.className='chat-media';img.src=url;img.alt='مرفق من المحادثة';img.loading='lazy';bubble.append(img)}else if(m.message_type==='audio'){const audio=document.createElement('audio');audio.controls=true;audio.src=url;audio.className='chat-media';bubble.append(audio)}else{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='chat-file-link';a.textContent='فتح الملف المرفق';bubble.append(a)}}}
+  const meta=document.createElement('div');meta.className='chat-bubble-meta';meta.textContent=new Date(m.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+(m.edited_at?' · تم التعديل':'');bubble.append(meta);
+  if(!m.deleted_at){const actions=document.createElement('div');actions.className='chat-bubble-actions';const reply=document.createElement('button');reply.textContent='رد';reply.onclick=()=>{replyTarget=m;$c('chatReplyText').textContent='رد على: '+(m.body||'مرفق').slice(0,90);$c('chatReplyPreview').hidden=false;$c('chatMessageInput').focus()};actions.append(reply);
+   const react=document.createElement('button');react.textContent='إعجاب';react.onclick=async()=>{const {error}=await sb.from('lames_message_reactions').upsert({message_id:m.id,user_id:chatUser.id,reaction:'❤️'});if(error)chatToast(error.message);else loadMessages()};actions.append(react);
+   if(mine){const edit=document.createElement('button');edit.textContent='تعديل';edit.onclick=async()=>{const v=prompt('عدّل رسالتك',m.body);if(v===null||!v.trim())return;const {error}=await sb.from('lames_messages').update({body:v.trim(),edited_at:new Date().toISOString()}).eq('id',m.id);if(error)chatToast(error.message);else loadMessages()};const del=document.createElement('button');del.textContent='حذف';del.onclick=async()=>{if(!confirm('تحذف الرسالة؟'))return;const {error}=await sb.from('lames_messages').update({body:'',deleted_at:new Date().toISOString()}).eq('id',m.id);if(error)chatToast(error.message);else loadMessages()};actions.append(edit,del)}
+   bubble.append(actions);
+  }
+  const ownReactions=(reactions||[]).filter(r=>r.message_id===m.id);if(ownReactions.length){const rr=document.createElement('div');rr.className='chat-reaction-row';ownReactions.forEach(r=>{const b=document.createElement('button');b.textContent=r.reaction;b.onclick=async()=>{if(r.user_id!==chatUser.id)return;await sb.from('lames_message_reactions').delete().eq('message_id',m.id).eq('user_id',chatUser.id).eq('reaction',r.reaction);loadMessages()};rr.append(b)});bubble.append(rr)}
+  host.append(bubble);
+ }
+ host.scrollTop=host.scrollHeight;
+ const incoming=(messages||[]).filter(m=>m.sender_id!==chatUser.id);
+ for(const m of incoming){await sb.from('lames_message_receipts').upsert({message_id:m.id,user_id:chatUser.id,delivered_at:new Date().toISOString(),read_at:new Date().toISOString()},{onConflict:'message_id,user_id'}).select();}
+ await sb.from('lames_conversation_members').update({last_read_at:new Date().toISOString()}).eq('conversation_id',activeChat.id).eq('user_id',chatUser.id);
+}
+async function sendChatMessage(body='',file=null,type='text'){
+ if(!activeChat||!chatUser)return;
+ let media_path=null;
+ if(file){if(file.size>25*1024*1024)throw new Error('الحد الأقصى للمرفق 25 ميجابايت.');const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');media_path=activeChat.id+'/'+crypto.randomUUID()+'-'+safe;const {error:up}=await sb.storage.from('lames-chat-media').upload(media_path,file,{contentType:file.type,upsert:false});if(up)throw up}
+ const row={conversation_id:activeChat.id,sender_id:chatUser.id,body, message_type:type,media_path,reply_to:replyTarget?.id||null};
+ const {error}=await sb.from('lames_messages').insert(row);if(error)throw error;
+ replyTarget=null;$c('chatReplyPreview').hidden=true;$c('chatMessageInput').value='';await loadMessages();await loadChatList();
+}
+$c('chatSendBtn').onclick=async()=>{const body=$c('chatMessageInput').value.trim();if(!body)return;try{await sendChatMessage(body)}catch(e){chatToast(e.message)}};
+$c('chatMessageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$c('chatSendBtn').click()}});
+$c('chatCancelReply').onclick=()=>{replyTarget=null;$c('chatReplyPreview').hidden=true};
+$c('chatFileInput').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await sendChatMessage('',file,file.type.startsWith('image/')?'image':'file');chatToast('تم إرسال المرفق.')}catch(err){chatToast(err.message)}e.target.value=''};
+$c('chatSearchMessages').oninput=()=>loadMessages().catch(e=>chatToast(e.message));
+$c('chatRoomInfo').onclick=()=>{if(!activeChat)return;const names=chatMembers.map(p=>p.display_name+' (@'+p.username+')').join('\n');alert((activeChat.title||'محادثة لميس')+'\n\n'+(names||'أعضاء المحادثة'))};
+$c('chatReplyPreview').hidden=true;
+$c('chatVoiceBtn').onclick=async()=>{
+ if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();$c('chatVoiceBtn').textContent='صوت';return}
+ if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){chatToast('تسجيل الصوت غير مدعوم على هذا المتصفح.');return}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});mediaRecorder=new MediaRecorder(stream);recordChunks=[];mediaRecorder.ondataavailable=e=>{if(e.data.size)recordChunks.push(e.data)};mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());const blob=new Blob(recordChunks,{type:mediaRecorder.mimeType||'audio/webm'});const file=new File([blob],'voice-message.webm',{type:blob.type});try{await sendChatMessage('',file,'audio');chatToast('تم إرسال الرسالة الصوتية.')}catch(e){chatToast(e.message)}};mediaRecorder.start();$c('chatVoiceBtn').textContent='إيقاف التسجيل';chatToast('التسجيل شغال. اضغط إيقاف للإرسال.')}catch(e){chatToast('اسمح باستخدام الميكروفون أولًا.')}
+};
+$c('chatProfileEdit').onclick=()=>{$c('chatEditName').value=chatProfile.display_name||'';$c('chatEditAbout').value=chatProfile.about||'';$c('chatProfileModal').hidden=false};
+$c('chatProfileClose').onclick=()=>$c('chatProfileModal').hidden=true;
+$c('chatSaveProfile').onclick=async()=>{const display_name=$c('chatEditName').value.trim(),about=$c('chatEditAbout').value.trim();if(!display_name)return chatToast('اكتب الاسم الظاهر.');const {data,error}=await sb.from('lames_profiles').update({display_name,about}).eq('id',chatUser.id).select().single();if(error)return chatToast(error.message);chatProfile=data;$c('chatProfileModal').hidden=true;setChatSignedIn(true);await loadChatList();chatToast('تم تحديث الملف الشخصي.')};
+$c('chatProfileModal').addEventListener('click',e=>{if(e.target===$c('chatProfileModal'))$c('chatProfileModal').hidden=true});
+sb.auth.onAuthStateChange(async(event,session)=>{if(event==='SIGNED_OUT'){chatUser=null;chatProfile=null;setChatSignedIn(false)}else if(session?.user){try{chatUser=session.user;await ensureChatProfile(session.user);setChatSignedIn(true);await loadChatList()}catch(e){chatToast(e.message)}}});
+document.querySelectorAll('[data-go="chat"],[data-page="chat"]').forEach(b=>b.addEventListener('click',()=>{if(chatUser)loadChatList().catch(e=>chatToast(e.message))}));
+try{await loadChatProfile()}catch(e){console.error(e);chatToast('تعذر الاتصال بخدمة المحادثات. تحقق من اتصال الإنترنت.')}
+</script>
+
+</body></html>
