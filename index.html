@@ -257,6 +257,44 @@ body.soft-theme{--bg:#241522;--panel:#392238;--text:#fff7fa;--muted:#f0cbd9;back
   #intro .intro-backdrop,#intro .intro-content{animation:none!important}
 }
 
+
+/* LAMES intro — responsive cinematic overlay, clean effects */
+#intro{position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;min-height:0!important;overflow:hidden!important;background:#080509!important;isolation:isolate!important}
+#intro .intro-backdrop{position:absolute!important;inset:0!important;z-index:0!important;background-image:url('./Screenshot_٢٠٢٦١٢٠٣_١٢٣٣٤٥_WhatsApp.jpg')!important;background-position:center center!important;background-size:cover!important;background-repeat:no-repeat!important;filter:none!important;animation:introPhotoIn 1.1s ease-out both!important}
+#intro .intro-backdrop:after{content:""!important;position:absolute!important;inset:0!important;height:auto!important;background:linear-gradient(180deg,rgba(5,3,8,.58) 0%,transparent 25%,rgba(5,3,8,.08) 48%,rgba(5,3,8,.78) 100%)!important}
+#intro .intro-vignette{inset:0!important;z-index:1!important;background:linear-gradient(90deg,rgba(0,0,0,.18),transparent 30%,transparent 70%,rgba(0,0,0,.18))!important}
+#intro .intro-grain,#intro .intro-stars,#intro .intro-light,#intro .intro-orbit{display:none!important}
+#intro:after{inset:12px!important;z-index:7!important;border:1px solid rgba(255,232,241,.28)!important;pointer-events:none!important}
+#intro .intro-content{position:absolute!important;inset:0!important;z-index:5!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;box-sizing:border-box!important;padding:clamp(24px,5vh,58px) clamp(18px,5vw,64px) clamp(22px,4vh,46px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:space-between!important;gap:clamp(8px,2vh,22px)!important;text-align:center!important;background:linear-gradient(180deg,rgba(8,4,10,.2),transparent 30%,transparent 58%,rgba(8,4,10,.22))!important;border:0!important;border-radius:0!important;backdrop-filter:none!important}
+#intro .intro-mark{font-size:clamp(9px,1.7vw,13px)!important;letter-spacing:clamp(2px,.7vw,5px)!important;color:#fff4e9!important;text-shadow:0 2px 14px #000!important;margin:0!important}
+#intro .intro-title{font-size:clamp(54px,12vw,112px)!important;line-height:1.05!important;margin:0!important;color:#fff!important;text-shadow:0 5px 30px rgba(0,0,0,.8),0 0 35px rgba(255,194,220,.4)!important}
+#intro .intro-verse{font-size:clamp(13px,2.7vw,21px)!important;line-height:1.85!important;max-width:min(92vw,760px)!important;margin:0!important;color:#fff!important;text-shadow:0 2px 12px #000,0 4px 26px #000!important}
+#intro .intro-rule{width:clamp(70px,16vw,150px)!important;margin:0!important}
+#intro .intro-dedication{font-size:clamp(10px,2vw,15px)!important;margin:0!important;color:#fff0db!important;text-shadow:0 2px 12px #000!important}
+#intro .intro-content>div:last-child{margin:0!important}
+#intro .intro-enter{font-size:clamp(13px,2.5vw,17px)!important;padding:clamp(11px,1.8vh,16px) clamp(28px,6vw,48px)!important;min-height:46px!important;border-radius:999px!important;box-shadow:0 8px 28px rgba(0,0,0,.35)!important}
+#intro.leaving{opacity:0!important;visibility:hidden!important;transition:opacity .75s ease,visibility .75s ease!important}
+@keyframes introPhotoIn{from{transform:scale(1.045);opacity:.65}to{transform:scale(1);opacity:1}}
+@media(max-width:700px){
+ #intro .intro-backdrop{background-position:center center!important}
+ #intro .intro-content{padding:calc(env(safe-area-inset-top) + 22px) 18px calc(env(safe-area-inset-bottom) + 22px)!important;gap:10px!important}
+ #intro .intro-title{font-size:clamp(52px,17vw,88px)!important}
+ #intro .intro-verse{font-size:clamp(12px,3.65vw,16px)!important;line-height:1.75!important}
+ #intro .intro-mark{font-size:9px!important;letter-spacing:2px!important}
+}
+@media(min-width:701px) and (max-width:1100px){
+ #intro .intro-content{padding:clamp(28px,6vh,58px) 7vw clamp(26px,5vh,48px)!important}
+ #intro .intro-title{font-size:clamp(76px,11vw,112px)!important}
+}
+@media(max-height:620px){
+ #intro .intro-content{padding:12px 18px!important;gap:5px!important}
+ #intro .intro-title{font-size:clamp(42px,10vh,68px)!important}
+ #intro .intro-verse{font-size:clamp(10px,2.5vh,14px)!important;line-height:1.45!important}
+ #intro .intro-mark{font-size:8px!important}
+ #intro .intro-enter{min-height:38px!important;padding:8px 24px!important}
+}
+@media(prefers-reduced-motion:reduce){#intro .intro-backdrop{animation:none!important}#intro.leaving{transition:none!important}}
+
 </style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
 <div class="intro-backdrop"></div><div class="intro-grain"></div><div class="intro-vignette"></div>
 <div class="intro-light one"></div><div class="intro-light two"></div><div class="intro-orbit"></div><div class="intro-stars"></div>
@@ -351,6 +389,8 @@ let alternateTheme=false;$('theme').onclick=()=>{alternateTheme=!alternateTheme;
 for(let i=0;i<28;i++){const s=document.createElement('span');s.className='particle';s.textContent=['♥','✦','♡','✧'][i%4];s.style.left=Math.random()*100+'%';s.style.animationDuration=(14+Math.random()*18)+'s';s.style.animationDelay=(-Math.random()*25)+'s';s.style.fontSize=(10+Math.random()*17)+'px';$('particles').append(s)}
 function enterSite(){const intro=$('intro');if(!intro)return;intro.classList.add('leaving');document.body.classList.remove('intro-active');setTimeout(()=>intro.remove(),850)}
 $('enterSite').onclick=enterSite;
+// Automatically enter the site after five seconds; the button can skip the intro.
+const introAutoTimer=setTimeout(enterSite,5000);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('modal').classList.contains('open'))$('modal').classList.remove('open')});
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('gesturestart',e=>e.preventDefault(),{passive:false});
