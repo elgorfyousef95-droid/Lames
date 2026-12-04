@@ -764,6 +764,10 @@ body.light-theme{background:#eaf3ef;color:#152c28}body.light-theme .app-header,b
 .chat-messages[data-wallpaper="rose"]{background:radial-gradient(ellipse at 85% 15%,#87455c44,transparent 45%),#24151f!important}
 .chat-messages[data-wallpaper="forest"]{background:radial-gradient(ellipse at 50% 0%,#2c6c4b44,transparent 50%),#0b2019!important}
 .chat-messages[data-wallpaper="aurora"]{background:radial-gradient(ellipse at 70% 10%,#1b786244,transparent 40%),radial-gradient(ellipse at 0% 85%,#214f7544,transparent 45%),#091c1b!important}
+</style><style id="lames-chat-management">
+.lames-chat-filters{display:flex;gap:6px;padding:0 12px 10px;overflow-x:auto;scrollbar-width:none}.lames-chat-filters button{white-space:nowrap;border:1px solid var(--app-line,#ffffff1b);border-radius:99px;padding:7px 11px;background:#ffffff08;color:var(--app-muted,#b6c8c0);font-size:10px}.lames-chat-filters button.active{background:#31c6a022;color:#72e2bd;border-color:#42cda277}
+.lames-chat-row{position:relative;border-bottom:1px solid #ffffff0a}.lames-chat-row.is-pinned:before{content:"";position:absolute;right:0;top:12px;bottom:12px;width:3px;border-radius:4px;background:#4bd3a7}.lames-chat-row.is-muted .chat-contact-preview:after{content:" · مكتومة";color:#a4b9b1}.lames-chat-row .chat-contact{width:100%;border:0;border-radius:0}.lames-chat-row-actions{display:flex;gap:5px;padding:0 72px 9px 12px;flex-wrap:wrap}.lames-chat-row-actions button{font-size:9px;padding:5px 8px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff08;color:#b7d6cb}.lames-chat-row-actions button:hover{border-color:#55d9ad;color:#78e5c0}
+@media(max-width:760px){.lames-chat-row-actions{padding-right:70px}.lames-chat-row-actions button{padding:6px 9px}.lames-chat-filters{padding-bottom:12px}}
 </style></head><body class="intro-active"><div id="intro" aria-label="مقدمة لميس">
 <div class="intro-backdrop"></div><div class="intro-grain"></div><div class="intro-vignette"></div>
 <div class="intro-light one"></div><div class="intro-light two"></div><div class="intro-orbit"></div><div class="intro-stars"></div>
@@ -869,7 +873,7 @@ body.light-theme{background:#eaf3ef;color:#152c28}body.light-theme .app-header,b
     <aside class="chat-sidebar">
       <div class="chat-me-row"><div class="chat-avatar" id="chatMyAvatar">L</div><div class="chat-me-meta"><strong id="chatMyName">حسابي</strong><span id="chatVerifiedBadge" class="verified-badge" hidden>موثّق</span><small id="chatMyHandle"></small></div><button class="mini" id="chatProfileEdit">تعديل الملف</button></div>
       <div class="chat-tools"><input id="chatSearchPeople" placeholder="ابحث في المحادثات..." aria-label="ابحث في المحادثات"><button class="primary" id="chatNew">محادثة جديدة</button></div>
-      <div class="chat-list-title"><span>المحادثات</span><small id="chatCount">0</small></div>
+      <div class="chat-list-title"><span>المحادثات</span><small id="chatCount">0</small></div><div class="lames-chat-filters" id="lamesChatFilters"><button class="active" data-chat-filter="all">الكل</button><button data-chat-filter="unread">غير مقروءة</button><button data-chat-filter="pinned">مثبتة</button><button data-chat-filter="archived">المؤرشفة</button></div>
       <div class="chat-conversation-list" id="chatConversationList"><div class="chat-empty-small">سجّل الدخول لعرض محادثاتك.</div></div>
       <div class="chat-sidebar-foot">LAMES MESSENGER <span>خصوصيتك أولًا</span></div>
     </aside>
@@ -939,6 +943,7 @@ const store={get(k){try{return JSON.parse(localStorage.getItem('lames-'+k)||'[]'
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const p=$(id);if(p)p.classList.add('active');document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('nav').classList.remove('open');history.replaceState(null,'','#'+id);window.scrollTo({top:0,behavior:'smooth'});if(id==='memories')renderMemories();if(id==='diary')renderDiary();if(id==='gallery')renderGallery();if(id==='poems')renderPoems()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-page]');if(b){e.preventDefault();go(b.dataset.go||b.dataset.page)}});
 $('menu').onclick=()=>$('nav').classList.toggle('open');
+document.querySelectorAll('[data-chat-filter]').forEach(btn=>btn.addEventListener('click',()=>{lamesChatFilter=btn.dataset.chatFilter;document.querySelectorAll('[data-chat-filter]').forEach(x=>x.classList.toggle('active',x===btn));loadChatList().catch(e=>chatToast(e.message))}));
 function copyText(s){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(s).then(()=>toast('اتنسخ بنجاح ♥')).catch(()=>fallbackCopy(s));else fallbackCopy(s)}
 function fallbackCopy(s){const t=document.createElement('textarea');t.value=s;document.body.appendChild(t);t.select();try{document.execCommand('copy');toast('اتنسخ بنجاح ♥')}catch(e){toast('النسخ غير متاح')}t.remove()}
 function shareText(s){if(navigator.share)navigator.share({title:'لميس LAMES',text:s,url:location.href}).catch(()=>{});else copyText(s+'\n'+location.href)}
@@ -1269,34 +1274,60 @@ $c('chatAuthForm').addEventListener('submit',async e=>{
  }catch(err){chatToast(err.message||'تعذر إتمام العملية.');$c('authNote').textContent=err.message||'تعذر إتمام العملية.';}
  finally{$c('authSubmit').disabled=false;$c('authSubmit').textContent=authMode==='login'?'دخول إلى حسابي':'إنشاء حساب جديد';}
 });
+let lamesChatFilter='all';
+async function setConversationFlag(conversationId,patch){
+ const payload={conversation_id:conversationId,user_id:chatUser.id,...patch,updated_at:new Date().toISOString()};
+ const {error}=await sb.from('lames_conversation_settings').upsert(payload,{onConflict:'conversation_id,user_id'});
+ if(error)throw error;
+ await loadChatList();
+}
 async function loadChatList(){
  if(!chatUser)return;
  const {data:members,error}=await sb.from('lames_conversation_members').select('conversation_id,last_read_at').eq('user_id',chatUser.id);
  if(error)throw error;
  const ids=(members||[]).map(x=>x.conversation_id);$c('chatCount').textContent=String(ids.length);
  if(!ids.length){$c('chatConversationList').innerHTML='<div class="chat-empty-small">لسه مفيش محادثات. ابدأ واحدة جديدة باسم المستخدم.</div>';return}
- const {data:convs,error:ce}=await sb.from('lames_conversations').select('*').in('id',ids).order('updated_at',{ascending:false});
- if(ce)throw ce;
+ const [{data:convs,error:ce},{data:settings,error:se}]=await Promise.all([
+  sb.from('lames_conversations').select('*').in('id',ids).order('updated_at',{ascending:false}),
+  sb.from('lames_conversation_settings').select('*').eq('user_id',chatUser.id).in('conversation_id',ids)
+ ]);
+ if(ce)throw ce;if(se)throw se;
+ const settingById=Object.fromEntries((settings||[]).map(x=>[x.conversation_id,x]));
  const rows=[];
  for(const conv of (convs||[])){
   const {data:mem}=await sb.from('lames_conversation_members').select('user_id').eq('conversation_id',conv.id);
   const uids=(mem||[]).map(x=>x.user_id);const {data:profiles}=await sb.from('lames_profiles').select('id,username,display_name,avatar_url,last_seen_at').in('id',uids);
   const peer=(profiles||[]).find(x=>x.id!==chatUser.id);
   const {data:last}=await sb.from('lames_messages').select('body,message_type,created_at,sender_id').eq('conversation_id',conv.id).order('created_at',{ascending:false}).limit(1).maybeSingle();
-  const mineMember=(members||[]).find(x=>x.conversation_id===conv.id);let unread=0;if(mineMember?.last_read_at){const {count}=await sb.from('lames_messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',chatUser.id).gt('created_at',mineMember.last_read_at);unread=count||0}else{const {count}=await sb.from('lames_messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',chatUser.id);unread=count||0} rows.push({conv,peer,profiles,last,unread});
+  const mineMember=(members||[]).find(x=>x.conversation_id===conv.id);let unread=0;
+  if(mineMember?.last_read_at){const {count}=await sb.from('lames_messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',chatUser.id).gt('created_at',mineMember.last_read_at);unread=count||0}
+  else{const {count}=await sb.from('lames_messages').select('id',{count:'exact',head:true}).eq('conversation_id',conv.id).neq('sender_id',chatUser.id);unread=count||0}
+  rows.push({conv,peer,profiles,last,unread,setting:settingById[conv.id]||{}});
  }
  const query=$c('chatSearchPeople').value.trim().toLowerCase();
- const filtered=rows.filter(r=>(r.conv.title||r.peer?.display_name||r.peer?.username||'محادثة').toLowerCase().includes(query)||(r.peer?.username||'').includes(query)||(r.last?.body||'').toLowerCase().includes(query));
- $c('chatConversationList').innerHTML='';
+ let filtered=rows.filter(r=>(r.conv.title||r.peer?.display_name||r.peer?.username||'محادثة').toLowerCase().includes(query)||(r.peer?.username||'').includes(query)||(r.last?.body||'').toLowerCase().includes(query));
+ if(lamesChatFilter==='archived')filtered=filtered.filter(r=>r.setting.archived);
+ else{filtered=filtered.filter(r=>!r.setting.archived);if(lamesChatFilter==='unread')filtered=filtered.filter(r=>r.unread>0);if(lamesChatFilter==='pinned')filtered=filtered.filter(r=>r.setting.pinned)}
+ filtered.sort((x,y)=>Number(!!y.setting.pinned)-Number(!!x.setting.pinned)||new Date(y.conv.updated_at)-new Date(x.conv.updated_at));
+ const host=$c('chatConversationList');host.innerHTML='';
+ if(!filtered.length){host.innerHTML='<div class="chat-empty-small">مفيش محادثات في القسم ده.</div>';return}
  filtered.forEach(r=>{
   const title=r.conv.kind==='group'?(r.conv.title||'مجموعة لميس'):(r.peer?.display_name||r.peer?.username||'محادثة');
   const preview=r.last?(r.last.message_type==='image'?'صورة':r.last.message_type==='audio'?'رسالة صوتية':r.last.body):'ابدأوا أول رسالة';
-  const b=document.createElement('button');b.className='chat-contact'+(activeChat?.id===r.conv.id?' active':'');
+  const wrap=document.createElement('div');wrap.className='lames-chat-row'+(r.setting.pinned?' is-pinned':'')+(r.setting.muted?' is-muted':'');
+  const open=document.createElement('button');open.className='chat-contact'+(activeChat?.id===r.conv.id?' active':'');
   const av=document.createElement('div');av.className='chat-avatar';av.textContent=initials(title);if(r.peer?.avatar_url&&r.conv.kind==='direct')av.style.backgroundImage='url('+JSON.stringify(r.peer.avatar_url)+')';
   const info=document.createElement('div');info.className='chat-contact-info';
   const top=document.createElement('div');top.className='chat-contact-top';const strong=document.createElement('strong');strong.textContent=title;const time=document.createElement('small');time.textContent=r.last?new Date(r.last.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'}):'';
   const p=document.createElement('div');p.className='chat-contact-preview';p.textContent=preview;
-  top.append(strong,time);info.append(top,p);if(r.unread){const badge=document.createElement('span');badge.className='chat-unread';badge.textContent=String(r.unread);info.append(badge)}b.append(av,info);b.onclick=()=>openChat(r.conv,r.peer,r.profiles);$c('chatConversationList').append(b);
+  top.append(strong,time);info.append(top,p);if(r.unread){const badge=document.createElement('span');badge.className='chat-unread';badge.textContent=String(r.unread);info.append(badge)}
+  open.append(av,info);open.onclick=()=>openChat(r.conv,r.peer,r.profiles);wrap.append(open);
+  const controls=document.createElement('div');controls.className='lames-chat-row-actions';
+  const action=(label,titleText,patch)=>{const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.title=titleText;btn.onclick=async e=>{e.stopPropagation();try{await setConversationFlag(r.conv.id,patch)}catch(err){chatToast(err.message)}};controls.append(btn)};
+  action(r.setting.pinned?'إلغاء التثبيت':'تثبيت','تثبيت المحادثة',{pinned:!r.setting.pinned});
+  action(r.setting.muted?'إلغاء الكتم':'كتم','كتم الإشعارات',{muted:!r.setting.muted});
+  action(r.setting.archived?'إلغاء الأرشفة':'أرشفة','أرشفة المحادثة',{archived:!r.setting.archived});
+  wrap.append(controls);host.append(wrap);
  });
 }
 $c('chatSearchPeople').oninput=()=>loadChatList().catch(e=>chatToast(e.message));
