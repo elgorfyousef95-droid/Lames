@@ -390,7 +390,7 @@ footer{background:linear-gradient(180deg,#100710,#080408);border-top-color:rgba(
 .welcome-mark{width:92px;height:92px;border:1px solid #ffc4d944;border-radius:28px;display:grid;place-items:center;font:900 48px Georgia;color:#f5bfd2;background:linear-gradient(135deg,#a33b6544,#fff1);box-shadow:0 20px 60px #0005}
 .chat-welcome h3{font-size:27px;margin:22px 0 6px}.chat-welcome p{color:#cdb6c2;line-height:1.9;max-width:400px}
 .chat-room{height:100%;display:flex;flex-direction:column;min-height:0}
-.chat-room-head{min-height:76px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(29,12,25,.92);border-bottom:1px solid var(--rose-line)}
+.chat-back{display:none}.chat-room-head{min-height:76px;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;background:rgba(29,12,25,.92);border-bottom:1px solid var(--rose-line)}
 .chat-room-person{display:flex;align-items:center;gap:10px;min-width:0}
 .chat-room-person>div:last-child{display:grid;gap:3px}.chat-room-person strong{font-size:13px}.chat-room-person small{font-size:10px;color:#c9aab9}
 .chat-room-tools{display:flex;align-items:center;gap:8px}.chat-room-tools input{width:min(220px,22vw);padding:9px}
@@ -436,7 +436,7 @@ footer{background:linear-gradient(180deg,#100710,#080408);border-top-color:rgba(
  .chat-sidebar{position:absolute;inset:0;z-index:2;transition:transform .3s ease;transform:translateX(0);border:0}
  .chat-app.room-open .chat-sidebar{transform:translateX(105%)}
  .chat-conversation{position:absolute;inset:0;z-index:1}
- .chat-room-head{min-height:68px;padding:9px 12px}
+ .chat-room-head{min-height:68px;padding:9px 12px}.chat-back{display:inline-block;flex:0 0 auto}
  .chat-room-tools input{width:120px;font-size:10px}
  .chat-messages{padding:15px 10px}
  .chat-bubble{max-width:88%}
@@ -503,7 +503,7 @@ footer{background:linear-gradient(180deg,#100710,#080408);border-top-color:rgba(
     <section class="chat-conversation" id="chatConversation">
       <div class="chat-welcome" id="chatWelcome"><div class="welcome-mark">L</div><h3>ابدأ حكاية جديدة</h3><p>اختار محادثة من القائمة أو ابدأ محادثة جديدة باسم المستخدم.</p><button class="primary" id="chatWelcomeNew">ابدأ محادثة</button></div>
       <div class="chat-room" id="chatRoom" hidden>
-        <div class="chat-room-head"><div class="chat-room-person"><div class="chat-avatar" id="chatPeerAvatar">L</div><div><strong id="chatPeerName">المحادثة</strong><small id="chatPeerStatus">متصل عند فتح المحادثة</small></div></div><div class="chat-room-tools"><input id="chatSearchMessages" placeholder="ابحث في الرسائل"><button class="mini" id="chatRoomInfo">تفاصيل</button></div></div>
+        <div class="chat-room-head"><button class="mini chat-back" id="chatBack">رجوع</button><div class="chat-room-person"><div class="chat-avatar" id="chatPeerAvatar">L</div><div><strong id="chatPeerName">المحادثة</strong><small id="chatPeerStatus">متصل عند فتح المحادثة</small></div></div><div class="chat-room-tools"><input id="chatSearchMessages" placeholder="ابحث في الرسائل"><button class="mini" id="chatRoomInfo">تفاصيل</button></div></div>
         <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
         <div class="chat-reply-preview" id="chatReplyPreview" hidden><span id="chatReplyText"></span><button id="chatCancelReply" aria-label="إلغاء الرد">إلغاء</button></div>
         <div class="chat-composer">
@@ -615,13 +615,13 @@ $c('authLoginTab').onclick=()=>setAuthMode('login');$c('authSignupTab').onclick=
 function usernameClean(v){return v.toLowerCase().trim().replace(/^@/,'').replace(/[^a-z0-9_.]/g,'').slice(0,24)}
 async function ensureChatProfile(user){
  const {data:found}=await sb.from('lames_profiles').select('*').eq('id',user.id).maybeSingle();
- if(found){chatProfile=found;return found}
+ if(found){chatProfile=found;await sb.from('lames_profiles').update({last_seen_at:new Date().toISOString()}).eq('id',user.id);return found}
  const meta=user.user_metadata||{},base=usernameClean(meta.username||user.email?.split('@')[0]||'lames_user')||'lames_user';
  let username=base,attempt=1;
  while(true){const {data:exists}=await sb.from('lames_profiles').select('id').eq('username',username).maybeSingle();if(!exists)break;attempt++;username=(base.slice(0,19)+attempt).slice(0,24);if(attempt>99)throw new Error('تعذر إنشاء اسم مستخدم فريد. جرّب اسمًا آخر.')}
  const row={id:user.id,username,display_name:(meta.display_name||username).slice(0,60)};
  const {data,error}=await sb.from('lames_profiles').insert(row).select().single();
- if(error)throw error;chatProfile=data;return data;
+ if(error)throw error;chatProfile=data;await sb.from('lames_profiles').update({last_seen_at:new Date().toISOString()}).eq('id',user.id);return data;
 }
 function setChatSignedIn(signed){
  $c('chatAuth').hidden=signed;$c('chatApp').hidden=!signed;$c('chatSignOut').hidden=!signed;
@@ -643,7 +643,7 @@ $c('chatAuthForm').addEventListener('submit',async e=>{
    const display_name=$c('authDisplayName').value.trim();
    if(username.length<3)throw new Error('اسم المستخدم لازم يكون 3 أحرف على الأقل.');
    if(!display_name)throw new Error('اكتب الاسم اللي هيظهر للناس.');
-   const {data,error}=await sb.auth.signUp({email,password,options:{data:{username,display_name}}});
+   const {data,error}=await sb.auth.signUp({email,password,options:{data:{username,display_name},emailRedirectTo:location.origin+location.pathname+'#chat'}});
    if(error)throw error;
    if(data.session){chatUser=data.user;await ensureChatProfile(data.user);setChatSignedIn(true);await loadChatList();chatToast('أهلًا بيك في لميس.')}
    else{$c('authNote').textContent='تم إنشاء الحساب. افتح رسالة التأكيد في بريدك الإلكتروني، وبعدها ارجع وسجّل الدخول.';chatToast('راجع بريدك لتأكيد الحساب.')}
@@ -734,7 +734,7 @@ async function loadMessages(){
   const bubble=document.createElement('article');bubble.className='chat-bubble'+(mine?' mine':'');
   if(activeChat.kind==='group'&&!mine){const who=document.createElement('div');who.className='chat-bubble-author';who.textContent=author?.display_name||author?.username||'مستخدم';bubble.append(who)}
   if(m.reply_to){const parent=(messages||[]).find(x=>x.id===m.reply_to);if(parent){const quote=document.createElement('div');quote.className='chat-reply-quote';quote.textContent=(parent.body||'مرفق').slice(0,140);bubble.append(quote)}}
-  if(m.body&&!m.deleted_at){const body=document.createElement('div');body.className='chat-bubble-text';body.textContent=m.body;bubble.append(body)}
+  if(m.deleted_at){const removed=document.createElement('div');removed.className='chat-bubble-text';removed.textContent='تم حذف الرسالة';bubble.append(removed)}else if(m.body){const body=document.createElement('div');body.className='chat-bubble-text';body.textContent=m.body;bubble.append(body)}
   if(m.media_path&&!m.deleted_at){const url=await signedMedia(m.media_path);if(url){if(m.message_type==='image'){const img=document.createElement('img');img.className='chat-media';img.src=url;img.alt='مرفق من المحادثة';img.loading='lazy';bubble.append(img)}else if(m.message_type==='audio'){const audio=document.createElement('audio');audio.controls=true;audio.src=url;audio.className='chat-media';bubble.append(audio)}else{const a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.className='chat-file-link';a.textContent='فتح الملف المرفق';bubble.append(a)}}}
   const meta=document.createElement('div');meta.className='chat-bubble-meta';meta.textContent=new Date(m.created_at).toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'})+(m.edited_at?' · تم التعديل':'')+(mine?' · '+((receipts||[]).some(r=>r.message_id===m.id&&r.read_at)?'✓✓':'✓'):'');bubble.append(meta);
   if(!m.deleted_at){const actions=document.createElement('div');actions.className='chat-bubble-actions';const reply=document.createElement('button');reply.textContent='رد';reply.onclick=()=>{replyTarget=m;$c('chatReplyText').textContent='رد على: '+(m.body||'مرفق').slice(0,90);$c('chatReplyPreview').hidden=false;$c('chatMessageInput').focus()};actions.append(reply);
@@ -763,6 +763,7 @@ $c('chatMessageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shi
 $c('chatCancelReply').onclick=()=>{replyTarget=null;$c('chatReplyPreview').hidden=true};
 $c('chatFileInput').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await sendChatMessage('',file,file.type.startsWith('image/')?'image':'file');chatToast('تم إرسال المرفق.')}catch(err){chatToast(err.message)}e.target.value=''};
 $c('chatSearchMessages').oninput=()=>loadMessages().catch(e=>chatToast(e.message));
+$c('chatBack').onclick=()=>$c('chatApp').classList.remove('room-open');
 $c('chatRoomInfo').onclick=()=>{if(!activeChat)return;const names=chatMembers.map(p=>p.display_name+' (@'+p.username+')').join('\n');alert((activeChat.title||'محادثة لميس')+'\n\n'+(names||'أعضاء المحادثة'))};
 $c('chatReplyPreview').hidden=true;
 $c('chatVoiceBtn').onclick=async()=>{
