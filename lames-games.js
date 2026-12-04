@@ -1,6 +1,6 @@
 (()=>{
 'use strict';
-const $=s=>document.querySelector(s), stage=()=>$('#lamesGameStage'), grid=()=>$(' #lamesGamesGrid'.trim());
+const $=s=>document.querySelector(s), stage=()=>$('#lamesGameStage'), grid=()=>$('#lamesGamesGrid');
 let playedCount=+(localStorage.getItem('lames-games-played')||0),winCount=+(localStorage.getItem('lames-games-won')||0),cleanup=null;
 const catalog=[
  ['2048','2048','ادمج الأرقام واصل إلى 2048.'],
@@ -19,14 +19,14 @@ function start(id){if(id==='2048')g2048();if(id==='memory')memory();if(id==='tic
 function g2048(){
  shell('2048','استخدم الأسهم أو WASD أو اسحب على الموبايل.','<button class="lames-game-btn" id="lgRestart">لعبة جديدة</button>');
  const body=$('#lgBody');body.innerHTML="<div class='lg-scoreline'><span>النقاط: <b id='lgScore'>0</b></span><span>أفضل: <b id='lgBest'>0</b></span><span id='lgState'>استمر حتى 2048</span></div><div class='lg-board lg-2048' id='lg2048'></div><p class='lg-hint' id='lgHint'></p>";
- let a=Array(16).fill(0),score=0,best=+(localStorage.getItem('lames-2048-best')||0),won=false,over=false;
+ let a=Array(16).fill(0),score=0,best=+(localStorage.getItem('lames-2048-best')||0),won=false,over=false,recorded=false;
  function add(){let z=a.map((v,i)=>v?null:i).filter(x=>x!==null);if(z.length)a[z[Math.random()*z.length|0]]=Math.random()<.9?2:4}
  function draw(){$('#lg2048').innerHTML=a.map(v=>"<div class='lg-2048-cell "+(v?'filled':'')+"' data-v='"+v+"'>"+(v||'')+"</div>").join('');$('#lgScore').textContent=score;$('#lgBest').textContent=best;$('#lgState').textContent=over?'انتهت اللعبة':won?'وصلت إلى 2048':'استمر حتى 2048'}
  function canMove(){for(let r=0;r<4;r++)for(let c=0;c<4;c++){let i=r*4+c;if(!a[i]||(c<3&&a[i]===a[i+1])||(r<3&&a[i]===a[i+4]))return true}return false}
- function move(d){if(over)return;let old=a.join(','),gain=0;for(let n=0;n<4;n++){let ids=d==='left'?[0,1,2,3].map(i=>n*4+i):d==='right'?[3,2,1,0].map(i=>n*4+i):d==='up'?[0,1,2,3].map(i=>i*4+n):[3,2,1,0].map(i=>i*4+n);let v=ids.map(i=>a[i]).filter(Boolean);for(let i=0;i<v.length-1;i++)if(v[i]===v[i+1]){v[i]*=2;gain+=v[i];v.splice(i+1,1)}v=v.concat(Array(4-v.length).fill(0));ids.forEach((id,i)=>a[id]=v[i])}if(old===a.join(','))return;score+=gain;best=Math.max(best,score);localStorage.setItem('lames-2048-best',best);if(a.includes(2048)&&!won){won=true;$('#lgHint').textContent='وصلت إلى 2048! تقدر تكمل.';record(true)}add();over=!canMove();draw();if(over){$('#lgHint').textContent='لا توجد حركات أخرى. ابدأ لعبة جديدة.';record(false)}}
+ function move(d){if(over)return;let old=a.join(','),gain=0;for(let n=0;n<4;n++){let ids=d==='left'?[0,1,2,3].map(i=>n*4+i):d==='right'?[3,2,1,0].map(i=>n*4+i):d==='up'?[0,1,2,3].map(i=>i*4+n):[3,2,1,0].map(i=>i*4+n);let v=ids.map(i=>a[i]).filter(Boolean);for(let i=0;i<v.length-1;i++)if(v[i]===v[i+1]){v[i]*=2;gain+=v[i];v.splice(i+1,1)}v=v.concat(Array(4-v.length).fill(0));ids.forEach((id,i)=>a[id]=v[i])}if(old===a.join(','))return;score+=gain;best=Math.max(best,score);localStorage.setItem('lames-2048-best',best);if(a.includes(2048)&&!won){won=true;$('#lgHint').textContent='وصلت إلى 2048! تقدر تكمل.';if(!recorded){record(true);recorded=true}}add();over=!canMove();draw();if(over){$('#lgHint').textContent='لا توجد حركات أخرى. ابدأ لعبة جديدة.';if(!recorded){record(false);recorded=true}}}
  const key=e=>{let d={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',a:'left',d:'right',w:'up',s:'down'}[e.key];if(d){e.preventDefault();move(d)}};
  let sx=0,sy=0;const ts=e=>{sx=e.changedTouches[0].clientX;sy=e.changedTouches[0].clientY},te=e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))};
- function reset(){a.fill(0);score=0;won=false;over=false;add();add();draw();$('#lgHint').textContent=''}
+ function reset(){a.fill(0);score=0;won=false;over=false;recorded=false;add();add();draw();$('#lgHint').textContent=''}
  window.addEventListener('keydown',key);body.addEventListener('touchstart',ts,{passive:true});body.addEventListener('touchend',te,{passive:true});$('#lgRestart').onclick=reset;reset();cleanup=()=>{window.removeEventListener('keydown',key);body.removeEventListener('touchstart',ts);body.removeEventListener('touchend',te)}
 }
 function memory(){
