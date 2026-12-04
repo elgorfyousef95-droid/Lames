@@ -1302,15 +1302,23 @@ $c('chatAuthForm').addEventListener('submit',async e=>{
    const username=usernameClean($c('authUsername').value);
    if(display_name.length<2)throw new Error('اكتب اسمك بالكامل.');
    if(username.length<3)throw new Error('اسم المستخدم لازم يكون 3 أحرف على الأقل.');
-   if(!$c('authAvatar').files?.[0])throw new Error('اختار صورتك الشخصية الأول.');
    result=await callAccountAuth({action:'signup',display_name,username,password});
    issuedAccountNumber=result.account_number;
-   chatUser=(await sb.auth.getUser()).data.user;
+   const {data:{user:createdUser},error:userError}=await sb.auth.getUser();
+   if(userError||!createdUser)throw new Error('الحساب اتعمل لكن الجلسة لم تفتح. ادخل برقم الحساب الذي ظهر لك وكلمة المرور.');
+   chatUser=createdUser;
    await ensureChatProfile(chatUser);
-   await uploadAccountAvatar(chatUser);
-   $c('authNote').textContent='حسابك اتعمل بنجاح. رقم حسابك هو: '+issuedAccountNumber+' — احتفظ بالرقم لأنه وسيلة تسجيل الدخول.';
+   await syncLamesData();
+   setChatSignedIn(true);
+   await loadChatList();
+   $c('authNote').textContent='تم إنشاء حسابك بنجاح. رقم حسابك: '+issuedAccountNumber+' — احتفظ به لتسجيل الدخول. يمكنك إضافة صورتك الشخصية لاحقًا من الملف الشخصي.';
    $c('copyAccountNumber').hidden=false;
-   chatToast('تم إنشاء حسابك. رقمك: '+issuedAccountNumber);
+   chatToast('أهلًا بيك في لميس. رقم حسابك: '+issuedAccountNumber);
+   const avatarFile=$c('authAvatar').files?.[0];
+   if(avatarFile){
+    try{await uploadAccountAvatar(chatUser);}
+    catch(avatarError){console.warn('LAMES optional avatar upload:',avatarError?.message||avatarError);chatToast('الحساب اتعمل بنجاح، لكن تعذر رفع الصورة. تقدر تضيفها لاحقًا.');}
+   }
   }else{
    const account_number=$c('authAccountNumber').value.replace(/\D/g,'');
    if(account_number.length!==9)throw new Error('رقم الحساب لازم يكون 9 أرقام.');
