@@ -699,6 +699,7 @@ body.lames-light .tool-output{background:#fff;color:#2a2022}
  #intro .intro-content>div:last-child{margin-top:12px!important}
 }
 
+.verified-badge{display:inline-flex;align-items:center;gap:4px;margin-right:6px;padding:3px 8px;border-radius:99px;background:#2876c91e;border:1px solid #5aa4ff66;color:#8ec5ff;font-size:10px;font-weight:800}.verified-badge[hidden]{display:none!important}
 .chat-room-tools{gap:7px;flex-wrap:wrap}.chat-room-tools .call-tool{border-color:#b8a0ff55;color:#e5dcff;background:#8a69df18}.chat-room-tools .call-tool:hover{background:#8a69df35;border-color:#b8a0ff}
 .chat-room-head{gap:10px}.chat-room-person strong{font-size:14px}.chat-conversation-list{scrollbar-width:thin;scrollbar-color:#514052 transparent}
 .chat-contact{border-bottom:1px solid #ffffff0b;transition:background .18s ease,border-color .18s ease}.chat-contact:hover{background:#ffffff0b}
@@ -783,7 +784,7 @@ body.lames-light .tool-output{background:#fff;color:#2a2022}
   </div>
   <div class="chat-app" id="chatApp" hidden>
     <aside class="chat-sidebar">
-      <div class="chat-me-row"><div class="chat-avatar" id="chatMyAvatar">L</div><div class="chat-me-meta"><strong id="chatMyName">حسابي</strong><small id="chatMyHandle"></small></div><button class="mini" id="chatProfileEdit">تعديل الملف</button></div>
+      <div class="chat-me-row"><div class="chat-avatar" id="chatMyAvatar">L</div><div class="chat-me-meta"><strong id="chatMyName">حسابي</strong><span id="chatVerifiedBadge" class="verified-badge" hidden>موثّق</span><small id="chatMyHandle"></small></div><button class="mini" id="chatProfileEdit">تعديل الملف</button></div>
       <div class="chat-tools"><input id="chatSearchPeople" placeholder="ابحث في المحادثات..." aria-label="ابحث في المحادثات"><button class="primary" id="chatNew">محادثة جديدة</button></div>
       <div class="chat-list-title"><span>المحادثات</span><small id="chatCount">0</small></div>
       <div class="chat-conversation-list" id="chatConversationList"><div class="chat-empty-small">سجّل الدخول لعرض محادثاتك.</div></div>
@@ -1125,7 +1126,7 @@ async function uploadAccountAvatar(user){
 function setChatSignedIn(signed){
  $c('chatAuth').hidden=signed;$c('chatApp').hidden=!signed;$c('chatSignOut').hidden=!signed;
  if(!signed){$c('chatConversationList').innerHTML='<div class="chat-empty-small">سجّل الدخول لعرض محادثاتك.</div>';return}
- $c('chatMyName').textContent=chatProfile.display_name;
+ $c('chatMyName').textContent=chatProfile.display_name;$c('chatVerifiedBadge').hidden=!chatProfile.is_verified;
  $c('chatMyHandle').textContent='رقم الحساب: '+(chatProfile.account_number||'—');
  $c('chatMyAvatar').textContent=initials(chatProfile.display_name);
  $c('chatMyAvatar').style.backgroundImage=chatProfile.avatar_url?'url('+JSON.stringify(chatProfile.avatar_url)+')':'';
@@ -1237,7 +1238,7 @@ async function openChat(conv,peer,profiles){
  $c('chatPeerStatus').textContent=peer?.last_seen_at?'آخر ظهور '+new Date(peer.last_seen_at).toLocaleString('ar-EG'):'محادثة خاصة';
  await loadMessages();
  if(chatChannel)await sb.removeChannel(chatChannel);
- chatChannel=sb.channel('lames-room-'+conv.id).on('postgres_changes',{event:'*',schema:'public',table:'lames_messages',filter:'conversation_id=eq.'+conv.id},()=>{loadMessages().catch(e=>console.error(e));loadChatList().catch(()=>{})}).subscribe();
+ chatChannel=sb.channel('lames-room-'+conv.id,{config:{presence:{key:chatUser.id}}}).on('presence',{event:'sync'},()=>{const state=chatChannel.presenceState();const online=Object.keys(state).some(k=>k!==chatUser.id);$c('chatPeerStatus').textContent=online?'متصل الآن':(peer?.last_seen_at?'آخر ظهور '+new Date(peer.last_seen_at).toLocaleString('ar-EG'):'غير متصل')}).on('broadcast',{event:'typing'},p=>{if(p.payload?.user_id!==chatUser.id)$c('chatPeerStatus').textContent=p.payload?.typing?'يكتب الآن...':'متصل الآن'}).on('postgres_changes',{event:'*',schema:'public',table:'lames_messages',filter:'conversation_id=eq.'+conv.id},()=>{loadMessages().catch(e=>console.error(e));loadChatList().catch(()=>{})}).subscribe(async status=>{if(status==='SUBSCRIBED')await chatChannel.track({user_id:chatUser.id,online_at:new Date().toISOString()})});
 }
 async function signedMedia(path){if(!path)return null;const {data,error}=await sb.storage.from('lames-chat-media').createSignedUrl(path,3600);return error?null:data?.signedUrl}
 async function loadMessages(){
@@ -1281,7 +1282,7 @@ async function sendChatMessage(body='',file=null,type='text'){
  replyTarget=null;$c('chatReplyPreview').hidden=true;$c('chatMessageInput').value='';await loadMessages();await loadChatList();
 }
 $c('chatSendBtn').onclick=async()=>{const body=$c('chatMessageInput').value.trim();if(!body)return;try{await sendChatMessage(body)}catch(e){chatToast(e.message)}};
-$c('chatMessageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$c('chatSendBtn').click()}});
+$c('chatMessageInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$c('chatSendBtn').click()}});$c('chatMessageInput').addEventListener('input',()=>{if(chatChannel)chatChannel.send({type:'broadcast',event:'typing',payload:{user_id:chatUser.id,typing:true}})});$c('chatMessageInput').addEventListener('blur',()=>{if(chatChannel)chatChannel.send({type:'broadcast',event:'typing',payload:{user_id:chatUser.id,typing:false}})});
 $c('chatCancelReply').onclick=()=>{replyTarget=null;$c('chatReplyPreview').hidden=true};
 $c('chatFileInput').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{await sendChatMessage('',file,file.type.startsWith('image/')?'image':'file');chatToast('تم إرسال المرفق.')}catch(err){chatToast(err.message)}e.target.value=''};
 $c('chatSearchMessages').oninput=()=>loadMessages().catch(e=>chatToast(e.message));
