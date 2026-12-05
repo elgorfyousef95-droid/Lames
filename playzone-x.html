@@ -385,6 +385,15 @@ function showHome(){
  history.replaceState({},'',location.pathname);
  loadPlayerStats().catch(()=>{});
 }
+async function leaveCurrentRoom(){
+ if(!room){showHome();return}
+ const roomId=room.id;
+ try{
+  const {error}=await db.rpc('lames_playzone_leave_room',{p_room_id:roomId});
+  if(error)throw error;
+  showHome();toast('تم الخروج من الغرفة وحفظ نتيجة الانسحاب.');
+ }catch(e){toast(e.message||'تعذر الخروج من الغرفة.')}
+}
 function showRoom(){ $('homeView').style.display='none';$('roomView').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
 function renderPlayers(){
  if(!room)return;
@@ -770,8 +779,8 @@ $('joinRoomBtn').onclick=()=>joinRoom($('joinCode').value);
 $('joinCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''));
 $('copyRoomCode').onclick=()=>room&&copyText(room.room_code);
 $('copyInvite').onclick=()=>room&&copyText(inviteUrl());
-$('leaveRoom').onclick=showHome;
-$('backHome').onclick=()=>room?showHome():location.href='./index.html';
+$('leaveRoom').onclick=leaveCurrentRoom;
+$('backHome').onclick=()=>room?leaveCurrentRoom():location.href='./index.html';
 $('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom($('joinCode').value)});
 window.addEventListener('beforeunload',()=>{if(roomChannel)db.removeChannel(roomChannel)});
 async function boot(){
