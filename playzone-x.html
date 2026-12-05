@@ -580,36 +580,55 @@ async function submitVerdict(){
  }catch(e){toast(e.message||'تعذر تسجيل الاتهام.')}
 }
 function renderCipher(){
- const s=room.state,id=me(),op=otherId(),ready=!!s.codes?.[id]?.ready,opReady=!!s.codes?.[op]?.ready,secret=localStorage.getItem(secretKey('cipher')),guesses=s.guesses||[],count=s.guessCounts||{},finished=s.phase==='finished';
+ const st=room.state,id=me(),op=otherId(),ready=!!st.codes?.[id]?.ready,opReady=!!st.codes?.[op]?.ready;
+ const secret=localStorage.getItem(secretKey('cipher')),guesses=st.guesses||[],count=st.guessCounts||{},solved=st.solvedBy||{},max=st.maxAttempts||10;
+ const myDone=!!solved[id]||(count[id]||0)>=max,opDone=!!solved[op]||(count[op]||0)>=max,finished=st.phase==='finished';
  let html='<div class="game-layout"><div class="game-main">';
- html+='<div class="panel-card"><div class="kicker">PRIVATE CODE PROTOCOL</div><h3>كل لاعب بيخفي رمزًا سريًا</h3><p>اختار 4 أرقام مختلفة وخليها سر. منافسك هيحاول يخمنها، وجهازك هو اللي بيحسب له عدد الأرقام الصحيحة في مكانها وعدد الأرقام الصحيحة في مكان غلط. الرمز نفسه مش بيتبعت لقاعدة البيانات.</p><div class="action-row"><span class="evidence-pill">'+(ready&&secret?'رمزك محفوظ على جهازك ✓':'لازم تثبت رمزك السري')+'</span><span class="evidence-pill">'+(opReady?'المنافس جهّز رمزه ✓':'في انتظار رمز المنافس')+'</span></div></div>';
+ html+='<div class="panel-card"><div class="kicker">PRIVATE CODE PROTOCOL · 5 DIGITS</div><h3>اكسر الشفرة قبل أن يكسر منافسك شفرتك</h3><p>كل لاعب يضع رمزًا سريًا من خمسة أرقام مختلفة. تتناوبان على التخمين. بعد كل محاولة تعرف عدد الأرقام الصحيحة في أماكنها وعدد الأرقام الصحيحة في أماكن أخرى. الفوز للأسرع في كشف الرمز، وليس لأول من يبدأ فقط.</p><div class="action-row"><span class="evidence-pill">'+(ready&&secret?'رمزك السري مؤمّن ✓':'ثبّت رمزك السري')+'</span><span class="evidence-pill">'+(opReady?'المنافس ثبّت رمزه ✓':'في انتظار رمز المنافس')+'</span><span class="evidence-pill">أفضلية المحاولات: '+max+'</span></div></div>';
  if(!finished&&(!ready||!secret)){
-  html+='<div class="panel-card"><div class="kicker">SET YOUR SECRET</div><h3>ثبّت رمزك الخاص</h3><p>اكتب أربعة أرقام مختلفة. احتفظ بها في ذاكرتك؛ مش هتظهر تاني على الشاشة.</p><div class="field"><label>الرمز السري</label><input id="secretCode" class="code-input" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></div><button class="primary" id="saveSecret">تثبيت الرمز</button><div class="feedback" id="cipherFeedback"></div></div>';
- }else if(!finished&&s.phase==='setup'){
-  html+='<div class="waiting-box"><div class="waiting-ring">⌘</div><h3>الرموز اتجهزت؟</h3><p>أنت جاهز. أول ما المنافس يثبت رمزه، هتبدأ المحاولات بالتبادل تلقائيًا.</p></div>';
+  html+='<div class="panel-card"><div class="kicker">SET YOUR SECRET</div><h3>'+(ready?'استرجع رمزك السابق':'اختر شفرتك الخاصة')+'</h3><p>'+(ready?'أدخل نفس الرمز الذي اخترته سابقًا لاستعادة اللعب على هذا الجهاز. لن نقبل رمزًا مختلفًا.':'اكتب خمسة أرقام مختلفة. لن يظهر الرمز للمنافس ولن يُحفظ كنص في قاعدة البيانات.')+'</p><div class="field"><label>الرمز السري</label><input id="secretCode" class="code-input" inputmode="numeric" maxlength="5" placeholder="•••••" autocomplete="off"></div><button class="primary" id="saveSecret">'+(ready?'استعادة الرمز':'تثبيت الرمز')+'</button></div>';
+ }else if(!finished&&st.phase==='setup'){
+  html+='<div class="waiting-box"><div class="waiting-ring">⌘</div><h3>تم تثبيت شفرتك</h3><p>أول ما المنافس يثبت رمزه، تبدأ المبارزة بالتبادل تلقائيًا.</p></div>';
  }
- if(!finished&&s.phase==='playing'){
-  const myTurn=s.turnUserId===id;
-  html+='<div class="panel-card"><div class="kicker">BREAK THE CODE</div><h3>'+(myTurn?'دورك — حاول تكسر الرمز':'استعد — المنافس بيحاول يكسر رمزك')+'</h3><p>'+(myTurn?'اكتب تخمينًا من أربعة أرقام مختلفة. كل محاولة تكشف لك عدد الأرقام في أماكنها الصحيحة والأرقام الموجودة في مكان آخر.':'منافسك أرسل محاولة. جهازك هيحسب النتيجة تلقائيًا من الرمز المحفوظ عندك.')+'</p><div class="action-row"><span class="evidence-pill">محاولاتك: '+(count[id]||0)+'/8</span><span class="evidence-pill">محاولات المنافس: '+(count[op]||0)+'/8</span></div>';
-  if(myTurn&&(count[id]||0)<8)html+='<div class="field"><label>تخمينك</label><input id="guessCode" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"></div><button class="primary" id="sendGuess">إرسال المحاولة</button>';
-  else html+='<div class="feedback">'+(myTurn?'استهلكت محاولاتك الثمانية. انتظر نتيجة المنافس.':'الدور الحالي للمنافس.')+'</div>';
+ if(!finished&&st.phase==='playing'){
+  const myTurn=st.turnUserId===id&&!myDone;
+  html+='<div class="panel-card"><div class="kicker">LIVE CODE DUEL</div><h3>'+(myTurn?'دورك — حلل الشفرة':'المنافس يفكر الآن')+'</h3><p>'+(myTurn?'اختر تخمينًا من خمسة أرقام مختلفة. استخدم سجل المحاولات لاستبعاد الاحتمالات.':'ستظهر نتيجة تخمين المنافس بعد أن يحللها الجهاز الذي يحتفظ بالرمز السري.')+'</p><div class="code-progress"><div><small>محاولاتك</small><b>'+(count[id]||0)+' / '+max+'</b><span>'+(solved[id]?'تم كشف الرمز ✓':myDone?'انتهت محاولاتك':'متبقي '+(max-(count[id]||0)))+'</span></div><div><small>محاولات المنافس</small><b>'+(count[op]||0)+' / '+max+'</b><span>'+(solved[op]?'كشف رمزك ✓':opDone?'انتهت محاولاته':'متبقي '+(max-(count[op]||0)))+'</span></div></div>';
+  if(myTurn)html+='<div class="field"><label>تخمينك التالي</label><input id="guessCode" class="code-input" inputmode="numeric" maxlength="5" placeholder="00000" autocomplete="off"></div><button class="primary" id="sendGuess">إرسال التخمين</button>';
+  else html+='<div class="feedback">'+(myDone?'أنهيت محاولاتك. انتظر منافسك ليكمل محاولاته.':'الدور الحالي للمنافس.')+'</div>';
   html+='</div>';
  }
- html+='<div class="panel-card"><div class="kicker">ATTEMPT HISTORY</div><h3>سجل المحاولات</h3><div class="code-history">';
- guesses.slice().reverse().forEach(g=>{const label=g.by===id?'أنت':'المنافس';html+='<div class="guess-row '+(g.status==='pending'?'pending':'')+'"><small>'+label+'</small><b>'+safe(g.guess)+'</b><span>'+(g.status==='pending'?'جاري التحليل…':g.bulls+' في مكانها · '+g.cows+' في مكان آخر')+'</span></div>'});
- if(!guesses.length)html+='<p style="font-size:11px;color:#98a9ba">مفيش محاولات لسه. أول تخمين هيبدأ السجل.</p>';
- html+='</div></div></div><aside class="side-panel"><h4>قواعد غرفة الشفرات</h4><div class="side-player"><span>طول الرمز</span><b>4</b></div><div class="side-player"><span>أرقام متكررة</span><b>ممنوع</b></div><div class="side-player"><span>محاولات لكل لاعب</span><b>8</b></div><div class="side-player"><span>كل رقم صحيح بمكانه</span><b>أخضر</b></div><div class="side-player"><span>رقم صحيح بمكان خطأ</span><b>ذهبي</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">مهم: الرمز السري يظل على جهاز صاحبه فقط. اللي بيتشارك هو التخمين ونتيجته، مش الرمز.</p></aside></div>';
+ html+='<div class="panel-card"><div class="kicker">DEDUCTION HISTORY</div><h3>سجل التحليل</h3><div class="code-history">';
+ guesses.slice().reverse().forEach(g=>{
+  const label=g.by===id?'أنت':'المنافس';
+  html+='<div class="guess-row '+(g.status==='pending'?'pending':'')+'"><small>'+label+' · محاولة '+((g.attemptNo)||'')+'</small><b>'+safe(g.guess)+'</b><span>'+(g.status==='pending'?'جاري التحليل…':g.bulls+' في مكانها · '+g.cows+' في مكان آخر')+'</span></div>';
+ });
+ if(!guesses.length)html+='<p class="notice">لا توجد محاولات بعد. ابدأ بأول تخمين عندما يحين دورك.</p>';
+ html+='</div></div></div><aside class="side-panel"><h4>قواعد غرفة الشفرات</h4><div class="side-player"><span>طول الشفرة</span><b>5 أرقام</b></div><div class="side-player"><span>الأرقام المتكررة</span><b>ممنوعة</b></div><div class="side-player"><span>محاولات كل لاعب</span><b>'+max+'</b></div><div class="side-player"><span>تم كشف رمزك؟</span><b>'+(solved[op]?'نعم':'لا')+'</b></div><div class="side-player"><span>كشفت رمز المنافس؟</span><b>'+(solved[id]?'نعم':'لا')+'</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">الرمز السري لا يغادر جهاز صاحبه. قاعدة البيانات تحفظ بصمة تحقق وسجل التخمينات فقط. لا تغيّر الرمز بعد بدء اللعب.</p></aside></div>';
  $('gameContent').innerHTML=html;
  if($('saveSecret'))$('saveSecret').onclick=saveSecret;
  if($('sendGuess'))$('sendGuess').onclick=sendGuess;
 }
-function validCode(code){return /^\d{4}$/.test(code)&&new Set(code.split('')).size===4}
+function validCode(code){return /^\d{5}$/.test(code)&&new Set(code.split('')).size===5}
 function hashText(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join(''))}
 async function saveSecret(){
- const code=$('secretCode').value.trim();if(!validCode(code)){toast('اكتب 4 أرقام مختلفة من غير تكرار.');return}
- const salt=uid();localStorage.setItem(secretKey('cipher'),code);localStorage.setItem(secretKey('cipher-salt'),salt);
+ const code=$('secretCode').value.trim();if(!validCode(code)){toast('اكتب خمسة أرقام مختلفة من غير تكرار.');return}
+ const existing=room.state.codes?.[me()];
+ const salt=existing?.salt||localStorage.getItem(secretKey('cipher-salt'))||uid();
  const commit=await hashText(room.id+'|'+me()+'|'+salt+'|'+code);
- try{await mutateState(s=>{s.codes=s.codes||{};s.codes[me()]={ready:true,commit:commit};const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.codes[x]?.ready)){s.phase='playing';s.turnUserId=room.host_id}});toast('اتثبت الرمز السري. احتفظ بيه!')}catch(e){toast(e.message)}
+ if(existing?.ready&&commit!==existing.commit){toast('الرمز لا يطابق الشفرة التي ثبتّها أول مرة.');return}
+ localStorage.setItem(secretKey('cipher'),code);localStorage.setItem(secretKey('cipher-salt'),salt);
+ try{
+  if(!existing?.ready){
+   await mutateState(st=>{
+    st.codes=st.codes||{};st.codes[me()]={ready:true,commit:commit,salt:salt};
+    const ids=[room.host_id,room.guest_id];
+    if(ids.every(x=>st.codes[x]?.ready)){
+     st.phase='playing';st.turnUserId=room.host_id;st.solvedBy={};st.guessCounts={};st.guesses=[];
+    }
+   });
+  }else renderCipher();
+  toast('تم تأمين شفرتك. احتفظ بها حتى نهاية المواجهة.');
+ }catch(e){toast(e.message)}
 }
 function restoreCodePrompt(){
  if(!room||room.state?.mode!=='cipher')return;
@@ -617,30 +636,62 @@ function restoreCodePrompt(){
  if(code&&validCode(code)&&!room.state.codes?.[me()]?.ready)saveSecretSilent(code).catch(()=>{});
 }
 async function saveSecretSilent(code){
- const salt=localStorage.getItem(secretKey('cipher-salt'))||uid();localStorage.setItem(secretKey('cipher-salt'),salt);
+ const existing=room.state.codes?.[me()];
+ const salt=existing?.salt||localStorage.getItem(secretKey('cipher-salt'))||uid();
  const commit=await hashText(room.id+'|'+me()+'|'+salt+'|'+code);
- await mutateState(s=>{s.codes=s.codes||{};s.codes[me()]={ready:true,commit:commit};const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.codes[x]?.ready)){s.phase='playing';s.turnUserId=room.host_id}});
+ if(existing?.ready&&commit!==existing.commit)return;
+ localStorage.setItem(secretKey('cipher-salt'),salt);
+ await mutateState(st=>{
+  st.codes=st.codes||{};st.codes[me()]={ready:true,commit:commit,salt:salt};
+  const ids=[room.host_id,room.guest_id];
+  if(ids.every(x=>st.codes[x]?.ready)){st.phase='playing';st.turnUserId=room.host_id;st.solvedBy={};st.guessCounts={};st.guesses=[]}
+ });
 }
 async function sendGuess(){
- const guess=$('guessCode').value.trim();if(!validCode(guess)){toast('التخمين لازم يكون 4 أرقام مختلفة.');return}
- try{await mutateState(s=>{if(s.phase!=='playing'||s.turnUserId!==me()||(s.guessCounts?.[me()]||0)>=8)return false;s.guesses=s.guesses||[];s.guesses.push({id:uid(),by:me(),target:otherId(),guess:guess,status:'pending',at:new Date().toISOString()})});toast('وصل التخمين. مستني تحليل الجهاز الثاني.')}catch(e){toast(e.message)}
+ const guess=$('guessCode')?.value.trim();if(!validCode(guess)){toast('التخمين لازم يكون خمسة أرقام مختلفة.');return}
+ try{
+  await mutateState(st=>{
+   const max=st.maxAttempts||10,done=!!st.solvedBy?.[me()]||(st.guessCounts?.[me()]||0)>=max;
+   if(st.phase!=='playing'||st.turnUserId!==me()||done)return false;
+   st.guesses=st.guesses||[];
+   st.guesses.push({id:uid(),by:me(),target:otherId(),guess:guess,status:'pending',at:new Date().toISOString(),attemptNo:(st.guessCounts?.[me()]||0)+1});
+  });
+  toast('وصل التخمين. الجهاز الذي يحتفظ بالشفرة سيحسب النتيجة.');
+ }catch(e){toast(e.message)}
 }
-function scoreGuess(secret,guess){let bulls=0,cows=0;for(let i=0;i<4;i++){if(secret[i]===guess[i])bulls++;else if(secret.includes(guess[i]))cows++}return{bulls,cows}}
+function scoreGuess(secret,guess){
+ let bulls=0,cows=0;
+ for(let i=0;i<5;i++){if(secret[i]===guess[i])bulls++;else if(secret.includes(guess[i]))cows++}
+ return{bulls,cows};
+}
 async function resolvePendingCodeGuess(){
  if(!room||room.state?.mode!=='cipher'||room.state.phase!=='playing')return;
  const pending=(room.state.guesses||[]).find(g=>g.status==='pending'&&g.target===me());
  if(!pending||resolving.has(pending.id))return;
- const secret=localStorage.getItem(secretKey('cipher'));if(!validCode(secret||'')){toast('أعد إدخال الرمز السري المحفوظ على جهازك لاستكمال الجولة.');return}
+ const secret=localStorage.getItem(secretKey('cipher'));
+ if(!validCode(secret||'')){toast('أدخل شفرتك الأصلية لاستكمال تحليل محاولة المنافس.');return}
  resolving.add(pending.id);
  try{
   const result=scoreGuess(secret,pending.guess);
-  await mutateState(s=>{
-   const g=(s.guesses||[]).find(x=>x.id===pending.id);if(!g||g.status!=='pending')return false;
-   g.status='answered';g.bulls=result.bulls;g.cows=result.cows;s.guessCounts=s.guessCounts||{};s.guessCounts[g.by]=(s.guessCounts[g.by]||0)+1;
-   if(result.bulls===4){s.phase='finished';s.winnerId=g.by;s.scores=s.scores||{};s.scores[g.by]=(s.scores[g.by]||0)+200+Math.max(0,8-(s.guessCounts[g.by]||0))*15}
-   else if((s.guessCounts[room.host_id]||0)>=8&&(s.guessCounts[room.guest_id]||0)>=8){s.phase='finished';s.winnerId=null}
-   else{s.turnUserId=g.by===room.host_id?room.guest_id:room.host_id}
-  },(s)=>({status:s.phase==='finished'?'finished':'playing',winner_id:s.winnerId||null}));
+  await mutateState(st=>{
+   const g=(st.guesses||[]).find(x=>x.id===pending.id);if(!g||g.status!=='pending')return false;
+   g.status='answered';g.bulls=result.bulls;g.cows=result.cows;
+   st.guessCounts=st.guessCounts||{};st.solvedBy=st.solvedBy||{};
+   st.guessCounts[g.by]=(st.guessCounts[g.by]||0)+1;
+   if(result.bulls===5&&!st.solvedBy[g.by])st.solvedBy[g.by]=st.guessCounts[g.by];
+   const max=st.maxAttempts||10;
+   const done=id=>!!st.solvedBy[id]||(st.guessCounts[id]||0)>=max;
+   const hostDone=done(room.host_id),guestDone=done(room.guest_id);
+   if(hostDone&&guestDone){
+    const points=id=>st.solvedBy[id]?250+Math.max(0,max+1-st.solvedBy[id])*12:0;
+    st.scores=st.scores||{};st.scores[room.host_id]=points(room.host_id);st.scores[room.guest_id]=points(room.guest_id);
+    const a=st.scores[room.host_id],b=st.scores[room.guest_id];
+    st.phase='finished';st.winnerId=a===b?null:a>b?room.host_id:room.guest_id;
+   }else{
+    const next=g.by===room.host_id?room.guest_id:room.host_id;
+    st.turnUserId=done(next)?g.by:next;
+   }
+  },st=>({status:st.phase==='finished'?'finished':'playing',winner_id:st.winnerId||null}));
  }catch(e){toast(e.message)}finally{resolving.delete(pending.id)}
 }
 function renderAgent(){
