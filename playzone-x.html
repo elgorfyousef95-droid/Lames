@@ -361,7 +361,7 @@ async function loadPlayerStats(){
 async function loadPlayzoneData(){
  const [gameResult,caseResult]=await Promise.all([
   db.from('lames_playzone_games').select('*').eq('is_active',true).order('sort_order'),
-  db.from('lames_playzone_cases').select('case_key,title_ar,place_ar,story_ar,suspects,motives,clues,pairs,difficulty,estimated_minutes,cover_url,sort_order').eq('is_active',true).order('sort_order')
+  db.from('lames_playzone_cases').select('case_key,title_ar,place_ar,story_ar,suspects,motives,clues,difficulty,estimated_minutes,cover_url,sort_order').eq('is_active',true).order('sort_order')
  ]);
  if(gameResult.error)throw gameResult.error;
  if(caseResult.error)throw caseResult.error;
@@ -508,19 +508,19 @@ async function verifyAgentProof(){
 function renderCase(){
  const st=room.state||{},file=caseFile();
  if(!file){$('gameContent').innerHTML='<div class="panel-card"><h3>ملف القضية غير متاح</h3><p>أعد تحميل الصفحة أو اختر قضية أخرى.</p></div>';return}
- const mine=caseProgress?.evidence_keys||[],links=caseProgress?.links||[],submitted=!!caseProgress?.submitted;
+ const mine=caseProgress?.evidence_keys||[],revealed=caseProgress?.revealed_clues||[],links=caseProgress?.links||[],submitted=!!caseProgress?.submitted;
  const otherSubmitted=!!st.caseSubmitted?.[otherId()];
  const selected=selectedClues;
  let html='<div class="game-layout"><div class="game-main">';
  html+='<div class="panel-card case-brief"><div class="kicker">ACTIVE INVESTIGATION · '+safe(file.case_key.toUpperCase())+'</div><h3>'+safe(file.title)+'</h3><p><b>'+safe(file.place)+'</b><br>'+safe(file.story)+'</p><div class="action-row"><span class="evidence-pill">الأدلة المكتشفة: '+mine.length+'/5</span><span class="evidence-pill">روابط صحيحة: '+links.filter(x=>x.good).length+'</span><span class="evidence-pill">الصعوبة: '+file.difficulty+'/5</span><span class="evidence-pill">'+file.estimated_minutes+' دقيقة</span></div></div>';
  html+='<div class="panel-card"><div class="kicker">INVESTIGATION LOCATIONS</div><h3>أماكن وآثار التحقيق</h3><p>أمامك '+file.clues.length+' قرائن. اكشف خمسًا فقط، ووازن بين الدليل المادي والشهادة والتوقيت.</p><div class="clue-grid">';
  file.clues.forEach((c,i)=>{
-  const opened=mine.includes(c.id),isSelected=selected.includes(c.id);
-  html+='<button class="clue '+(opened?'open ':'')+(isSelected?'selected':'')+'" data-clue="'+safe(c.id)+'" '+((!opened&&mine.length>=5)||submitted?'disabled':'')+'><span class="lock">'+(opened?'✓':String(i+1).padStart(2,'0'))+'</span><small>'+safe(c.place)+' · '+safe(c.tag)+'</small><b>'+safe(opened?c.title:'قرينة مغلقة')+'</b><p>'+safe(opened?c.body:'اكشف الدليل لقراءة تفاصيله وإضافته إلى ملفك الخاص.')+'</p></button>';
+  const content=revealed.find(x=>x.id===c.id),opened=mine.includes(c.id)&&!!content,isSelected=selected.includes(c.id);
+  html+='<button class="clue '+(opened?'open ':'')+(isSelected?'selected':'')+'" data-clue="'+safe(c.id)+'" '+((!opened&&mine.length>=5)||submitted?'disabled':'')+'><span class="lock">'+(opened?'✓':String(i+1).padStart(2,'0'))+'</span><small>'+safe(c.place)+' · '+safe(c.tag)+'</small><b>'+safe(opened?content.title:'قرينة مغلقة')+'</b><p>'+safe(opened?content.body:'اكشف الدليل لقراءة تفاصيله وإضافته إلى ملفك الخاص.')+'</p></button>';
  });
  html+='</div></div>';
  html+='<div class="panel-card"><div class="kicker">EVIDENCE BOARD</div><h3>لوحة ربط الأدلة</h3><p>حدد دليلين من ملفك الخاص. العلاقة الصحيحة تضيف 20 نقطة وتساعدك في الاستنتاج النهائي.</p><div class="evidence-list">';
- mine.forEach(cid=>{const c=file.clues.find(x=>x.id===cid);html+='<button class="evidence-pill '+(selected.includes(cid)?'active':'')+'" data-select-clue="'+safe(cid)+'" '+(submitted?'disabled':'')+'>'+safe(c?.title||cid)+'</button>'});
+ mine.forEach(cid=>{const c=revealed.find(x=>x.id===cid);html+='<button class="evidence-pill '+(selected.includes(cid)?'active':'')+'" data-select-clue="'+safe(cid)+'" '+(submitted?'disabled':'')+'>'+safe(c?.title||'دليل مكتشف')+'</button>'});
  if(!mine.length)html+='<span class="notice">لم تكشف أي دليل بعد.</span>';
  html+='</div><div class="action-row"><button class="primary" id="linkClues" '+(selected.length!==2||submitted?'disabled':'')+'>اربط الدليلين المحددين</button><button class="secondary" id="clearSelection" '+(submitted?'disabled':'')+'>إلغاء التحديد</button></div><div class="log-list">';
  links.forEach((l,i)=>{html+='<div class="log-item"><i>'+(l.good?'✓':'×')+'</i><p>'+safe(l.note)+(l.good?' · +20 نقطة':' · دون نقاط')+'</p></div>'});
