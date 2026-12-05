@@ -235,7 +235,7 @@ a{color:inherit;text-decoration:none}
   </button>
   <button class="game-card" data-mode="cipher" style="--accent:#73d8cb">
    <span class="card-top"><span class="card-number">02 / CODE ROOM</span><span class="card-state">LOGIC DUEL</span></span>
-   <span class="card-symbol">⌘</span><span class="card-copy"><span class="english">CODE BREAKER</span><h3>كسر الشفرة</h3><p>كل لاعب يخفي رمزًا سريًا من أربعة أرقام. حلل المحاولات، اقرأ التلميحات، واكسر رمز منافسك.</p><span class="card-foot"><span>شفرات · تحليل · محاولات محدودة</span><b class="card-play">ابدأ فك الشفرة ←</b></span></span>
+   <span class="card-symbol">⌘</span><span class="card-copy"><span class="english">CODE BREAKER</span><h3>كسر الشفرة</h3><p>كل لاعب يخفي رمزًا سريًا من خمسة أرقام مختلفة. حلل المحاولات بالتبادل واكسر رمز منافسك قبل أن يكسر رمزك.</p><span class="card-foot"><span>شفرات · تحليل · محاولات محدودة</span><b class="card-play">ابدأ فك الشفرة ←</b></span></span>
   </button>
   <button class="game-card" data-mode="agent" style="--accent:#8cb9ee">
    <span class="card-top"><span class="card-number">03 / NIGHT CITY</span><span class="card-state">HIDDEN HUNT</span></span>
@@ -324,6 +324,7 @@ function roomDistricts(){
 function renderPlayzoneCards(){
  document.querySelectorAll('.game-card').forEach(card=>{
   const game=playzoneGames.find(g=>g.game_key===card.dataset.mode);if(!game)return;
+  card.disabled=false;
   card.style.setProperty('--accent',game.accent_color||'#d8b36a');
   if(game.cover_url)card.style.setProperty('--card-cover','url("'+game.cover_url.replace(/"/g,'%22')+'")');
   const en=card.querySelector('.english'),title=card.querySelector('h3'),desc=card.querySelector('.card-copy p'),foot=card.querySelector('.card-foot span');
