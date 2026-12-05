@@ -61,9 +61,7 @@ a{color:inherit;text-decoration:none}
 .game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .game-card{--accent:var(--gold);min-height:390px;position:relative;isolation:isolate;overflow:hidden;text-align:right;border:1px solid #ffffff25;border-radius:25px;padding:0;background:#101722;color:var(--text);display:flex;flex-direction:column;justify-content:end;box-shadow:0 18px 50px #0006;transition:transform .35s,border-color .35s,box-shadow .35s}
 .game-card:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .8s;filter:saturate(.72) contrast(1.05)}
-.game-card[data-mode="case"]:before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85")}
-.game-card[data-mode="cipher"]:before{background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85")}
-.game-card[data-mode="agent"]:before{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85")}
+.game-card:before{background-image:var(--card-cover,url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85"))}
 .game-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080c14 0%,#0a111ce8 34%,#0a111c50 75%,#0a111c30 100%),linear-gradient(135deg,var(--accent)20,transparent 65%)}
 .game-card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 28px 70px #0009}
 .game-card:hover:before{transform:scale(1.09)}
@@ -78,6 +76,22 @@ a{color:inherit;text-decoration:none}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff26}
 .card-foot span{font-size:10px;color:#d8e0e9}
 .card-play{font-size:11px;font-weight:900;color:var(--accent)}
+.stats-strip{display:grid;grid-template-columns:1.7fr repeat(3,1fr);gap:12px;margin:22px 0 40px;padding:18px;border:1px solid #e9c47a36;border-radius:22px;background:linear-gradient(115deg,#172334e8,#0c1420f2);box-shadow:0 15px 42px #0005}
+.stats-intro,.stats-item{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:6px 12px}
+.stats-intro small,.stats-item small{font-size:9px;letter-spacing:2px;color:#aeb9c7}
+.stats-intro b{font-size:16px;color:#f4dfb3}.stats-intro span{font-size:10px;color:#94a4b7}
+.stats-item{border-right:1px solid #ffffff19}.stats-item b{font:800 28px "Playfair Display",serif;color:var(--gold)}
+.case-library{margin:35px 0 42px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 18px}.section-head small{color:var(--gold);font-size:9px;letter-spacing:3px;font-weight:900}.section-head h2{margin:5px 0;font-size:clamp(23px,4vw,34px)}.section-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}.library-count{color:#e9c47a;border:1px solid #e9c47a55;border-radius:999px;padding:8px 13px;font-size:10px;white-space:nowrap}
+.case-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.case-tile{position:relative;min-height:190px;overflow:hidden;text-align:right;border:1px solid #ffffff24;border-radius:20px;padding:18px;background:#111b28;color:#f6f2e9;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
+.case-tile:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--case-cover) center/cover;filter:saturate(.65);transition:.4s}
+.case-tile:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080d15f5,#080d1590 62%,#080d1540)}
+.case-tile:hover,.case-tile.selected{transform:translateY(-3px);border-color:#e9c47a}
+.case-tile.selected{box-shadow:inset 0 0 0 1px #e9c47a66,0 15px 35px #0007}
+.case-tile-number{align-self:flex-start;border:1px solid #ffffff55;border-radius:999px;padding:6px 10px;font:700 10px "Playfair Display",serif;letter-spacing:2px;background:#080d15a8}
+.case-tile-copy{display:flex;flex-direction:column;gap:6px}.case-tile-copy b{font-size:17px}.case-tile-copy small{font-size:10px;color:#d0d8e1}.case-tile-copy span{color:#e9c47a;letter-spacing:3px;font-size:11px}
+@media(max-width:850px){.case-library-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-strip{grid-template-columns:repeat(3,1fr)}.stats-intro{grid-column:1/-1;border-bottom:1px solid #ffffff19;padding-bottom:12px}.stats-item{border-right:0;text-align:center}}
+@media(max-width:520px){.case-library-grid{grid-template-columns:1fr}.case-tile{min-height:165px}.stats-item b{font-size:23px}.stats-strip{padding:12px;gap:6px}}
 .room-panel{display:grid;grid-template-columns:1fr minmax(300px,470px);gap:22px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);margin-top:24px;background:linear-gradient(120deg,#152131e8,#0c1420f2);box-shadow:0 18px 55px #0005}
 .room-info{display:flex;align-items:center;gap:15px}
 .room-icon{width:55px;height:55px;border-radius:17px;border:1px solid #e9c47a66;color:var(--gold);display:grid;place-items:center;font-size:25px;background:#e9c47a12}
@@ -225,6 +239,16 @@ a{color:inherit;text-decoration:none}
    <span class="card-symbol">◈</span><span class="card-copy"><span class="english">THE HIDDEN AGENT</span><h3>العميل المجهول</h3><p>عميل يتحرك سرًا بين أحياء المدينة ومطارد يحاول توقع خطوته. خمس جولات تفصل بين الهروب والقبض.</p><span class="card-foot"><span>تخفي · مطاردة · قراءة تحركات</span><b class="card-play">ابدأ المطاردة ←</b></span></span>
   </button>
  </div>
+ <section class="stats-strip" id="playzoneStats">
+  <div class="stats-intro"><small>YOUR PLAY RECORD</small><b>سجلك في ساحة لميس</b><span>كل مواجهة تضيف إلى خبرتك</span></div>
+  <div class="stats-item"><small>المواجهات</small><b id="statsMatches">0</b></div>
+  <div class="stats-item"><small>الانتصارات</small><b id="statsWins">0</b></div>
+  <div class="stats-item"><small>إجمالي النقاط</small><b id="statsPoints">0</b></div>
+ </section>
+ <section class="case-library">
+  <div class="section-head"><div><small>INVESTIGATION ARCHIVE</small><h2>مكتبة القضايا</h2><p>اختار ملف التحقيق الذي ستخوضه أنت ومنافسك. الأدلة والحلول تُدار من قاعدة بيانات لميس.</p></div><span class="library-count" id="caseCount">ملفات التحقيق</span></div>
+  <div class="case-library-grid" id="caseLibraryGrid"></div>
+ </section>
  <section class="room-panel">
   <div class="room-info"><div class="room-icon">⌘</div><div><h3>وصلك كود دعوة؟</h3><p>ادخل كود الغرفة الذي أرسله لك منافسك، وانضم للمواجهة فورًا.</p><div class="notice">الغرف وحالة اللعب محفوظة في قاعدة بيانات لميس، وتعمل بين الأجهزة.</div></div></div>
   <div><div class="join-row"><input id="joinCode" maxlength="6" autocomplete="off" placeholder="ROOM CODE"><button class="primary" id="joinRoomBtn">انضم للغرفة</button></div><div class="notice" id="joinHint">الكود مكوّن من 6 حروف أو أرقام.</div></div>
@@ -273,32 +297,11 @@ const districts=[
  {id:'hospital',name:'المستشفى',sub:'المنطقة الطبية',x:1,y:2},
  {id:'observatory',name:'المرصد',sub:'التلة الشمالية',x:2,y:2}
 ];
-const cases=[
- {title:'سرقة مخطوطة القمر',place:'متحف الآثار — الجناح الشرقي',story:'اختفت مخطوطة نادرة من خزنة زجاجية مغلقة. لم يُكسر الزجاج، ولم يغادر أحد المبنى قبل إغلاق البوابة. أمامك ستة آثار، وثلاث روايات متعارضة.',suspects:[['salma','سلمى — أمينة المعرض'],['omar','عمر — المصور'],['nada','ندى — مرممة الآثار']],motives:[['debt','تسديد دين قديم'],['revenge','انتقام شخصي'],['sale','بيع المخطوطة سرًا']],culprit:'salma',motive:'debt',clues:[
-  {id:'lock',place:'الخزنة',tag:'مسرح الجريمة',title:'قفل بلا خدش',body:'فحص الخزنة أكد أن القفل فُتح بالرمز الصحيح. لا توجد أي علامة اقتحام.'},
-  {id:'code',place:'سجل الأمن',tag:'سجل إلكتروني',title:'الرمز 2714',body:'تم إدخال الرمز 2714 عند 21:17. سجل الإدارة يثبت أن أمينة المعرض وحدها استلمت الرمز الجديد.'},
-  {id:'coat',place:'الممر الشرقي',tag:'كاميرا مراقبة',title:'معطف رمادي',body:'ظهرت شخصية بمعطف رمادي قرب الخزنة. كاميرا المكتب تظهر المعطف نفسه على علاقة داخل مكتب سلمى.'},
-  {id:'debt',place:'مكتب الإدارة',tag:'مستند مالي',title:'إنذار سداد',body:'خطاب من البنك يطالب سلمى بسداد مبلغ كبير قبل نهاية الأسبوع، وإلا سيبدأ الحجز على ممتلكاتها.'},
-  {id:'alibi',place:'بوابة الخروج',tag:'توقيت متناقض',title:'خروج متأخر',body:'قالت سلمى إنها غادرت 20:50، لكن سجل البوابة يسجل مرور بطاقتها 21:34 بعد اختفاء المخطوطة.'},
-  {id:'photo',place:'استوديو التصوير',tag:'شهادة شاهد',title:'عمر في الصورة',body:'صور عمر الخام تحمل بيانات وقت متصلة من 21:05 إلى 21:29 داخل الاستوديو، وتظهره في أكثر من لقطة.'}
- ],pairs:[['lock','code','الخزنة فُتحت بمعلومة داخلية لا باقتحام'],['code','alibi','من امتلك الرمز وكان موجودًا وقت فتح الخزنة؟'],['debt','alibi','الدافع المالي يتزامن مع فرصة التنفيذ'],['coat','alibi','المعطف يربط المشهد بمكتب سلمى']],explain:'سلمى امتلكت رمز الخزنة، وكانت لا تزال داخل المبنى بعد الوقت الذي ادعت فيه المغادرة، كما أن إنذار الدين يقدم دافعًا واضحًا.'},
- {title:'لغز الجناح 407',place:'فندق أوريون — الطابق الرابع',story:'انقطع التيار لدقيقتين، وبعد عودته اختفى مفتاح سيارة نادرة من جناح مغلق. لا توجد آثار كسر. عليك تحديد من استغل الانقطاع ولماذا.',suspects:[['fadi','فادي — مدير الفندق'],['leila','ليلى — مسؤولة الاستقبال'],['tarek','طارق — النزيل المجاور']],motives:[['blackmail','ابتزاز صاحب السيارة'],['debt','دين مستحق'],['jealousy','غيرة ومنافسة']],culprit:'leila',motive:'blackmail',clues:[
-  {id:'power',place:'غرفة الكهرباء',tag:'تقرير فني',title:'انقطاع مُدبّر',body:'قاطع الطابق الرابع فُصل يدويًا، بينما بقية الفندق لم تتأثر.'},
-  {id:'key',place:'مكتب الاستقبال',tag:'سجل المفاتيح',title:'نسخة احتياطية',body:'نسخة المفتاح الاحتياطية سُجلت باسم مسؤولة الاستقبال قبل يومين دون توقيع المدير.'},
-  {id:'call',place:'سجل الهاتف',tag:'مكالمة قصيرة',title:'اتصال قبل الانقطاع',body:'مكالمة من هاتف الاستقبال إلى رقم مجهول قبل انقطاع الكهرباء بثلاث دقائق.'},
-  {id:'note',place:'درج المكتب',tag:'ورقة ممزقة',title:'رسالة تهديد',body:'ورقة تطالب مالك السيارة بدفع مبلغ مقابل عدم نشر صور محرجة تخصه.'},
-  {id:'camera',place:'ممر الخدمة',tag:'كاميرا جانبية',title:'بطاقة موظف',body:'بطاقة ليلى مرت من باب الخدمة أثناء الانقطاع، ولم تسجل بطاقة فادي أي حركة.'},
-  {id:'tarek',place:'الجناح 408',tag:'شهادة نزيل',title:'طارق لم يتحرك',body:'كاميرا المصعد وسجل خدمة الغرف يؤكدان بقاء طارق في جناحه طوال فترة الانقطاع.'}
- ],pairs:[['power','camera','حركة بطاقة الموظف تزامنت مع فصل القاطع'],['key','camera','النسخة الاحتياطية منحت فرصة الدخول'],['call','note','الاتصال يسبق تنفيذ التهديد مباشرة'],['note','key','الابتزاز يفسر سرقة المفتاح بدل بيعه']],explain:'ليلى امتلكت نسخة المفتاح، تحركت في ممر الخدمة وقت الانقطاع، ورسالة التهديد تفسر الدافع.'},
- {title:'آخر قطار إلى الشمال',place:'محطة القطار المركزية',story:'اختفت حقيبة تحتوي على وثائق سرية من عربة متوقفة. ثلاثة أشخاص اقتربوا من الرصيف، لكن واحدًا فقط امتلك الوقت والوسيلة والدافع.',suspects:[['mazen','مازن — عامل الصيانة'],['rana','رنا — الصحفية'],['hossam','حسام — مسؤول الشحن']],motives:[['leak','تسريب الوثائق'],['money','مقابل مالي'],['cover','إخفاء خطأ مهني']],culprit:'hossam',motive:'money',clues:[
-  {id:'seal',place:'العربة 6',tag:'فحص مادي',title:'ختم سليم',body:'الختم الخارجي سليم، لكن سجل الشحن يوضح أن الحقيبة نُقلت قبل وضع الختم النهائي.'},
-  {id:'manifest',place:'مكتب الشحن',tag:'مستند حركة',title:'تعديل في القائمة',body:'تم تعديل وزن الشحنة يدويًا بواسطة حساب مسؤول الشحن قبل وصول القطار.'},
-  {id:'glove',place:'رصيف 3',tag:'أثر مادي',title:'قفاز زيتي',body:'قفاز عليه زيت صناعي من نفس النوع المستخدم في غرفة معدات الشحن.'},
-  {id:'payment',place:'مقهى المحطة',tag:'تحويل مالي',title:'دفعة غير معتادة',body:'وصل تحويل مالي إلى حساب حسام في نفس يوم تعديل قائمة الشحن.'},
-  {id:'press',place:'بوابة الصحافة',tag:'سجل دخول',title:'رنا خارج المحطة',body:'بطاقة الصحفية رنا سُجلت عند بوابة الصحافة الخارجية طوال فترة توقف العربة.'},
-  {id:'repair',place:'ورشة الصيانة',tag:'تقرير فني',title:'مازن في الورشة',body:'تقرير جهاز اللحام وسجل الورشة يثبتان عمل مازن داخل الورشة وقت اختفاء الحقيبة.'}
- ],pairs:[['seal','manifest','التلاعب حصل قبل الختم النهائي'],['manifest','payment','تعديل الشحنة تزامن مع دفعة مالية'],['glove','manifest','أثر معدات الشحن يربط التنفيذ بالمكتب'],['payment','seal','المقابل المالي يفسر نقل الحقيبة سرًا']],explain:'حسام عدّل قائمة الشحن قبل الختم، ووصلته دفعة مالية في نفس اليوم، بينما تؤكد السجلات استبعاد مازن ورنا.'}
-];
+let cases=[];
+let playzoneGames=[];
+let caseProgress=null;
+let selectedCaseKey=null;
+let agentMaps=[];
 let user=null,profile=null,room=null,roomChannel=null,roomMode=null,selectedClues=[],busy=false,toastTimer=null,localAgentLocation=null,resolving=new Set(),ticker=null;
 function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
 function setConnection(online,label){$('connectionDot').classList.toggle('online',!!online);$('connectionText').textContent=label}
@@ -310,7 +313,67 @@ function playerName(id){return safe(player(id).name)}
 function otherId(){if(!room)return null;return room.host_id===me()?room.guest_id:room.host_id}
 function myRole(){if(!room)return '';if(room.state.mode==='agent')return me()===room.state.agentId?'agent':'hunter';return ''}
 function currentMode(){return modes[room?.state?.mode]||modes.case}
-function caseFile(){return cases[room?.state?.caseIndex||0]}
+function caseFile(){return cases.find(c=>c.case_key===room?.state?.caseKey)||cases[room?.state?.caseIndex||0]||null}
+function roomDistricts(){
+ const map=agentMaps.find(x=>x.key===room?.state?.mapKey);
+ return map?.districts?.length?map.districts:districts;
+}
+function renderPlayzoneCards(){
+ document.querySelectorAll('.game-card').forEach(card=>{
+  const game=playzoneGames.find(g=>g.game_key===card.dataset.mode);if(!game)return;
+  card.style.setProperty('--accent',game.accent_color||'#d8b36a');
+  if(game.cover_url)card.style.setProperty('--card-cover','url("'+game.cover_url.replace(/"/g,'%22')+'")');
+  const en=card.querySelector('.english'),title=card.querySelector('h3'),desc=card.querySelector('.card-copy p'),foot=card.querySelector('.card-foot span');
+  if(en)en.textContent=game.title_en;
+  if(title)title.textContent=game.title_ar;
+  if(desc)desc.textContent=game.description_ar;
+  if(foot)foot.textContent=game.duration_minutes+' دقيقة · لاعبان · مستوى '+game.difficulty+'/5';
+ });
+}
+function renderCaseLibrary(){
+ const grid=$('caseLibraryGrid');if(!grid)return;
+ grid.innerHTML=cases.map((c,i)=>{
+  const selected=selectedCaseKey===c.case_key;
+  return '<button class="case-tile '+(selected?'selected':'')+'" data-case-key="'+safe(c.case_key)+'" style="--case-cover:url(\''+(c.cover_url||'')+'\')"><span class="case-tile-number">CASE '+String(i+1).padStart(2,'0')+'</span><span class="case-tile-copy"><b>'+safe(c.title)+'</b><small>'+safe(c.place)+' · '+c.clues.length+' أدلة · '+c.estimated_minutes+' دقيقة</small><span>'+('★'.repeat(Math.min(5,c.difficulty))+'☆'.repeat(Math.max(0,5-c.difficulty)))+'</span></span></button>';
+ }).join('');
+ grid.querySelectorAll('[data-case-key]').forEach(btn=>btn.onclick=()=>{
+  selectedCaseKey=btn.dataset.caseKey;renderCaseLibrary();
+  const chosen=cases.find(c=>c.case_key===selectedCaseKey);toast('تم اختيار ملف: '+chosen.title);
+ });
+}
+function renderPlayerStats(rows){
+ const total={matches:0,wins:0,points:0};
+ (rows||[]).forEach(r=>{total.matches+=Number(r.matches_played||0);total.wins+=Number(r.wins||0);total.points+=Number(r.total_points||0)});
+ if($('statsMatches'))$('statsMatches').textContent=total.matches.toLocaleString('ar-EG');
+ if($('statsWins'))$('statsWins').textContent=total.wins.toLocaleString('ar-EG');
+ if($('statsPoints'))$('statsPoints').textContent=total.points.toLocaleString('ar-EG');
+}
+async function loadPlayerStats(){
+ if(!me())return;
+ const {data,error}=await db.from('lames_playzone_player_stats').select('game_key,matches_played,wins,total_points').eq('user_id',me());
+ if(error){console.warn('Playzone stats',error);return}
+ renderPlayerStats(data||[]);
+}
+async function loadPlayzoneData(){
+ const [gameResult,caseResult]=await Promise.all([
+  db.from('lames_playzone_games').select('*').eq('is_active',true).order('sort_order'),
+  db.from('lames_playzone_cases').select('case_key,title_ar,place_ar,story_ar,suspects,motives,clues,pairs,difficulty,estimated_minutes,cover_url,sort_order').eq('is_active',true).order('sort_order')
+ ]);
+ if(gameResult.error)throw gameResult.error;
+ if(caseResult.error)throw caseResult.error;
+ playzoneGames=gameResult.data||[];
+ cases=(caseResult.data||[]).map(row=>({...row,title:row.title_ar,place:row.place_ar,story:row.story_ar}));
+ const agent=playzoneGames.find(g=>g.game_key==='agent');
+ agentMaps=agent?.rules?.maps||[];
+ if(!selectedCaseKey&&cases.length)selectedCaseKey=cases[0].case_key;
+ renderPlayzoneCards();renderCaseLibrary();await loadPlayerStats();
+}
+async function loadCaseProgress(){
+ if(!room||room.state?.mode!=='case'){caseProgress=null;return}
+ const {data,error}=await db.from('lames_playzone_case_progress').select('*').eq('room_id',room.id).maybeSingle();
+ if(error)throw error;
+ caseProgress=data||{evidence_keys:[],links:[],submitted:false,points:0};
+}
 function showHome(){if(roomChannel){db.removeChannel(roomChannel);roomChannel=null}room=null;roomMode=null;selectedClues=[];$('roomView').style.display='none';$('homeView').style.display='block';if(ticker){clearInterval(ticker);ticker=null}history.replaceState({},'',location.pathname)}
 function showRoom(){ $('homeView').style.display='none';$('roomView').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
 function renderPlayers(){
@@ -613,9 +676,11 @@ window.addEventListener('beforeunload',()=>{if(roomChannel)db.removeChannel(room
 async function boot(){
  try{
   const ok=await loadProfile();if(!ok)return;
+  await loadPlayzoneData();
+  $('caseCount').textContent=cases.length+' ملفات تحقيق';
   db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||!session){user=null;$('authWall').classList.add('open');setConnection(false,'غير متصل')}});
   const params=new URLSearchParams(location.search);const code=params.get('room');if(code){$('joinCode').value=code.toUpperCase();joinRoom(code)}
- }catch(e){console.error(e);setConnection(false,'تعذر الاتصال');toast(e.message||'تعذر تحميل حساب لميس.')}
+ }catch(e){console.error(e);setConnection(false,'تعذر الاتصال');toast(e.message||'تعذر تحميل بيانات ساحة لميس.')}
 }
 boot();
 </script>
