@@ -391,10 +391,17 @@ function inviteUrl(){return location.origin+location.pathname+'?room='+room.room
 async function copyText(value){try{await navigator.clipboard.writeText(value);toast('اتنسخ بنجاح. ابعته لمنافسك.')}catch{const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('اتنسخ بنجاح.')}}
 function roomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
 function initialState(mode){
- const base={version:1,mode:mode,phase:'waiting',players:[{id:me(),name:profile?.display_name||user.user_metadata?.display_name||'محقق لميس'}],scores:{[me()]:0},createdAt:new Date().toISOString()};
- if(mode==='case'){base.caseIndex=Math.floor(Math.random()*cases.length);base.evidence={};base.links={};base.verdicts={};base.phase='waiting'}
- if(mode==='cipher'){base.codes={};base.guesses=[];base.guessCounts={};base.turnUserId=null;base.winnerId=null}
- if(mode==='agent'){base.agentId=me();base.hunterId=null;base.round=1;base.maxRounds=5;base.agentCommit=null;base.scan=null;base.clueLog=[];base.phase='waiting';base.winnerId=null}
+ const base={version:2,mode:mode,phase:'waiting',players:[{id:me(),name:profile?.display_name||user.user_metadata?.display_name||'محقق لميس'}],scores:{[me()]:0},createdAt:new Date().toISOString()};
+ if(mode==='case'){
+  const chosen=cases.find(c=>c.case_key===selectedCaseKey)||cases[Math.floor(Math.random()*cases.length)];
+  base.caseIndex=Math.max(0,cases.indexOf(chosen));base.caseKey=chosen?.case_key;base.caseSubmitted={};base.phase='waiting';
+ }
+ if(mode==='cipher'){base.codes={};base.guesses=[];base.guessCounts={};base.solvedBy={};base.turnUserId=null;base.winnerId=null;base.maxAttempts=10}
+ if(mode==='agent'){
+  const maps=agentMaps.length?agentMaps:[{key:'night-city',title:'مدينة الليل'}];
+  const map=maps[Math.floor(Math.random()*maps.length)];
+  base.mapKey=map.key;base.mapTitle=map.title;base.agentId=me();base.hunterId=null;base.round=1;base.maxRounds=5;base.agentCommit=null;base.scan=null;base.clueLog=[];base.phase='waiting';base.winnerId=null;
+ }
  return base;
 }
 async function createRoom(mode){
@@ -481,45 +488,76 @@ function renderFinished(){
  $('gameContent').innerHTML='<div class="result-banner"><div class="trophy">✦</div><h2>'+safe(title)+'</h2><p>النتيجة النهائية محفوظة في غرفة لميس. تقدروا تبدأوا مواجهة جديدة من الصفحة الرئيسية.</p></div><div class="panel-card"><div class="kicker">FINAL SCORE</div><div class="players-bar"><div class="player-box"><small>'+playerName(room.host_id)+'</small><strong>'+(score[room.host_id]||0)+' نقطة</strong></div><div class="vs">VS</div><div class="player-box"><small>'+playerName(room.guest_id)+'</small><strong>'+(score[room.guest_id]||0)+' نقطة</strong></div></div><button class="primary" onclick="document.getElementById(&quot;leaveRoom&quot;).click()">العودة إلى الألعاب</button></div>';
 }
 function renderCase(){
- const s=room.state,file=caseFile(),id=me(),mine=s.evidence?.[id]||[],links=s.links?.[id]||[],verdict=s.verdicts?.[id];
- if(s.phase==='waiting')return;
+ const st=room.state||{},file=caseFile();
+ if(!file){$('gameContent').innerHTML='<div class="panel-card"><h3>ملف القضية غير متاح</h3><p>أعد تحميل الصفحة أو اختر قضية أخرى.</p></div>';return}
+ const mine=caseProgress?.evidence_keys||[],links=caseProgress?.links||[],submitted=!!caseProgress?.submitted;
+ const otherSubmitted=!!st.caseSubmitted?.[otherId()];
+ const selected=selectedClues;
  let html='<div class="game-layout"><div class="game-main">';
- html+='<div class="panel-card"><div class="kicker">ACTIVE INVESTIGATION · CASE '+String((s.caseIndex||0)+1).padStart(2,'0')+'</div><h3>'+safe(file.title)+'</h3><p><b>'+safe(file.place)+'</b><br>'+safe(file.story)+'</p><div class="action-row"><span class="evidence-pill">الأدلة المكتشفة: '+mine.length+'/4</span><span class="evidence-pill">روابط منطقية: '+links.filter(x=>x.good).length+'</span></div></div>';
- html+='<div class="panel-card"><div class="kicker">INVESTIGATION LOCATIONS</div><h3>افتح أماكن التحقيق</h3><p>اختر أربع قرائن فقط. اقرأ التفاصيل، وبعدها اربط دليلين بينهم علاقة منطقية.</p><div class="clue-grid">';
- file.clues.forEach((c,i)=>{const opened=mine.includes(c.id),selected=selectedClues.includes(c.id);html+='<button class="clue '+(opened?'open ':'')+(selected?'selected':'')+'" data-clue="'+c.id+'" '+(!opened&&mine.length>=4||verdict?'disabled':'')+'><span class="lock">'+(opened?'✓':String(i+1).padStart(2,'0'))+'</span><small>'+safe(c.place)+' · '+safe(c.tag)+'</small><b>'+safe(opened?c.title:'قرينة مغلقة')+'</b><p>'+safe(opened?c.body:'اضغط للكشف عن محتوى الدليل.')+'</p></button>'});
+ html+='<div class="panel-card case-brief"><div class="kicker">ACTIVE INVESTIGATION · '+safe(file.case_key.toUpperCase())+'</div><h3>'+safe(file.title)+'</h3><p><b>'+safe(file.place)+'</b><br>'+safe(file.story)+'</p><div class="action-row"><span class="evidence-pill">الأدلة المكتشفة: '+mine.length+'/5</span><span class="evidence-pill">روابط صحيحة: '+links.filter(x=>x.good).length+'</span><span class="evidence-pill">الصعوبة: '+file.difficulty+'/5</span><span class="evidence-pill">'+file.estimated_minutes+' دقيقة</span></div></div>';
+ html+='<div class="panel-card"><div class="kicker">INVESTIGATION LOCATIONS</div><h3>أماكن وآثار التحقيق</h3><p>أمامك '+file.clues.length+' قرائن. اكشف خمسًا فقط، ووازن بين الدليل المادي والشهادة والتوقيت.</p><div class="clue-grid">';
+ file.clues.forEach((c,i)=>{
+  const opened=mine.includes(c.id),isSelected=selected.includes(c.id);
+  html+='<button class="clue '+(opened?'open ':'')+(isSelected?'selected':'')+'" data-clue="'+safe(c.id)+'" '+((!opened&&mine.length>=5)||submitted?'disabled':'')+'><span class="lock">'+(opened?'✓':String(i+1).padStart(2,'0'))+'</span><small>'+safe(c.place)+' · '+safe(c.tag)+'</small><b>'+safe(opened?c.title:'قرينة مغلقة')+'</b><p>'+safe(opened?c.body:'اكشف الدليل لقراءة تفاصيله وإضافته إلى ملفك الخاص.')+'</p></button>';
+ });
  html+='</div></div>';
- html+='<div class="panel-card"><div class="kicker">EVIDENCE BOARD</div><h3>لوحة ربط الأدلة</h3><p>حدد دليلين من الأدلة التي جمعتها، ثم اضغط «اربط الدليلين». الرابط الصحيح يضيف نقاطًا لتقييمك.</p><div class="evidence-list">';
- mine.forEach(cid=>{const c=file.clues.find(x=>x.id===cid);html+='<button class="evidence-pill '+(selectedClues.includes(cid)?'active':'')+'" data-select-clue="'+cid+'">'+safe(c?.title||cid)+'</button>'});
- html+='</div><div class="action-row"><button class="primary" id="linkClues" '+(selectedClues.length!==2||verdict?'disabled':'')+'>اربط الدليلين المحددين</button><button class="secondary" id="clearSelection">إلغاء التحديد</button></div><div class="log-list">';
- links.forEach((l,i)=>{html+='<div class="log-item"><i>'+(l.good?'✓':'×')+'</i><p>'+safe(l.note)+(l.good?' · +20 نقطة':' · رابط غير صحيح')+'</p></div>'});
- html+='</div><div class="feedback" id="caseFeedback"></div></div>';
- html+='<div class="panel-card"><div class="kicker">FINAL DEDUCTION</div><h3>قدّم اتهامك النهائي</h3><p>مش المطلوب تجمع أدلة أكتر؛ المطلوب توصل للشخص والدافع الصح من القرائن اللي معاك.</p><div class="form-grid"><div class="field"><label>مين المسؤول؟</label><select id="suspectChoice"><option value="">اختر المشتبه به</option>'+file.suspects.map(x=>'<option value="'+x[0]+'">'+safe(x[1])+'</option>').join('')+'</select></div><div class="field"><label>إيه الدافع؟</label><select id="motiveChoice"><option value="">اختر الدافع</option>'+file.motives.map(x=>'<option value="'+x[0]+'">'+safe(x[1])+'</option>').join('')+'</select></div></div><div class="action-row"><button class="primary" id="submitVerdict" '+(verdict?'disabled':'')+'>تأكيد الاتهام</button></div><div class="feedback">'+(verdict?'تم تسجيل اتهامك. '+(verdict.correct?'استنتاج صحيح':'الاستنتاج غير صحيح')+' — '+verdict.score+' نقطة. في انتظار منافسك.':'الحد الأدنى للاستنتاج: 3 أدلة مفتوحة.')+'</div></div>';
- html+='</div><aside class="side-panel"><h4>ملف المحققين</h4>'+[room.host_id,room.guest_id].map(pid=>'<div class="side-player"><span>'+(pid===id?'أنت · ':'')+playerName(pid)+'</span><b>'+(s.scores?.[pid]||0)+'</b></div>').join('')+'<h4 style="margin-top:18px">ملخص القضية</h4><div class="side-player"><span>الأدلة المتاحة</span><b>6</b></div><div class="side-player"><span>أقصى أدلة لكل لاعب</span><b>4</b></div><div class="side-player"><span>نقاط الرابط الصحيح</span><b>20</b></div><div class="side-player"><span>نقاط الحل الصحيح</span><b>120</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">كل لاعب يحقق في ملفه بشكل مستقل. تُقارن النقاط بعد تقديم الاتهامين النهائيين.</p></aside></div>';
+ html+='<div class="panel-card"><div class="kicker">EVIDENCE BOARD</div><h3>لوحة ربط الأدلة</h3><p>حدد دليلين من ملفك الخاص. العلاقة الصحيحة تضيف 20 نقطة وتساعدك في الاستنتاج النهائي.</p><div class="evidence-list">';
+ mine.forEach(cid=>{const c=file.clues.find(x=>x.id===cid);html+='<button class="evidence-pill '+(selected.includes(cid)?'active':'')+'" data-select-clue="'+safe(cid)+'" '+(submitted?'disabled':'')+'>'+safe(c?.title||cid)+'</button>'});
+ if(!mine.length)html+='<span class="notice">لم تكشف أي دليل بعد.</span>';
+ html+='</div><div class="action-row"><button class="primary" id="linkClues" '+(selected.length!==2||submitted?'disabled':'')+'>اربط الدليلين المحددين</button><button class="secondary" id="clearSelection" '+(submitted?'disabled':'')+'>إلغاء التحديد</button></div><div class="log-list">';
+ links.forEach((l,i)=>{html+='<div class="log-item"><i>'+(l.good?'✓':'×')+'</i><p>'+safe(l.note)+(l.good?' · +20 نقطة':' · دون نقاط')+'</p></div>'});
+ html+='</div></div>';
+ html+='<div class="panel-card"><div class="kicker">FINAL DEDUCTION</div><h3>من فعلها؟ ولماذا؟</h3><p>لا يكفي اختيار الشخص الصحيح؛ يجب تحديد الدافع أيضًا. يمكنك تقديم اتهام واحد فقط.</p>';
+ if(submitted){
+  const suspect=file.suspects.find(x=>x[0]===caseProgress.suspect_key)?.[1]||caseProgress.suspect_key;
+  const motive=file.motives.find(x=>x[0]===caseProgress.motive_key)?.[1]||caseProgress.motive_key;
+  html+='<div class="verdict-result '+(caseProgress.is_correct?'correct':'incorrect')+'"><b>'+(caseProgress.is_correct?'استنتاج صحيح':'الاستنتاج غير صحيح')+' · '+caseProgress.points+' نقطة</b><p>اتهامك: '+safe(suspect)+' — الدافع: '+safe(motive)+'</p><p>'+safe(caseProgress.explanation_ar||'تم حفظ نتيجة اتهامك.')+'</p><small>'+(otherSubmitted?'المنافس قدّم اتهامه أيضًا.':'تم تثبيت اتهامك. في انتظار المنافس.')+'</small></div>';
+ }else{
+  html+='<div class="form-grid"><div class="field"><label>المشتبه به</label><select id="suspectChoice"><option value="">اختر المشتبه به</option>'+file.suspects.map(x=>'<option value="'+safe(x[0])+'">'+safe(x[1])+'</option>').join('')+'</select></div><div class="field"><label>الدافع المحتمل</label><select id="motiveChoice"><option value="">اختر الدافع</option>'+file.motives.map(x=>'<option value="'+safe(x[0])+'">'+safe(x[1])+'</option>').join('')+'</select></div></div><div class="action-row"><button class="primary" id="submitVerdict" '+(mine.length<3?'disabled':'')+'>تأكيد الاتهام النهائي</button></div><div class="feedback">الحد الأدنى 3 أدلة. كل دليل إضافي أو رابط منطقي قد يغيّر استنتاجك.</div>';
+ }
+ html+='</div></div><aside class="side-panel"><h4>ملف المحقق</h4><div class="side-player"><span>أنت</span><b>'+mine.length+'/5 أدلة</b></div><div class="side-player"><span>روابط منطقية</span><b>'+links.filter(x=>x.good).length+'</b></div><div class="side-player"><span>نقاطك حتى الآن</span><b>'+(submitted?caseProgress.points:links.filter(x=>x.good).length*20)+'</b></div><h4 style="margin-top:18px">قواعد القضية</h4><div class="side-player"><span>الأدلة المتاحة</span><b>'+file.clues.length+'</b></div><div class="side-player"><span>الحد الأقصى للأدلة</span><b>5</b></div><div class="side-player"><span>أقل أدلة للاتهام</span><b>3</b></div><div class="side-player"><span>الرابط الصحيح</span><b>20 نقطة</b></div><div class="side-player"><span>الحل الصحيح</span><b>120 نقطة</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">أدلتك وروابطك خاصة بحسابك ولا تظهر للمنافس. تُقارن النتيجتان بعد تسليم الاتهامين.</p>'+(otherSubmitted&&!submitted?'<div class="feedback">المنافس قدّم اتهامه. لا يزال بإمكانك إكمال تحقيقك.</div>':'')+'</aside></div>';
  $('gameContent').innerHTML=html;
  document.querySelectorAll('[data-clue]').forEach(b=>b.onclick=()=>openClue(b.dataset.clue));
- document.querySelectorAll('[data-select-clue]').forEach(b=>b.onclick=()=>{const cid=b.dataset.selectClue;selectedClues=selectedClues.includes(cid)?selectedClues.filter(x=>x!==cid):selectedClues.length<2?[...selectedClues,cid]:[selectedClues[1],cid];renderCase()});
- $('clearSelection').onclick=()=>{selectedClues=[];renderCase()};
- $('linkClues').onclick=linkClues;$('submitVerdict').onclick=submitVerdict;
+ document.querySelectorAll('[data-select-clue]').forEach(b=>b.onclick=()=>{
+  const cid=b.dataset.selectClue;
+  selectedClues=selectedClues.includes(cid)?selectedClues.filter(x=>x!==cid):selectedClues.length<2?[...selectedClues,cid]:[selectedClues[1],cid];
+  renderCase();
+ });
+ if($('clearSelection'))$('clearSelection').onclick=()=>{selectedClues=[];renderCase()};
+ if($('linkClues'))$('linkClues').onclick=linkClues;
+ if($('submitVerdict'))$('submitVerdict').onclick=submitVerdict;
 }
 async function openClue(clueId){
- const file=caseFile(),clue=file.clues.find(x=>x.id===clueId);if(!clue)return;
- try{await mutateState(s=>{s.evidence=s.evidence||{};s.evidence[me()]=s.evidence[me()]||[];if(s.evidence[me()].includes(clueId)||s.evidence[me()].length>=4||s.verdicts?.[me()])return false;s.evidence[me()].push(clueId)});selectedClues=[];toast('تمت إضافة القرينة إلى ملفك.')}catch(e){toast(e.message)}
+ if(caseProgress?.submitted)return;
+ try{
+  const {data,error}=await db.rpc('lames_playzone_reveal_case_clue',{p_room_id:room.id,p_clue_key:clueId});
+  if(error)throw error;
+  await loadCaseProgress();selectedClues=[];
+  renderCase();toast(data?.already?'الدليل موجود بالفعل في ملفك.':'تم كشف الدليل وإضافته إلى ملفك الخاص.');
+ }catch(e){toast(e.message||'تعذر فتح الدليل.')}
 }
 async function linkClues(){
- if(selectedClues.length!==2)return;
- const pair=[...selectedClues].sort().join('|'),file=caseFile(),valid=file.pairs.find(x=>[...x.slice(0,2)].sort().join('|')===pair);
+ if(selectedClues.length!==2||caseProgress?.submitted)return;
  try{
-  await mutateState(s=>{s.links=s.links||{};s.links[me()]=s.links[me()]||[];if(s.verdicts?.[me()]||s.links[me()].some(x=>x.pair===pair))return false;const good=!!valid;s.links[me()].push({pair,good,note:valid?valid[2]:'الدليلان لا يثبتان علاقة سببية مباشرة'});s.scores=s.scores||{};s.scores[me()]=(s.scores[me()]||0)+(good?20:0)});
-  selectedClues=[];toast(valid?'ربط منطقي صحيح · +20 نقطة':'الرابط غير كافٍ لإثبات العلاقة.');
- }catch(e){toast(e.message)}
+  const {data,error}=await db.rpc('lames_playzone_link_case_clues',{p_room_id:room.id,p_clue_a:selectedClues[0],p_clue_b:selectedClues[1]});
+  if(error)throw error;
+  await loadCaseProgress();selectedClues=[];renderCase();
+  toast(data?.good?'ربط منطقي صحيح · +20 نقطة':'الرابط غير كافٍ لإثبات العلاقة.');
+ }catch(e){toast(e.message||'تعذر ربط الدليلين.')}
 }
 async function submitVerdict(){
- const suspect=$('suspectChoice').value,motive=$('motiveChoice').value;if(!suspect||!motive){toast('اختار المشتبه به والدافع الأول.');return}
- const file=caseFile();if((room.state.evidence?.[me()]||[]).length<3){toast('اجمع 3 أدلة على الأقل قبل الاتهام.');return}const correct=suspect===file.culprit&&motive===file.motive;
+ const suspect=$('suspectChoice')?.value,motive=$('motiveChoice')?.value;
+ if(!suspect||!motive){toast('اختار المشتبه به والدافع أولاً.');return}
  try{
-  await mutateState(s=>{s.verdicts=s.verdicts||{};if(s.verdicts[me()])return false;const goodLinks=(s.links?.[me()]||[]).filter(x=>x.good).length;const score=correct?120+goodLinks*20:0;s.verdicts[me()]={suspect:suspect,motive:motive,correct:correct,score:score,at:new Date().toISOString()};s.scores=s.scores||{};s.scores[me()]=(s.scores[me()]||0)+score;const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.verdicts[x])){s.phase='finished';const a=s.scores[ids[0]]||0,b=s.scores[ids[1]]||0;s.winnerId=a===b?null:a>b?ids[0]:ids[1]}},next=>({status:next.phase==='finished'?'finished':'playing',winner_id:next.winnerId||null}));
-  toast(correct?'استنتاج صحيح! اتسجلت نقاطك.':'الاتهام مش صحيح. اتسجلت المحاولة.');
- }catch(e){toast(e.message)}
+  const {data,error}=await db.rpc('lames_playzone_submit_case_verdict',{p_room_id:room.id,p_suspect_key:suspect,p_motive_key:motive});
+  if(error)throw error;
+  await loadCaseProgress();
+  const {data:latest,error:readError}=await db.from('lames_game_rooms').select('*').eq('id',room.id).single();
+  if(readError)throw readError;
+  room=latest;renderRoom();
+  toast(data?.correct?'استنتاج صحيح! اتسجلت نقاطك.': 'تم تسجيل الاتهام. راجع تفسير القضية بعد الإرسال.');
+  if(data?.waiting_for_opponent)toast('تم تثبيت اتهامك. في انتظار قرار المنافس.');
+ }catch(e){toast(e.message||'تعذر تسجيل الاتهام.')}
 }
 function renderCipher(){
  const s=room.state,id=me(),op=otherId(),ready=!!s.codes?.[id]?.ready,opReady=!!s.codes?.[op]?.ready,secret=localStorage.getItem(secretKey('cipher')),guesses=s.guesses||[],count=s.guessCounts||{},finished=s.phase==='finished';
