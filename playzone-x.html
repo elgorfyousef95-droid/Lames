@@ -493,6 +493,7 @@ async function attachRoom(row){
  chatChannel=db.channel('playzone-chat-'+row.id).on('postgres_changes',{event:'INSERT',schema:'public',table:'lames_playzone_chat',filter:'room_id=eq.'+row.id},payload=>{
   if(payload.new&&!chatMessages.some(x=>x.id===payload.new.id)){chatMessages.push(payload.new);chatMessages=chatMessages.slice(-50);renderChatPanel()}
  }).subscribe();
+ await loadChatMessages();renderChatPanel();
  const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',row.id).maybeSingle();
  if(latest){room=latest;if(room.state?.mode==='case')await loadCaseProgress();renderRoom();resolvePending()}
  if(room.state?.mode==='cipher')restoreCodePrompt();
@@ -582,9 +583,9 @@ function renderCase(){
  document.querySelectorAll('[data-select-clue]').forEach(b=>b.onclick=()=>{
   const cid=b.dataset.selectClue;
   selectedClues=selectedClues.includes(cid)?selectedClues.filter(x=>x!==cid):selectedClues.length<2?[...selectedClues,cid]:[selectedClues[1],cid];
-  renderCase();
+  renderRoom();
  });
- if($('clearSelection'))$('clearSelection').onclick=()=>{selectedClues=[];renderCase()};
+ if($('clearSelection'))$('clearSelection').onclick=()=>{selectedClues=[];renderRoom()};
  if($('linkClues'))$('linkClues').onclick=linkClues;
  if($('submitVerdict'))$('submitVerdict').onclick=submitVerdict;
 }
@@ -594,7 +595,7 @@ async function openClue(clueId){
   const {data,error}=await db.rpc('lames_playzone_reveal_case_clue',{p_room_id:room.id,p_clue_key:clueId});
   if(error)throw error;
   await loadCaseProgress();selectedClues=[];
-  renderCase();toast(data?.already?'الدليل موجود بالفعل في ملفك.':'تم كشف الدليل وإضافته إلى ملفك الخاص.');
+  renderRoom();toast(data?.already?'الدليل موجود بالفعل في ملفك.':'تم كشف الدليل وإضافته إلى ملفك الخاص.');
  }catch(e){toast(e.message||'تعذر فتح الدليل.')}
 }
 async function linkClues(){
@@ -602,7 +603,7 @@ async function linkClues(){
  try{
   const {data,error}=await db.rpc('lames_playzone_link_case_clues',{p_room_id:room.id,p_clue_a:selectedClues[0],p_clue_b:selectedClues[1]});
   if(error)throw error;
-  await loadCaseProgress();selectedClues=[];renderCase();
+  await loadCaseProgress();selectedClues=[];renderRoom();
   toast(data?.good?'ربط منطقي صحيح · +20 نقطة':'الرابط غير كافٍ لإثبات العلاقة.');
  }catch(e){toast(e.message||'تعذر ربط الدليلين.')}
 }
