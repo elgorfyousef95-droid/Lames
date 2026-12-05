@@ -432,20 +432,11 @@ async function joinRoom(code){
  try{
   code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
   if(code.length!==6)throw new Error('اكتب كود الغرفة المكوّن من 6 رموز.');
-  const {data,error}=await db.rpc('lames_join_game_room',{p_room_code:code});
+  const {data,error}=await db.rpc('lames_playzone_join_room',{p_room_code:code});
   if(error)throw error;
   if(data?.error)throw new Error(data.error);
   if(!data?.id)throw new Error('الغرفة غير متاحة أو ممتلئة.');
-  const {data:row,error:readError}=await db.from('lames_game_rooms').select('*').eq('id',data.id).single();
-  if(readError)throw readError;
-  const state=clone(row.state||{});state.players=state.players||[];
-  if(!state.players.some(p=>p.id===me()))state.players.push({id:me(),name:profile?.display_name||user.user_metadata?.display_name||'لاعب لميس'});
-  if(state.mode==='agent'){state.hunterId=me();state.phase='move'}
-  else if(state.mode==='cipher'){state.phase='setup'}
-  else if(state.mode==='case'){state.phase='playing'}
-  const {data:updated,error:updateError}=await db.from('lames_game_rooms').update({state:state,status:'playing'}).eq('id',row.id).select('*').single();
-  if(updateError)throw updateError;
-  await attachRoom(updated);toast('دخلت المواجهة. بالتوفيق!');
+  await attachRoom(data);toast('دخلت المواجهة. بالتوفيق!');
  }catch(e){toast(e.message||'تعذر الانضمام للغرفة.')}finally{busy=false}
 }
 async function attachRoom(row){
@@ -647,17 +638,14 @@ async function saveSecret(){
  const salt=existing?.salt||localStorage.getItem(secretKey('cipher-salt'))||uid();
  const commit=await hashText(room.id+'|'+me()+'|'+salt+'|'+code);
  if(existing?.ready&&commit!==existing.commit){toast('الرمز لا يطابق الشفرة التي ثبتّها أول مرة.');return}
- localStorage.setItem(secretKey('cipher'),code);localStorage.setItem(secretKey('cipher-salt'),salt);
  try{
   if(!existing?.ready){
-   await mutateState(st=>{
-    st.codes=st.codes||{};st.codes[me()]={ready:true,commit:commit,salt:salt};
-    const ids=[room.host_id,room.guest_id];
-    if(ids.every(x=>st.codes[x]?.ready)){
-     st.phase='playing';st.turnUserId=room.host_id;st.solvedBy={};st.guessCounts={};st.guesses=[];
-    }
-   });
-  }else renderCipher();
+   const {error}=await db.rpc('lames_playzone_set_cipher_secret',{p_room_id:room.id,p_commit:commit,p_salt:salt});
+   if(error)throw error;
+  }
+  localStorage.setItem(secretKey('cipher'),code);localStorage.setItem(secretKey('cipher-salt'),salt);
+  const {data:latest,error:readError}=await db.from('lames_game_rooms').select('*').eq('id',room.id).single();
+  if(readError)throw readError;room=latest;renderRoom();
   toast('تم تأمين شفرتك. احتفظ بها حتى نهاية المواجهة.');
  }catch(e){toast(e.message)}
 }
@@ -671,22 +659,21 @@ async function saveSecretSilent(code){
  const salt=existing?.salt||localStorage.getItem(secretKey('cipher-salt'))||uid();
  const commit=await hashText(room.id+'|'+me()+'|'+salt+'|'+code);
  if(existing?.ready&&commit!==existing.commit)return;
+ if(!existing?.ready){
+  const {error}=await db.rpc('lames_playzone_set_cipher_secret',{p_room_id:room.id,p_commit:commit,p_salt:salt});
+  if(error)throw error;
+ }
  localStorage.setItem(secretKey('cipher-salt'),salt);
- await mutateState(st=>{
-  st.codes=st.codes||{};st.codes[me()]={ready:true,commit:commit,salt:salt};
-  const ids=[room.host_id,room.guest_id];
-  if(ids.every(x=>st.codes[x]?.ready)){st.phase='playing';st.turnUserId=room.host_id;st.solvedBy={};st.guessCounts={};st.guesses=[]}
- });
+ const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',room.id).maybeSingle();
+ if(latest){room=latest;renderRoom()}
 }
 async function sendGuess(){
  const guess=$('guessCode')?.value.trim();if(!validCode(guess)){toast('التخمين لازم يكون خمسة أرقام مختلفة.');return}
  try{
-  await mutateState(st=>{
-   const max=st.maxAttempts||10,done=!!st.solvedBy?.[me()]||(st.guessCounts?.[me()]||0)>=max;
-   if(st.phase!=='playing'||st.turnUserId!==me()||done)return false;
-   st.guesses=st.guesses||[];
-   st.guesses.push({id:uid(),by:me(),target:otherId(),guess:guess,status:'pending',at:new Date().toISOString(),attemptNo:(st.guessCounts?.[me()]||0)+1});
-  });
+  const {error}=await db.rpc('lames_playzone_submit_cipher_guess',{p_room_id:room.id,p_guess:guess});
+  if(error)throw error;
+  const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',room.id).maybeSingle();
+  if(latest){room=latest;renderRoom()}
   toast('وصل التخمين. الجهاز الذي يحتفظ بالشفرة سيحسب النتيجة.');
  }catch(e){toast(e.message)}
 }
@@ -751,12 +738,12 @@ async function agentMove(districtId){
  localAgentLocation=chosen;localStorage.setItem(secretKey('agent-location'),JSON.stringify(chosen));localStorage.setItem(historyKey,JSON.stringify(history));
  const hash=await hashText(room.id+'|'+me()+'|'+salt+'|'+chosen.id);
  try{
-  await mutateState(st=>{
-   if(st.phase==='finished'||st.agentId!==me()||st.scan||st.agentCommit?.round===st.round)return false;
-   st.agentCommitHistory=st.agentCommitHistory||[];
-   st.agentCommitHistory.push({round:st.round,hash:hash,salt:salt,ready:true});
-   st.agentCommit={round:st.round,hash:hash,ready:true};st.phase='scan';
-  });
+  const {error}=await db.rpc('lames_playzone_agent_move',{p_room_id:room.id,p_hash:hash,p_salt:salt});
+  if(error)throw error;
+  history.push({round:room.state.round,district:chosen.id,salt});
+  localAgentLocation=chosen;localStorage.setItem(secretKey('agent-location'),JSON.stringify(chosen));localStorage.setItem(historyKey,JSON.stringify(history));
+  const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',room.id).maybeSingle();
+  if(latest){room=latest;renderRoom()}
   toast('حركتك اتأمنت ببصمة مشفرة. موقعك مخفي.');
  }catch(e){toast(e.message)}
 }
@@ -764,10 +751,10 @@ async function agentScan(districtId){
  if(myRole()!=='hunter')return;
  const d=roomDistricts().find(x=>x.id===districtId);if(!d)return;
  try{
-  await mutateState(st=>{
-   if(!st.agentCommit?.ready||st.scan||st.phase==='finished'||(st.clueLog||[]).some(x=>x.scan===districtId))return false;
-   st.scan={round:st.round,district:districtId,by:me(),at:new Date().toISOString()};st.phase='resolving';
-  });
+  const {error}=await db.rpc('lames_playzone_agent_scan',{p_room_id:room.id,p_district:districtId});
+  if(error)throw error;
+  const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',room.id).maybeSingle();
+  if(latest){room=latest;renderRoom()}
   toast('تم إرسال التفتيش. انتظر نتيجة المطاردة.');
  }catch(e){toast(e.message)}
 }
