@@ -456,31 +456,6 @@ async function attachRoom(row){
  resolvePending();
  if(ticker)clearInterval(ticker);ticker=setInterval(()=>{if(room)updateClock()},1000);
 }
-async function mutateState(mutator,extra){
- if(!room)throw new Error('الغرفة غير مفتوحة.');
- for(let attempt=0;attempt<5;attempt++){
-  const {data:current,error:readError}=await db.from('lames_game_rooms').select('*').eq('id',room.id).single();
-  if(readError)throw readError;
-  const next=clone(current.state||{});const result=mutator(next,current);
-  if(result===false){room=current;return current}
-  const patch={state:next};
-  if(extra)Object.assign(patch,typeof extra==='function'?extra(next,current)||{}:extra);
-  const query=db.from('lames_game_rooms').update(patch).eq('id',room.id).eq('updated_at',current.updated_at).select('*').maybeSingle();
-  const {data,error}=await query;
-  if(error)throw error;
-  if(data){
-   room=data;
-   if(data.status==='finished'&&data.state?.mode!=='case'){
-    const {error:statsError}=await db.rpc('lames_playzone_record_result',{p_room_id:data.id});
-    if(statsError)console.warn('Playzone result stats',statsError);
-    const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',data.id).maybeSingle();
-    if(latest)room=latest;
-   }
-   renderRoom();return room;
-  }
- }
- throw new Error('فيه تحديث حصل في نفس اللحظة. جرّب مرة تانية.');
-}
 function renderRoom(){
  if(!room)return;
  updateHeader();renderPlayers();
@@ -677,11 +652,6 @@ async function sendGuess(){
   toast('وصل التخمين. الجهاز الذي يحتفظ بالشفرة سيحسب النتيجة.');
  }catch(e){toast(e.message)}
 }
-function scoreGuess(secret,guess){
- let bulls=0,cows=0;
- for(let i=0;i<5;i++){if(secret[i]===guess[i])bulls++;else if(secret.includes(guess[i]))cows++}
- return{bulls,cows};
-}
 async function resolvePendingCodeGuess(){
  if(!room||room.state?.mode!=='cipher'||room.state.phase!=='playing')return;
  const pending=(room.state.guesses||[]).find(g=>g.status==='pending'&&g.target===me());
@@ -732,13 +702,12 @@ async function agentMove(districtId){
  if(myRole()!=='agent')return;
  const chosen=roomDistricts().find(x=>x.id===districtId);if(!chosen)return;
  if(localAgentLocation&&Math.abs(localAgentLocation.x-chosen.x)+Math.abs(localAgentLocation.y-chosen.y)!==1){toast('لازم تتحرك لحي متصل بمكانك السابق.');return}
- const salt=uid(),historyKey=secretKey('agent-history');
+ const salt=uid(),historyKey=secretKey('agent-history'),previous=localAgentLocation?.id||null;
  let history=[];try{history=JSON.parse(localStorage.getItem(historyKey)||'[]')}catch{}
- history.push({round:room.state.round,district:chosen.id,salt});
- localAgentLocation=chosen;localStorage.setItem(secretKey('agent-location'),JSON.stringify(chosen));localStorage.setItem(historyKey,JSON.stringify(history));
- const hash=await hashText(room.id+'|'+me()+'|'+salt+'|'+chosen.id);
  try{
-  const {error}=await db.rpc('lames_playzone_agent_move',{p_room_id:room.id,p_hash:hash,p_salt:salt});
+  const {error}=await db.rpc('lames_playzone_agent_move',{
+   p_room_id:room.id,p_location:chosen.id,p_salt:salt,p_previous_location:previous
+  });
   if(error)throw error;
   history.push({round:room.state.round,district:chosen.id,salt});
   localAgentLocation=chosen;localStorage.setItem(secretKey('agent-location'),JSON.stringify(chosen));localStorage.setItem(historyKey,JSON.stringify(history));
