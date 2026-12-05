@@ -374,7 +374,14 @@ async function loadCaseProgress(){
  if(error)throw error;
  caseProgress=data||{evidence_keys:[],links:[],submitted:false,points:0};
 }
-function showHome(){if(roomChannel){db.removeChannel(roomChannel);roomChannel=null}room=null;roomMode=null;selectedClues=[];$('roomView').style.display='none';$('homeView').style.display='block';if(ticker){clearInterval(ticker);ticker=null}history.replaceState({},'',location.pathname)}
+function showHome(){
+ if(roomChannel){db.removeChannel(roomChannel);roomChannel=null}
+ room=null;roomMode=null;selectedClues=[];caseProgress=null;
+ $('roomView').style.display='none';$('homeView').style.display='block';
+ if(ticker){clearInterval(ticker);ticker=null}
+ history.replaceState({},'',location.pathname);
+ loadPlayerStats().catch(()=>{});
+}
 function showRoom(){ $('homeView').style.display='none';$('roomView').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
 function renderPlayers(){
  if(!room)return;
@@ -441,11 +448,15 @@ async function joinRoom(code){
 async function attachRoom(row){
  if(roomChannel){db.removeChannel(roomChannel);roomChannel=null}
  room=row;roomMode=row.state?.mode;selectedClues=[];
+ caseProgress=null;
+ if(roomMode==='case')await loadCaseProgress();
  showRoom();updateHeader();renderRoom();
  roomChannel=db.channel('playzone-room-'+row.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'lames_game_rooms',filter:'id=eq.'+row.id},payload=>{
-  if(!payload.new)return;room=payload.new;updateHeader();renderRoom();resolvePending();
+  if(!payload.new)return;
+  room=payload.new;updateHeader();renderRoom();resolvePending();
  }).subscribe(status=>{if(status==='SUBSCRIBED')setConnection(true,'مباشر');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setConnection(false,'إعادة اتصال')});
- const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',row.id).maybeSingle();if(latest){room=latest;renderRoom();resolvePending()}
+ const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',row.id).maybeSingle();
+ if(latest){room=latest;if(room.state?.mode==='case')await loadCaseProgress();renderRoom();resolvePending()}
  if(room.state?.mode==='cipher')restoreCodePrompt();
  if(room.state?.mode==='agent')restoreAgentLocation();
  resolvePending();
@@ -463,7 +474,16 @@ async function mutateState(mutator,extra){
   const query=db.from('lames_game_rooms').update(patch).eq('id',room.id).eq('updated_at',current.updated_at).select('*').maybeSingle();
   const {data,error}=await query;
   if(error)throw error;
-  if(data){room=data;renderRoom();return data}
+  if(data){
+   room=data;
+   if(data.status==='finished'&&data.state?.mode!=='case'){
+    const {error:statsError}=await db.rpc('lames_playzone_record_result',{p_room_id:data.id});
+    if(statsError)console.warn('Playzone result stats',statsError);
+    const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',data.id).maybeSingle();
+    if(latest)room=latest;
+   }
+   renderRoom();return room;
+  }
  }
  throw new Error('فيه تحديث حصل في نفس اللحظة. جرّب مرة تانية.');
 }
