@@ -454,7 +454,7 @@ async function submitVerdict(){
  const suspect=$('suspectChoice').value,motive=$('motiveChoice').value;if(!suspect||!motive){toast('اختار المشتبه به والدافع الأول.');return}
  const file=caseFile();const correct=suspect===file.culprit&&motive===file.motive;
  try{
-  await mutateState(s=>{s.verdicts=s.verdicts||{};if(s.verdicts[me()])return false;const goodLinks=(s.links?.[me()]||[]).filter(x=>x.good).length;const score=correct?120+goodLinks*20:0;s.verdicts[me()]={suspect:suspect,motive:motive,correct:correct,score:score,at:new Date().toISOString()};s.scores=s.scores||{};s.scores[me()]=(s.scores[me()]||0)+score;const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.verdicts[x])){s.phase='finished';const a=s.scores[ids[0]]||0,b=s.scores[ids[1]]||0;s.winnerId=a===b?null:a>b?ids[0]:ids[1]}},{status:(next)=>next.phase==='finished'?'finished':'playing',winner_id:(next)=>next.winnerId||null});
+  await mutateState(s=>{s.verdicts=s.verdicts||{};if(s.verdicts[me()])return false;const goodLinks=(s.links?.[me()]||[]).filter(x=>x.good).length;const score=correct?120+goodLinks*20:0;s.verdicts[me()]={suspect:suspect,motive:motive,correct:correct,score:score,at:new Date().toISOString()};s.scores=s.scores||{};s.scores[me()]=(s.scores[me()]||0)+score;const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.verdicts[x])){s.phase='finished';const a=s.scores[ids[0]]||0,b=s.scores[ids[1]]||0;s.winnerId=a===b?null:a>b?ids[0]:ids[1]}},next=>({status:next.phase==='finished'?'finished':'playing',winner_id:next.winnerId||null}));
   toast(correct?'استنتاج صحيح! اتسجلت نقاطك.':'الاتهام مش صحيح. اتسجلت المحاولة.');
  }catch(e){toast(e.message)}
 }
