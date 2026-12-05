@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#090d15">
+<meta name="description" content="LAMES PLAYZONE — ثلاث تجارب تنافسية مباشرة داخل عالم لميس.">
+<title>LAMES PLAYZONE X | عالم التحدي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090d15;--panel:#111a27;--panel2:#172334;--gold:#e9c47a;--gold2:#b98942;--text:#f5f0e8;--muted:#9eacbd;--line:#ffffff19;--red:#c65c58;--teal:#6dd9c0;--blue:#80b9e9;--shadow:0 28px 90px #0009}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font-family:Cairo,system-ui,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-3;background:radial-gradient(ellipse at 12% 8%,#3b4c6340,transparent 35%),radial-gradient(ellipse at 90% 85%,#8e602a20,transparent 30%),linear-gradient(145deg,#080c13,#101927 52%,#090d15)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:disabled{opacity:.42;cursor:not-allowed}
+a{color:inherit;text-decoration:none}
+#app{min-height:100vh}
+.topbar{height:76px;position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:0 clamp(14px,4vw,55px);background:#090e17df;backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{width:44px;height:44px;display:grid;place-items:center;border:1px solid #e9c47a8a;border-radius:15px;color:#17130c;background:linear-gradient(145deg,#ffe7ad,#a97937);font:900 23px Georgia;box-shadow:0 8px 30px #d1a04d40}
+.brand-name{font-size:16px;font-weight:900;letter-spacing:2.6px;white-space:nowrap}
+.brand-sub{display:block;color:#aeb9c7;font-size:9px;letter-spacing:3px;margin-top:-4px}
+.top-right{display:flex;align-items:center;gap:10px}
+.connection{display:flex;align-items:center;gap:7px;color:#a8b8c8;font-size:11px}
+.dot{width:7px;height:7px;border-radius:50%;background:#9aa8b8;box-shadow:0 0 12px currentColor}
+.dot.online{background:#68d6ae;color:#68d6ae}
+.user-chip{display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:#ffffff08;border-radius:999px;padding:6px 12px 6px 7px;font-size:11px;color:#e5eaf0}
+.avatar{width:29px;height:29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#d8b26b,#76502b);color:#16130d;font-weight:900}
+.ghost{border:1px solid var(--line);border-radius:12px;background:#ffffff08;color:#e7edf4;padding:9px 13px;font-size:11px}
+.wrap{width:min(1280px,100%);margin:auto;padding:clamp(17px,4vw,46px) clamp(13px,3.4vw,38px) 70px}
+.hero{min-height:390px;position:relative;isolation:isolate;overflow:hidden;border:1px solid #e9c47a42;border-radius:30px;padding:clamp(25px,5vw,65px);display:flex;align-items:center;background:#101722;box-shadow:var(--shadow)}
+.hero-bg{position:absolute;inset:0;z-index:-2;background:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=2200&q=88") center 48%/cover;filter:saturate(.62) contrast(1.1);transform:scale(1.025);animation:heroDrift 24s ease-in-out infinite alternate}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080d15f5 0%,#0b111bd9 42%,#0c1218a6 100%),linear-gradient(0deg,#080d15 0%,transparent 45%,#080d1590 100%)}
+.hero:after{content:"";position:absolute;inset:17px;border:1px solid #ffffff21;border-radius:21px;pointer-events:none}
+@keyframes heroDrift{to{transform:scale(1.1) translateX(1.2%)}}
+.hero-copy{max-width:720px;position:relative;z-index:2}
+.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:4px}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
+.hero h1{font-size:clamp(47px,8vw,94px);line-height:1.05;margin:18px 0 15px;font-weight:900;letter-spacing:-2px}
+.hero h1 span{color:var(--gold);font-family:"Playfair Display",serif;font-style:italic}
+.hero p{max-width:640px;color:#c6d0dc;font-size:clamp(13px,1.6vw,16px);line-height:2.1;margin:0}
+.hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.hero-tags span{border:1px solid #ffffff2c;background:#ffffff0c;border-radius:999px;padding:7px 13px;color:#dbe3ec;font-size:10px}
+.hero-stamp{position:absolute;left:7%;bottom:13%;width:155px;height:155px;border:1px solid #e9c47a62;border-radius:50%;display:grid;place-items:center;color:#e9c47a;box-shadow:0 0 0 15px #e9c47a0a,0 0 0 38px #e9c47a08;transform:rotate(-13deg)}
+.hero-stamp:before,.hero-stamp:after{content:"";position:absolute;inset:13px;border:1px dashed #e9c47a70;border-radius:50%;animation:spin 35s linear infinite}
+.hero-stamp:after{inset:31px;animation-direction:reverse}
+.stamp-inner{text-align:center;font:700 13px "Playfair Display",serif;letter-spacing:3px}
+.stamp-inner b{display:block;font-size:48px;line-height:1.1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:43px 0 18px}
+.section-head small{color:var(--gold);font-size:9px;letter-spacing:3.5px;font-weight:900}
+.section-head h2{font-size:clamp(22px,3.4vw,34px);margin:5px 0 0}
+.section-head p{color:var(--muted);font-size:11px;margin:5px 0 0;line-height:1.9}
+.section-count{color:#c9d3de;font-size:10px;border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.game-card{--accent:var(--gold);min-height:390px;position:relative;isolation:isolate;overflow:hidden;text-align:right;border:1px solid #ffffff25;border-radius:25px;padding:0;background:#101722;color:var(--text);display:flex;flex-direction:column;justify-content:end;box-shadow:0 18px 50px #0006;transition:transform .35s,border-color .35s,box-shadow .35s}
+.game-card:before{content:"";position:absolute;inset:0;z-index:-2;background-size:cover;background-position:center;transition:transform .8s;filter:saturate(.72) contrast(1.05)}
+.game-card[data-mode="case"]:before{background-image:url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=85")}
+.game-card[data-mode="cipher"]:before{background-image:url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85")}
+.game-card[data-mode="agent"]:before{background-image:url("https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85")}
+.game-card:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#080c14 0%,#0a111ce8 34%,#0a111c50 75%,#0a111c30 100%),linear-gradient(135deg,var(--accent)20,transparent 65%)}
+.game-card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 28px 70px #0009}
+.game-card:hover:before{transform:scale(1.09)}
+.card-top{position:absolute;top:19px;right:19px;left:19px;display:flex;justify-content:space-between;align-items:center}
+.card-number{font:700 12px "Playfair Display",serif;color:#fff;background:#090d15a8;border:1px solid #ffffff33;border-radius:999px;padding:8px 12px;backdrop-filter:blur(9px)}
+.card-state{font-size:9px;color:var(--accent);letter-spacing:2px;font-weight:900;background:#080d15b9;border:1px solid color-mix(in srgb,var(--accent) 55%,transparent);padding:7px 11px;border-radius:999px}
+.card-symbol{width:66px;height:66px;margin:0 22px 18px;border:1px solid color-mix(in srgb,var(--accent) 70%,transparent);border-radius:20px;display:grid;place-items:center;color:var(--accent);font-size:32px;background:#090e17a6;box-shadow:0 12px 40px #0007}
+.card-copy{padding:0 23px 23px}
+.card-copy .english{font:700 10px "Playfair Display",serif;letter-spacing:3px;color:var(--accent)}
+.card-copy h3{font-size:clamp(22px,2.4vw,29px);margin:8px 0 7px}
+.card-copy p{font-size:12px;line-height:1.95;color:#c6d1dc;min-height:49px;margin:0}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #ffffff26}
+.card-foot span{font-size:10px;color:#d8e0e9}
+.card-play{font-size:11px;font-weight:900;color:var(--accent)}
+.room-panel{display:grid;grid-template-columns:1fr minmax(300px,470px);gap:22px;align-items:center;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,28px);margin-top:24px;background:linear-gradient(120deg,#152131e8,#0c1420f2);box-shadow:0 18px 55px #0005}
+.room-info{display:flex;align-items:center;gap:15px}
+.room-icon{width:55px;height:55px;border-radius:17px;border:1px solid #e9c47a66;color:var(--gold);display:grid;place-items:center;font-size:25px;background:#e9c47a12}
+.room-info h3{margin:0;font-size:18px}
+.room-info p{margin:4px 0 0;color:var(--muted);font-size:11px;line-height:1.8}
+.join-row{display:flex;gap:9px}
+.join-row input,.field input,.field select{width:100%;min-width:0;background:#080e17;border:1px solid #ffffff24;border-radius:13px;color:#f6f2e9;padding:13px 14px;outline:none}
+.join-row input{text-align:center;letter-spacing:5px;text-transform:uppercase;font-weight:900}
+.join-row input:focus,.field input:focus,.field select:focus{border-color:#e9c47a88;box-shadow:0 0 0 3px #e9c47a14}
+.primary{border:1px solid #f5d99b;border-radius:13px;padding:12px 20px;background:linear-gradient(120deg,#f8dfa1,#bb8740);color:#1a160e;font-weight:900;white-space:nowrap;box-shadow:0 9px 26px #b9894233}
+.primary:hover{filter:brightness(1.06);transform:translateY(-1px)}
+.secondary{border:1px solid #ffffff2b;border-radius:13px;padding:11px 15px;background:#ffffff09;color:#f2f3f5;font-weight:700}
+.secondary:hover,.ghost:hover{border-color:#e9c47a77;background:#e9c47a12}
+.notice{font-size:10px;color:#8e9caf;line-height:1.8;margin-top:8px}
+#homeView,#roomView{animation:fadeIn .45s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+#roomView{display:none}
+.room-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}
+.room-title{display:flex;align-items:center;gap:12px}
+.room-title h2{font-size:clamp(20px,3vw,29px);margin:0}
+.room-title p{font-size:11px;color:var(--muted);margin:3px 0 0}
+.room-code{display:flex;align-items:center;gap:10px;border:1px solid #e9c47a66;background:#e9c47a0c;border-radius:14px;padding:9px 13px}
+.room-code b{font:800 20px "Playfair Display",serif;letter-spacing:5px;color:var(--gold)}
+.room-shell{border:1px solid var(--line);border-radius:26px;overflow:hidden;background:linear-gradient(145deg,#152233,#0d1521);box-shadow:var(--shadow)}
+.room-banner{position:relative;min-height:145px;padding:22px 25px;display:flex;align-items:center;justify-content:space-between;gap:15px;overflow:hidden;background:linear-gradient(110deg,#0b121d,#182739)}
+.room-banner:after{content:"";position:absolute;inset:0;opacity:.2;background:radial-gradient(circle at 90% 0%,#e9c47a,transparent 36%)}
+.room-banner>*{position:relative;z-index:1}
+.room-banner h3{font-size:22px;margin:0 0 4px}
+.room-banner p{font-size:11px;color:#b9c6d4;margin:0;line-height:1.8}
+.room-content{padding:clamp(14px,3vw,27px)}
+.players-bar{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-bottom:20px}
+.player-box{border:1px solid var(--line);border-radius:17px;padding:13px 15px;background:#ffffff07;min-width:0}
+.player-box small{font-size:9px;color:#9eacbd;display:block}
+.player-box b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-box strong{display:block;color:var(--gold);font:800 23px "Playfair Display",serif}
+.vs{font:800 12px "Playfair Display",serif;color:#d3b87f;letter-spacing:2px}
+.waiting-box{padding:35px 18px;text-align:center;border:1px dashed #e9c47a55;border-radius:20px;background:#e9c47a08}
+.waiting-ring{width:68px;height:68px;border:1px solid #e9c47a66;border-radius:50%;display:grid;place-items:center;margin:0 auto 15px;color:var(--gold);font-size:25px;animation:ringPulse 2.3s ease-in-out infinite}
+@keyframes ringPulse{50%{box-shadow:0 0 0 14px #e9c47a0a,0 0 30px #e9c47a28;transform:scale(1.04)}}
+.waiting-box h3{margin:0 0 7px;font-size:20px}
+.waiting-box p{margin:0 auto 15px;max-width:510px;color:var(--muted);font-size:11px;line-height:2}
+.game-layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:17px;align-items:start}
+.game-main{min-width:0}
+.side-panel{border:1px solid var(--line);border-radius:18px;background:#080f19a8;padding:17px}
+.side-panel h4{font-size:12px;margin:0 0 13px;color:#e7d4ac}
+.side-player{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:11px}
+.side-player:last-child{border:0}
+.side-player span{color:#b5c2cf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-player b{color:var(--gold);font:800 17px "Playfair Display",serif}
+.panel-card{border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,#172537,#101a28);padding:clamp(16px,3vw,24px);margin-bottom:14px}
+.panel-card h3{margin:0 0 8px;font-size:18px}
+.panel-card p{color:#b8c5d2;font-size:12px;line-height:2;margin:0}
+.kicker{color:var(--gold);font-size:9px;letter-spacing:3px;font-weight:900;margin-bottom:9px}
+.action-row{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-size:10px;color:#c3cdd8}
+.field select{appearance:none}
+.clue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:15px}
+.clue{position:relative;text-align:right;border:1px solid #ffffff22;border-radius:15px;padding:14px;background:#080f19;color:#e9edf2;min-height:115px;transition:.2s}
+.clue:hover{border-color:#e9c47a88;transform:translateY(-2px)}
+.clue.open{border-color:#d9b46d;background:linear-gradient(145deg,#3a3020,#171c24)}
+.clue.selected{box-shadow:0 0 0 2px #e9c47a44;border-color:var(--gold)}
+.clue small{display:block;color:#cba96a;font-size:9px;margin-bottom:7px;letter-spacing:1px}
+.clue b{display:block;font-size:12px;margin-bottom:4px}
+.clue p{font-size:10px;color:#b5c2cf;line-height:1.8;margin:0}
+.clue .lock{position:absolute;left:12px;top:10px;color:#d7b66f;font-size:11px}
+.evidence-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.evidence-pill{border:1px solid #e9c47a66;border-radius:999px;padding:7px 10px;font-size:10px;color:#f0d9a8;background:#e9c47a0b}
+.evidence-pill.active{background:#e9c47a27}
+.feedback{margin-top:12px;min-height:22px;color:var(--teal);font-size:11px;line-height:1.8}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.code-input{font-size:23px!important;letter-spacing:9px;text-align:center;font-weight:900}
+.code-history{display:grid;gap:8px;margin-top:14px}
+.guess-row{display:grid;grid-template-columns:60px 1fr auto;align-items:center;gap:9px;border:1px solid #ffffff18;border-radius:13px;background:#080f19;padding:10px 12px}
+.guess-row small{color:#a7b5c4;font-size:9px}
+.guess-row b{font:800 18px "Playfair Display",serif;letter-spacing:5px;color:#f4e6c8}
+.guess-row span{font-size:10px;color:var(--teal)}
+.guess-row.pending span{color:var(--gold)}
+.map-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:15px}
+.district{position:relative;min-height:94px;border:1px solid #ffffff24;border-radius:14px;background:linear-gradient(145deg,#1b2b3c,#101b29);color:#e9eef4;padding:11px 7px;text-align:center;display:grid;place-items:center;transition:.2s;overflow:hidden}
+.district:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#e9c47a22,transparent 65%);opacity:.5}
+.district b,.district small{position:relative}
+.district b{font-size:11px}
+.district small{font-size:9px;color:#98a9ba}
+.district:hover,.district.selected{border-color:var(--gold);background:#453821}
+.district.disabled{opacity:.3;filter:grayscale(1)}
+.log-list{display:grid;gap:8px;margin-top:12px}
+.log-item{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid #ffffff17;border-radius:13px;background:#080f19}
+.log-item i{width:25px;height:25px;flex:none;border-radius:8px;display:grid;place-items:center;background:#e9c47a18;color:var(--gold);font-style:normal;font-size:10px}
+.log-item p{font-size:10px;color:#bdc9d5;line-height:1.8;margin:0}
+.result-banner{border:1px solid #e9c47a65;border-radius:19px;background:radial-gradient(ellipse at 50% 0%,#e9c47a25,transparent 60%),#111c2a;text-align:center;padding:25px;margin-bottom:14px}
+.result-banner .trophy{font-size:42px;color:var(--gold)}
+.result-banner h2{font-size:25px;margin:7px 0}
+.result-banner p{font-size:11px;color:#c2ced9;line-height:2;margin:0}
+.toast{position:fixed;z-index:100;bottom:22px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;max-width:92vw;text-align:center;padding:12px 18px;border:1px solid #f5d99b;border-radius:13px;background:#f4d89e;color:#1a160e;font-size:11px;font-weight:900;box-shadow:0 18px 55px #0009;transition:.25s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.auth-wall{display:none;position:fixed;inset:0;z-index:90;place-items:center;padding:18px;background:#070b12ed;backdrop-filter:blur(16px)}
+.auth-wall.open{display:grid}
+.auth-card{width:min(470px,100%);border:1px solid #e9c47a55;border-radius:24px;background:linear-gradient(145deg,#1b2a3a,#0d1521);padding:28px;box-shadow:var(--shadow);text-align:center}
+.auth-card h2{font-size:23px;margin:12px 0 5px}
+.auth-card p{font-size:11px;color:#afbdcc;line-height:2;margin:0 0 18px}
+.auth-card .brand-mark{margin:auto;width:58px;height:58px;font-size:29px}
+.hidden{display:none!important}
+@media(max-width:1000px){.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.game-card{min-height:355px}.hero-stamp{opacity:.5;left:3%}.game-layout{grid-template-columns:1fr}.side-panel{display:grid;grid-template-columns:repeat(2,1fr);gap:0 15px}.side-panel h4{grid-column:1/-1}}
+@media(max-width:650px){.topbar{height:65px;padding:0 12px}.brand-mark{width:38px;height:38px}.brand-name{font-size:13px;letter-spacing:1.5px}.brand-sub{font-size:8px}.connection{display:none}.user-chip{font-size:10px;padding:5px 9px 5px 5px}.user-chip .avatar{width:26px;height:26px}.wrap{padding:15px 12px 55px}.hero{min-height:345px;border-radius:23px;padding:25px 20px}.hero:after{inset:10px}.hero h1{font-size:52px}.hero p{font-size:12px}.hero-stamp{width:95px;height:95px;left:6%;bottom:7%;opacity:.32}.stamp-inner{font-size:8px}.stamp-inner b{font-size:29px}.hero-tags{max-width:85%}.hero-tags span{font-size:9px;padding:6px 9px}.section-head{align-items:flex-start;flex-direction:column;margin:33px 0 14px}.game-grid{grid-template-columns:1fr;gap:12px}.game-card{min-height:340px}.room-panel{grid-template-columns:1fr;gap:16px;padding:17px}.join-row{flex-direction:column}.join-row .primary{min-height:46px}.room-head{align-items:flex-start;flex-direction:column}.room-code{align-self:stretch;justify-content:center}.room-banner{min-height:125px;padding:18px;align-items:flex-start;flex-direction:column}.room-banner h3{font-size:19px}.players-bar{gap:6px}.player-box{padding:10px}.player-box b{font-size:11px}.player-box strong{font-size:19px}.clue-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.map-grid{gap:6px}.district{min-height:82px;padding:8px 3px}.district b{font-size:10px}.side-panel{grid-template-columns:1fr 1fr;padding:12px}.guess-row{grid-template-columns:48px 1fr auto;gap:5px;padding:9px}.guess-row b{font-size:16px;letter-spacing:3px}.room-content{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar">
+ <a class="brand" href="./index.html" aria-label="لميس">
+  <span class="brand-mark">L</span><span><span class="brand-name">LAMES PLAYZONE</span><small class="brand-sub">THREE WORLDS · ONE CHALLENGE</small></span>
+ </a>
+ <div class="top-right">
+  <span class="connection"><i class="dot" id="connectionDot"></i><span id="connectionText">جاري الاتصال</span></span>
+  <div class="user-chip" id="userChip"><span class="avatar" id="userAvatar">L</span><span id="userName">حساب لميس</span></div>
+  <button class="ghost" id="backHome">الرئيسية</button>
+ </div>
+</header>
+<main class="wrap">
+<section id="homeView">
+ <div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-copy">
+   <div class="eyebrow">THE NEXT LEVEL OF PLAY</div>
+   <h1>اللعبة بدأت.<br><span>والحقيقة لك.</span></h1>
+   <p>ثلاث تجارب تنافسية مختلفة تمامًا. حل قضية قبل منافسك، اكسر شفرته قبل ما يكسر شفرتك، أو اهرب من عينه في مدينة لا تنام. ادخل بحساب لميس والعبوا وجهًا لوجه.</p>
+   <div class="hero-tags"><span>مواجهات مباشرة</span><span>غرف خاصة بكود</span><span>تقدم محفوظ</span><span>موبايل وتابلت</span></div>
+  </div>
+  <div class="hero-stamp"><div class="stamp-inner">LAMES<b>PX</b>EST. 2026</div></div>
+ </div>
+ <div class="section-head"><div><small>CHOOSE YOUR WORLD</small><h2>ثلاث ألعاب. ثلاث طرق للفوز.</h2><p>كل لعبة لها قواعدها وأجواؤها وقراراتها الخاصة.</p></div><span class="section-count">01 — 03 / PLAYZONE X</span></div>
+ <div class="game-grid">
+  <button class="game-card" data-mode="case" style="--accent:#e5bb76">
+   <span class="card-top"><span class="card-number">01 / CASE FILE</span><span class="card-state">DEDUCTION</span></span>
+   <span class="card-symbol">⌕</span><span class="card-copy"><span class="english">CASE HUNTERS</span><h3>ملف القضية</h3><p>مسرح جريمة، مشتبه بهم، أدلة متشابكة. اجمع القرائن واربطها واكشف الحقيقة قبل المحقق الآخر.</p><span class="card-foot"><span>تحقيق · استنتاج · اتهام نهائي</span><b class="card-play">افتح الملف ←</b></span></span>
+  </button>
+  <button class="game-card" data-mode="cipher" style="--accent:#73d8cb">
+   <span class="card-top"><span class="card-number">02 / CODE ROOM</span><span class="card-state">LOGIC DUEL</span></span>
+   <span class="card-symbol">⌘</span><span class="card-copy"><span class="english">CODE BREAKER</span><h3>كسر الشفرة</h3><p>كل لاعب يخفي رمزًا سريًا من أربعة أرقام. حلل المحاولات، اقرأ التلميحات، واكسر رمز منافسك.</p><span class="card-foot"><span>شفرات · تحليل · محاولات محدودة</span><b class="card-play">ابدأ فك الشفرة ←</b></span></span>
+  </button>
+  <button class="game-card" data-mode="agent" style="--accent:#8cb9ee">
+   <span class="card-top"><span class="card-number">03 / NIGHT CITY</span><span class="card-state">HIDDEN HUNT</span></span>
+   <span class="card-symbol">◈</span><span class="card-copy"><span class="english">THE HIDDEN AGENT</span><h3>العميل المجهول</h3><p>عميل يتحرك سرًا بين أحياء المدينة ومطارد يحاول توقع خطوته. خمس جولات تفصل بين الهروب والقبض.</p><span class="card-foot"><span>تخفي · مطاردة · قراءة تحركات</span><b class="card-play">ابدأ المطاردة ←</b></span></span>
+  </button>
+ </div>
+ <section class="room-panel">
+  <div class="room-info"><div class="room-icon">⌘</div><div><h3>وصلك كود دعوة؟</h3><p>ادخل كود الغرفة الذي أرسله لك منافسك، وانضم للمواجهة فورًا.</p><div class="notice">الغرف وحالة اللعب محفوظة في قاعدة بيانات لميس، وتعمل بين الأجهزة.</div></div></div>
+  <div><div class="join-row"><input id="joinCode" maxlength="6" autocomplete="off" placeholder="ROOM CODE"><button class="primary" id="joinRoomBtn">انضم للغرفة</button></div><div class="notice" id="joinHint">الكود مكوّن من 6 حروف أو أرقام.</div></div>
+ </section>
+</section>
+<section id="roomView">
+ <div class="room-head">
+  <div class="room-title"><span class="room-icon" id="roomGlyph">⌕</span><div><h2 id="roomGameTitle">غرفة اللعب</h2><p id="roomSubtitle">المواجهة المباشرة</p></div></div>
+  <div class="room-code"><span>كود الغرفة</span><b id="roomCodeLabel">------</b><button class="ghost" id="copyRoomCode">نسخ</button></div>
+ </div>
+ <div class="room-shell">
+  <div class="room-banner"><div><h3 id="bannerTitle">استعد للمواجهة</h3><p id="bannerText">شارك الكود مع اللاعب الثاني لبدء الجولة.</p></div><div class="action-row"><button class="secondary" id="copyInvite">نسخ رابط الدعوة</button><button class="secondary" id="leaveRoom">العودة للألعاب</button></div></div>
+  <div class="room-content">
+   <div class="players-bar" id="playersBar"></div>
+   <div id="gameContent"></div>
+  </div>
+ </div>
+</section>
+</main>
+<div class="toast" id="toast"></div>
+<div class="auth-wall" id="authWall">
+ <div class="auth-card"><div class="brand-mark">L</div><h2>ادخل من حساب لميس</h2><p>صفحة Playzone تستخدم جلسة حساب لميس نفسها، من غير تسجيل جديد أو كلمة مرور إضافية. افتح لميس وسجّل دخولك، ثم ارجع للصفحة دي.</p><a class="primary" href="./index.html" style="display:inline-block">الذهاب إلى لميس</a></div>
+</div>
+</div>
+<script type="module">
+import{createClient}from'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://ejmraawueuvfjiwoxmgm.supabase.co';
+const SUPABASE_KEY='sb_publishable_imzPFzby1Qvb7GsNmBxJoA_Yz2wztpX';
+const db=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2);
+const modes={
+ case:{title:'ملف القضية',english:'CASE HUNTERS',glyph:'⌕',subtitle:'تحقيق تنافسي — اجمع الأدلة واربطها قبل الاتهام'},
+ cipher:{title:'كسر الشفرة',english:'CODE BREAKER',glyph:'⌘',subtitle:'مبارزة منطقية — رمزك سر، ومحاولاتك محسوبة'},
+ agent:{title:'العميل المجهول',english:'THE HIDDEN AGENT',glyph:'◈',subtitle:'مطاردة ليلية — تحرك في الخفاء أو اقرأ أثره'}
+};
+const districts=[
+ {id:'harbor',name:'الميناء',sub:'الواجهة البحرية',x:0,y:0},
+ {id:'market',name:'السوق',sub:'الأزقة التجارية',x:1,y:0},
+ {id:'museum',name:'المتحف',sub:'المنطقة الثقافية',x:2,y:0},
+ {id:'garden',name:'الحديقة',sub:'المساحات الخضراء',x:0,y:1},
+ {id:'station',name:'المحطة',sub:'مركز المواصلات',x:1,y:1},
+ {id:'tower',name:'البرج',sub:'المركز المالي',x:2,y:1},
+ {id:'oldtown',name:'الحي القديم',sub:'الشوارع التاريخية',x:0,y:2},
+ {id:'hospital',name:'المستشفى',sub:'المنطقة الطبية',x:1,y:2},
+ {id:'observatory',name:'المرصد',sub:'التلة الشمالية',x:2,y:2}
+];
+const cases=[
+ {title:'سرقة مخطوطة القمر',place:'متحف الآثار — الجناح الشرقي',story:'اختفت مخطوطة نادرة من خزنة زجاجية مغلقة. لم يُكسر الزجاج، ولم يغادر أحد المبنى قبل إغلاق البوابة. أمامك ستة آثار، وثلاث روايات متعارضة.',suspects:[['salma','سلمى — أمينة المعرض'],['omar','عمر — المصور'],['nada','ندى — مرممة الآثار']],motives:[['debt','تسديد دين قديم'],['revenge','انتقام شخصي'],['sale','بيع المخطوطة سرًا']],culprit:'salma',motive:'debt',clues:[
+  {id:'lock',place:'الخزنة',tag:'مسرح الجريمة',title:'قفل بلا خدش',body:'فحص الخزنة أكد أن القفل فُتح بالرمز الصحيح. لا توجد أي علامة اقتحام.'},
+  {id:'code',place:'سجل الأمن',tag:'سجل إلكتروني',title:'الرمز 2714',body:'تم إدخال الرمز 2714 عند 21:17. سجل الإدارة يثبت أن أمينة المعرض وحدها استلمت الرمز الجديد.'},
+  {id:'coat',place:'الممر الشرقي',tag:'كاميرا مراقبة',title:'معطف رمادي',body:'ظهرت شخصية بمعطف رمادي قرب الخزنة. كاميرا المكتب تظهر المعطف نفسه على علاقة داخل مكتب سلمى.'},
+  {id:'debt',place:'مكتب الإدارة',tag:'مستند مالي',title:'إنذار سداد',body:'خطاب من البنك يطالب سلمى بسداد مبلغ كبير قبل نهاية الأسبوع، وإلا سيبدأ الحجز على ممتلكاتها.'},
+  {id:'alibi',place:'بوابة الخروج',tag:'توقيت متناقض',title:'خروج متأخر',body:'قالت سلمى إنها غادرت 20:50، لكن سجل البوابة يسجل مرور بطاقتها 21:34 بعد اختفاء المخطوطة.'},
+  {id:'photo',place:'استوديو التصوير',tag:'شهادة شاهد',title:'عمر في الصورة',body:'صور عمر الخام تحمل بيانات وقت متصلة من 21:05 إلى 21:29 داخل الاستوديو، وتظهره في أكثر من لقطة.'}
+ ],pairs:[['lock','code','الخزنة فُتحت بمعلومة داخلية لا باقتحام'],['code','alibi','من امتلك الرمز وكان موجودًا وقت فتح الخزنة؟'],['debt','alibi','الدافع المالي يتزامن مع فرصة التنفيذ'],['coat','alibi','المعطف يربط المشهد بمكتب سلمى']],explain:'سلمى امتلكت رمز الخزنة، وكانت لا تزال داخل المبنى بعد الوقت الذي ادعت فيه المغادرة، كما أن إنذار الدين يقدم دافعًا واضحًا.'},
+ {title:'لغز الجناح 407',place:'فندق أوريون — الطابق الرابع',story:'انقطع التيار لدقيقتين، وبعد عودته اختفى مفتاح سيارة نادرة من جناح مغلق. لا توجد آثار كسر. عليك تحديد من استغل الانقطاع ولماذا.',suspects:[['fadi','فادي — مدير الفندق'],['leila','ليلى — مسؤولة الاستقبال'],['tarek','طارق — النزيل المجاور']],motives:[['blackmail','ابتزاز صاحب السيارة'],['debt','دين مستحق'],['jealousy','غيرة ومنافسة']],culprit:'leila',motive:'blackmail',clues:[
+  {id:'power',place:'غرفة الكهرباء',tag:'تقرير فني',title:'انقطاع مُدبّر',body:'قاطع الطابق الرابع فُصل يدويًا، بينما بقية الفندق لم تتأثر.'},
+  {id:'key',place:'مكتب الاستقبال',tag:'سجل المفاتيح',title:'نسخة احتياطية',body:'نسخة المفتاح الاحتياطية سُجلت باسم مسؤولة الاستقبال قبل يومين دون توقيع المدير.'},
+  {id:'call',place:'سجل الهاتف',tag:'مكالمة قصيرة',title:'اتصال قبل الانقطاع',body:'مكالمة من هاتف الاستقبال إلى رقم مجهول قبل انقطاع الكهرباء بثلاث دقائق.'},
+  {id:'note',place:'درج المكتب',tag:'ورقة ممزقة',title:'رسالة تهديد',body:'ورقة تطالب مالك السيارة بدفع مبلغ مقابل عدم نشر صور محرجة تخصه.'},
+  {id:'camera',place:'ممر الخدمة',tag:'كاميرا جانبية',title:'بطاقة موظف',body:'بطاقة ليلى مرت من باب الخدمة أثناء الانقطاع، ولم تسجل بطاقة فادي أي حركة.'},
+  {id:'tarek',place:'الجناح 408',tag:'شهادة نزيل',title:'طارق لم يتحرك',body:'كاميرا المصعد وسجل خدمة الغرف يؤكدان بقاء طارق في جناحه طوال فترة الانقطاع.'}
+ ],pairs:[['power','camera','حركة بطاقة الموظف تزامنت مع فصل القاطع'],['key','camera','النسخة الاحتياطية منحت فرصة الدخول'],['call','note','الاتصال يسبق تنفيذ التهديد مباشرة'],['note','key','الابتزاز يفسر سرقة المفتاح بدل بيعه']],explain:'ليلى امتلكت نسخة المفتاح، تحركت في ممر الخدمة وقت الانقطاع، ورسالة التهديد تفسر الدافع.'},
+ {title:'آخر قطار إلى الشمال',place:'محطة القطار المركزية',story:'اختفت حقيبة تحتوي على وثائق سرية من عربة متوقفة. ثلاثة أشخاص اقتربوا من الرصيف، لكن واحدًا فقط امتلك الوقت والوسيلة والدافع.',suspects:[['mazen','مازن — عامل الصيانة'],['rana','رنا — الصحفية'],['hossam','حسام — مسؤول الشحن']],motives:[['leak','تسريب الوثائق'],['money','مقابل مالي'],['cover','إخفاء خطأ مهني']],culprit:'hossam',motive:'money',clues:[
+  {id:'seal',place:'العربة 6',tag:'فحص مادي',title:'ختم سليم',body:'الختم الخارجي سليم، لكن سجل الشحن يوضح أن الحقيبة نُقلت قبل وضع الختم النهائي.'},
+  {id:'manifest',place:'مكتب الشحن',tag:'مستند حركة',title:'تعديل في القائمة',body:'تم تعديل وزن الشحنة يدويًا بواسطة حساب مسؤول الشحن قبل وصول القطار.'},
+  {id:'glove',place:'رصيف 3',tag:'أثر مادي',title:'قفاز زيتي',body:'قفاز عليه زيت صناعي من نفس النوع المستخدم في غرفة معدات الشحن.'},
+  {id:'payment',place:'مقهى المحطة',tag:'تحويل مالي',title:'دفعة غير معتادة',body:'وصل تحويل مالي إلى حساب حسام في نفس يوم تعديل قائمة الشحن.'},
+  {id:'press',place:'بوابة الصحافة',tag:'سجل دخول',title:'رنا خارج المحطة',body:'بطاقة الصحفية رنا سُجلت عند بوابة الصحافة الخارجية طوال فترة توقف العربة.'},
+  {id:'repair',place:'ورشة الصيانة',tag:'تقرير فني',title:'مازن في الورشة',body:'تقرير جهاز اللحام وسجل الورشة يثبتان عمل مازن داخل الورشة وقت اختفاء الحقيبة.'}
+ ],pairs:[['seal','manifest','التلاعب حصل قبل الختم النهائي'],['manifest','payment','تعديل الشحنة تزامن مع دفعة مالية'],['glove','manifest','أثر معدات الشحن يربط التنفيذ بالمكتب'],['payment','seal','المقابل المالي يفسر نقل الحقيبة سرًا']],explain:'حسام عدّل قائمة الشحن قبل الختم، ووصلته دفعة مالية في نفس اليوم، بينما تؤكد السجلات استبعاد مازن ورنا.'}
+];
+let user=null,profile=null,room=null,roomChannel=null,roomMode=null,selectedClues=[],busy=false,toastTimer=null,localAgentLocation=null,resolving=new Set(),ticker=null;
+function toast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600)}
+function setConnection(online,label){$('connectionDot').classList.toggle('online',!!online);$('connectionText').textContent=label}
+function secretKey(kind){return 'lames-playzone-'+kind+'-'+room.id+'-'+user.id}
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function me(){return user?.id||null}
+function player(id){return room?.state?.players?.find(p=>p.id===id)||{id,name:'لاعب لميس'}}
+function playerName(id){return safe(player(id).name)}
+function otherId(){if(!room)return null;return room.host_id===me()?room.guest_id:room.host_id}
+function myRole(){if(!room)return '';if(room.state.mode==='agent')return me()===room.state.agentId?'agent':'hunter';return ''}
+function currentMode(){return modes[room?.state?.mode]||modes.case}
+function caseFile(){return cases[room?.state?.caseIndex||0]}
+function showHome(){if(roomChannel){db.removeChannel(roomChannel);roomChannel=null}room=null;roomMode=null;selectedClues=[];$('roomView').style.display='none';$('homeView').style.display='block';if(ticker){clearInterval(ticker);ticker=null}history.replaceState({},'',location.pathname)}
+function showRoom(){ $('homeView').style.display='none';$('roomView').style.display='block';window.scrollTo({top:0,behavior:'smooth'})}
+function renderPlayers(){
+ if(!room)return;
+ const s=room.state||{},ps=s.players||[];
+ const p1=ps[0]||{id:room.host_id,name:'المضيف'},p2=ps[1]||{id:room.guest_id,name:'في انتظار اللاعب'};
+ const score=s.scores||{};
+ $('playersBar').innerHTML='<div class="player-box"><small>'+(p1.id===me()?'أنت':'المنافس')+'</small><b>'+safe(p1.name)+'</b><strong>'+(score[p1.id]||0)+' نقطة</strong></div><div class="vs">VS</div><div class="player-box"><small>'+(p2.id===me()?'أنت':p2.id?'المنافس':'بانتظار الانضمام')+'</small><b>'+safe(p2.name)+'</b><strong>'+(score[p2.id]||0)+' نقطة</strong></div>';
+}
+function updateHeader(){
+ if(!room)return;
+ const m=currentMode();$('roomGlyph').textContent=m.glyph;$('roomGameTitle').textContent=m.title;$('roomSubtitle').textContent=m.subtitle;$('roomCodeLabel').textContent=room.room_code;
+}
+function inviteUrl(){return location.origin+location.pathname+'?room='+room.room_code}
+async function copyText(value){try{await navigator.clipboard.writeText(value);toast('اتنسخ بنجاح. ابعته لمنافسك.')}catch{const t=document.createElement('textarea');t.value=value;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove();toast('اتنسخ بنجاح.')}}
+function roomCode(){const chars='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<6;i++)s+=chars[Math.floor(Math.random()*chars.length)];return s}
+function initialState(mode){
+ const base={version:1,mode:mode,phase:'waiting',players:[{id:me(),name:profile?.display_name||user.user_metadata?.display_name||'محقق لميس'}],scores:{[me()]:0},createdAt:new Date().toISOString()};
+ if(mode==='case'){base.caseIndex=Math.floor(Math.random()*cases.length);base.evidence={};base.links={};base.verdicts={};base.phase='waiting'}
+ if(mode==='cipher'){base.codes={};base.guesses=[];base.guessCounts={};base.turnUserId=null;base.winnerId=null}
+ if(mode==='agent'){base.agentId=me();base.hunterId=null;base.round=1;base.maxRounds=5;base.agentCommit=null;base.scan=null;base.clueLog=[];base.phase='waiting';base.winnerId=null}
+ return base;
+}
+async function createRoom(mode){
+ if(busy)return;busy=true;
+ try{
+  const state=initialState(mode);let created=null,lastError=null;
+  for(let n=0;n<5&&!created;n++){
+   const code=roomCode();
+   const {data,error}=await db.from('lames_game_rooms').insert({game_key:'playzone_'+mode,room_code:code,host_id:me(),turn_user_id:me(),status:'waiting',state}).select('*').single();
+   if(!error)created=data;else{lastError=error;if(error.code!=='23505')break}
+  }
+  if(!created)throw lastError||new Error('تعذر إنشاء الغرفة.');
+  await attachRoom(created);toast('الغرفة جاهزة. ابعت الكود للمنافس.');
+ }catch(e){toast(e.message||'حصل خطأ أثناء إنشاء الغرفة.')}finally{busy=false}
+}
+async function joinRoom(code){
+ if(busy)return;busy=true;
+ try{
+  code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');
+  if(code.length!==6)throw new Error('اكتب كود الغرفة المكوّن من 6 رموز.');
+  const {data,error}=await db.rpc('lames_join_game_room',{p_room_code:code});
+  if(error)throw error;
+  if(data?.error)throw new Error(data.error);
+  if(!data?.id)throw new Error('الغرفة غير متاحة أو ممتلئة.');
+  const {data:row,error:readError}=await db.from('lames_game_rooms').select('*').eq('id',data.id).single();
+  if(readError)throw readError;
+  const state=clone(row.state||{});state.players=state.players||[];
+  if(!state.players.some(p=>p.id===me()))state.players.push({id:me(),name:profile?.display_name||user.user_metadata?.display_name||'لاعب لميس'});
+  if(state.mode==='agent'){state.hunterId=me();state.phase='move'}
+  else if(state.mode==='cipher'){state.phase='setup'}
+  else if(state.mode==='case'){state.phase='playing'}
+  const {data:updated,error:updateError}=await db.from('lames_game_rooms').update({state:state,status:'playing'}).eq('id',row.id).select('*').single();
+  if(updateError)throw updateError;
+  await attachRoom(updated);toast('دخلت المواجهة. بالتوفيق!');
+ }catch(e){toast(e.message||'تعذر الانضمام للغرفة.')}finally{busy=false}
+}
+async function attachRoom(row){
+ if(roomChannel){db.removeChannel(roomChannel);roomChannel=null}
+ room=row;roomMode=row.state?.mode;selectedClues=[];
+ showRoom();updateHeader();renderRoom();
+ roomChannel=db.channel('playzone-room-'+row.id).on('postgres_changes',{event:'UPDATE',schema:'public',table:'lames_game_rooms',filter:'id=eq.'+row.id},payload=>{
+  if(!payload.new)return;room=payload.new;updateHeader();renderRoom();resolvePending();
+ }).subscribe(status=>{if(status==='SUBSCRIBED')setConnection(true,'مباشر');else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT')setConnection(false,'إعادة اتصال')});
+ const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',row.id).maybeSingle();if(latest){room=latest;renderRoom();resolvePending()}
+ if(room.state?.mode==='cipher')restoreCodePrompt();
+ if(room.state?.mode==='agent')restoreAgentLocation();
+ resolvePending();
+ if(ticker)clearInterval(ticker);ticker=setInterval(()=>{if(room)updateClock()},1000);
+}
+async function mutateState(mutator,extra){
+ if(!room)throw new Error('الغرفة غير مفتوحة.');
+ for(let attempt=0;attempt<5;attempt++){
+  const {data:current,error:readError}=await db.from('lames_game_rooms').select('*').eq('id',room.id).single();
+  if(readError)throw readError;
+  const next=clone(current.state||{});const result=mutator(next,current);
+  if(result===false){room=current;return current}
+  const patch={state:next};
+  if(extra)Object.assign(patch,typeof extra==='function'?extra(next,current)||{}:extra);
+  const query=db.from('lames_game_rooms').update(patch).eq('id',room.id).eq('updated_at',current.updated_at).select('*').maybeSingle();
+  const {data,error}=await query;
+  if(error)throw error;
+  if(data){room=data;renderRoom();return data}
+ }
+ throw new Error('فيه تحديث حصل في نفس اللحظة. جرّب مرة تانية.');
+}
+function renderRoom(){
+ if(!room)return;
+ updateHeader();renderPlayers();
+ const s=room.state||{};
+ $('bannerTitle').textContent=s.phase==='finished'?'انتهت المواجهة':s.phase==='waiting'?'الغرفة جاهزة — في انتظار المنافس':'المواجهة شغالة';
+ $('bannerText').textContent=s.phase==='waiting'?'ابعت كود الغرفة أو رابط الدعوة للاعب الثاني.':s.phase==='finished'?'شوف النتيجة النهائية وسجل الجولة.':'كل حركة بتتسجل مباشرة بين الجهازين.';
+ if(!room.guest_id){$('gameContent').innerHTML='<div class="waiting-box"><div class="waiting-ring">⌘</div><h3>مستنيين اللاعب الثاني</h3><p>الغرفة اتعملت بنجاح. شارك الكود اللي فوق مع صاحبك، أول ما يدخل هتبدأ اللعبة تلقائيًا.</p><button class="primary" onclick="document.getElementById(\\'copyInvite\\').click()">نسخ رابط الدعوة</button></div>';return}
+ if(s.phase==='finished'){renderFinished();return}
+ if(s.mode==='case')renderCase();
+ else if(s.mode==='cipher')renderCipher();
+ else if(s.mode==='agent')renderAgent();
+}
+function renderFinished(){
+ const s=room.state||{},winner=s.winnerId,score=s.scores||{};
+ let title=winner?playerName(winner)+' كسب الجولة':'تعادل مستحق';
+ if(s.mode==='agent')title=winner?(winner===s.agentId?'العميل هرب من المدينة':'المطارد قبض على العميل'):'المطاردة انتهت بالتعادل';
+ if(s.mode==='cipher'&&s.winnerId)title=playerName(winner)+' كسر الشفرة';
+ if(s.mode==='case'&&s.winnerId)title=playerName(winner)+' حل القضية أولًا';
+ $('gameContent').innerHTML='<div class="result-banner"><div class="trophy">✦</div><h2>'+safe(title)+'</h2><p>النتيجة النهائية محفوظة في غرفة لميس. تقدروا تبدأوا مواجهة جديدة من الصفحة الرئيسية.</p></div><div class="panel-card"><div class="kicker">FINAL SCORE</div><div class="players-bar"><div class="player-box"><small>'+playerName(room.host_id)+'</small><strong>'+(score[room.host_id]||0)+' نقطة</strong></div><div class="vs">VS</div><div class="player-box"><small>'+playerName(room.guest_id)+'</small><strong>'+(score[room.guest_id]||0)+' نقطة</strong></div></div><button class="primary" onclick="document.getElementById(\\'leaveRoom\\').click()">العودة إلى الألعاب</button></div>';
+}
+function renderCase(){
+ const s=room.state,file=caseFile(),id=me(),mine=s.evidence?.[id]||[],links=s.links?.[id]||[],verdict=s.verdicts?.[id];
+ if(s.phase==='waiting')return;
+ let html='<div class="game-layout"><div class="game-main">';
+ html+='<div class="panel-card"><div class="kicker">ACTIVE INVESTIGATION · CASE '+String((s.caseIndex||0)+1).padStart(2,'0')+'</div><h3>'+safe(file.title)+'</h3><p><b>'+safe(file.place)+'</b><br>'+safe(file.story)+'</p><div class="action-row"><span class="evidence-pill">الأدلة المكتشفة: '+mine.length+'/4</span><span class="evidence-pill">روابط منطقية: '+links.filter(x=>x.good).length+'</span></div></div>';
+ html+='<div class="panel-card"><div class="kicker">INVESTIGATION LOCATIONS</div><h3>افتح أماكن التحقيق</h3><p>اختر أربع قرائن فقط. اقرأ التفاصيل، وبعدها اربط دليلين بينهم علاقة منطقية.</p><div class="clue-grid">';
+ file.clues.forEach((c,i)=>{const opened=mine.includes(c.id),selected=selectedClues.includes(c.id);html+='<button class="clue '+(opened?'open ':'')+(selected?'selected':'')+'" data-clue="'+c.id+'" '+(!opened&&mine.length>=4||verdict?'disabled':'')+'><span class="lock">'+(opened?'✓':String(i+1).padStart(2,'0'))+'</span><small>'+safe(c.place)+' · '+safe(c.tag)+'</small><b>'+safe(opened?c.title:'قرينة مغلقة')+'</b><p>'+safe(opened?c.body:'اضغط للكشف عن محتوى الدليل.')+'</p></button>'});
+ html+='</div></div>';
+ html+='<div class="panel-card"><div class="kicker">EVIDENCE BOARD</div><h3>لوحة ربط الأدلة</h3><p>حدد دليلين من الأدلة التي جمعتها، ثم اضغط «اربط الدليلين». الرابط الصحيح يضيف نقاطًا لتقييمك.</p><div class="evidence-list">';
+ mine.forEach(cid=>{const c=file.clues.find(x=>x.id===cid);html+='<button class="evidence-pill '+(selectedClues.includes(cid)?'active':'')+'" data-select-clue="'+cid+'">'+safe(c?.title||cid)+'</button>'});
+ html+='</div><div class="action-row"><button class="primary" id="linkClues" '+(selectedClues.length!==2||verdict?'disabled':'')+'>اربط الدليلين المحددين</button><button class="secondary" id="clearSelection">إلغاء التحديد</button></div><div class="log-list">';
+ links.forEach((l,i)=>{html+='<div class="log-item"><i>'+(l.good?'✓':'×')+'</i><p>'+safe(l.note)+(l.good?' · +20 نقطة':' · رابط غير صحيح')+'</p></div>'});
+ html+='</div><div class="feedback" id="caseFeedback"></div></div>';
+ html+='<div class="panel-card"><div class="kicker">FINAL DEDUCTION</div><h3>قدّم اتهامك النهائي</h3><p>مش المطلوب تجمع أدلة أكتر؛ المطلوب توصل للشخص والدافع الصح من القرائن اللي معاك.</p><div class="form-grid"><div class="field"><label>مين المسؤول؟</label><select id="suspectChoice"><option value="">اختر المشتبه به</option>'+file.suspects.map(x=>'<option value="'+x[0]+'">'+safe(x[1])+'</option>').join('')+'</select></div><div class="field"><label>إيه الدافع؟</label><select id="motiveChoice"><option value="">اختر الدافع</option>'+file.motives.map(x=>'<option value="'+x[0]+'">'+safe(x[1])+'</option>').join('')+'</select></div></div><div class="action-row"><button class="primary" id="submitVerdict" '+(verdict?'disabled':'')+'>تأكيد الاتهام</button></div><div class="feedback">'+(verdict?'تم تسجيل اتهامك. '+(verdict.correct?'استنتاج صحيح':'الاستنتاج غير صحيح')+' — '+verdict.score+' نقطة. في انتظار منافسك.':'الحد الأدنى للاستنتاج: 3 أدلة مفتوحة.')+'</div></div>';
+ html+='</div><aside class="side-panel"><h4>ملف المحققين</h4>'+[room.host_id,room.guest_id].map(pid=>'<div class="side-player"><span>'+(pid===id?'أنت · ':'')+playerName(pid)+'</span><b>'+(s.scores?.[pid]||0)+'</b></div>').join('')+'<h4 style="margin-top:18px">ملخص القضية</h4><div class="side-player"><span>الأدلة المتاحة</span><b>6</b></div><div class="side-player"><span>أقصى أدلة لكل لاعب</span><b>4</b></div><div class="side-player"><span>نقاط الرابط الصحيح</span><b>20</b></div><div class="side-player"><span>نقاط الحل الصحيح</span><b>120</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">كل لاعب يحقق بشكل مستقل. أدلتك وروابطك لا تظهر لمنافسك قبل نهاية القضية.</p></aside></div>';
+ $('gameContent').innerHTML=html;
+ document.querySelectorAll('[data-clue]').forEach(b=>b.onclick=()=>openClue(b.dataset.clue));
+ document.querySelectorAll('[data-select-clue]').forEach(b=>b.onclick=()=>{const cid=b.dataset.selectClue;selectedClues=selectedClues.includes(cid)?selectedClues.filter(x=>x!==cid):selectedClues.length<2?[...selectedClues,cid]:[selectedClues[1],cid];renderCase()});
+ $('clearSelection').onclick=()=>{selectedClues=[];renderCase()};
+ $('linkClues').onclick=linkClues;$('submitVerdict').onclick=submitVerdict;
+}
+async function openClue(clueId){
+ const file=caseFile(),clue=file.clues.find(x=>x.id===clueId);if(!clue)return;
+ try{await mutateState(s=>{s.evidence=s.evidence||{};s.evidence[me()]=s.evidence[me()]||[];if(s.evidence[me()].includes(clueId)||s.evidence[me()].length>=4||s.verdicts?.[me()])return false;s.evidence[me()].push(clueId)});selectedClues=[];toast('تمت إضافة القرينة إلى ملفك.')}catch(e){toast(e.message)}
+}
+async function linkClues(){
+ if(selectedClues.length!==2)return;
+ const pair=[...selectedClues].sort().join('|'),file=caseFile(),valid=file.pairs.find(x=>[...x.slice(0,2)].sort().join('|')===pair);
+ try{
+  await mutateState(s=>{s.links=s.links||{};s.links[me()]=s.links[me()]||[];if(s.verdicts?.[me()]||s.links[me()].some(x=>x.pair===pair))return false;const good=!!valid;s.links[me()].push({pair,good,note:valid?valid[2]:'الدليلان لا يثبتان علاقة سببية مباشرة'});s.scores=s.scores||{};s.scores[me()]=(s.scores[me()]||0)+(good?20:0)});
+  selectedClues=[];toast(valid?'ربط منطقي صحيح · +20 نقطة':'الرابط غير كافٍ لإثبات العلاقة.');
+ }catch(e){toast(e.message)}
+}
+async function submitVerdict(){
+ const suspect=$('suspectChoice').value,motive=$('motiveChoice').value;if(!suspect||!motive){toast('اختار المشتبه به والدافع الأول.');return}
+ const file=caseFile();const correct=suspect===file.culprit&&motive===file.motive;
+ try{
+  await mutateState(s=>{s.verdicts=s.verdicts||{};if(s.verdicts[me()])return false;const goodLinks=(s.links?.[me()]||[]).filter(x=>x.good).length;const score=correct?120+goodLinks*20:0;s.verdicts[me()]={suspect:suspect,motive:motive,correct:correct,score:score,at:new Date().toISOString()};s.scores=s.scores||{};s.scores[me()]=(s.scores[me()]||0)+score;const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.verdicts[x])){s.phase='finished';const a=s.scores[ids[0]]||0,b=s.scores[ids[1]]||0;s.winnerId=a===b?null:a>b?ids[0]:ids[1]}},{status:(next)=>next.phase==='finished'?'finished':'playing',winner_id:(next)=>next.winnerId||null});
+  toast(correct?'استنتاج صحيح! اتسجلت نقاطك.':'الاتهام مش صحيح. اتسجلت المحاولة.');
+ }catch(e){toast(e.message)}
+}
+function renderCipher(){
+ const s=room.state,id=me(),op=otherId(),ready=!!s.codes?.[id]?.ready,opReady=!!s.codes?.[op]?.ready,secret=localStorage.getItem(secretKey('cipher')),guesses=s.guesses||[],count=s.guessCounts||{},finished=s.phase==='finished';
+ let html='<div class="game-layout"><div class="game-main">';
+ html+='<div class="panel-card"><div class="kicker">PRIVATE CODE PROTOCOL</div><h3>كل لاعب بيخفي رمزًا سريًا</h3><p>اختار 4 أرقام مختلفة وخليها سر. منافسك هيحاول يخمنها، وجهازك هو اللي بيحسب له عدد الأرقام الصحيحة في مكانها وعدد الأرقام الصحيحة في مكان غلط. الرمز نفسه مش بيتبعت لقاعدة البيانات.</p><div class="action-row"><span class="evidence-pill">'+(ready&&secret?'رمزك محفوظ على جهازك ✓':'لازم تثبت رمزك السري')+'</span><span class="evidence-pill">'+(opReady?'المنافس جهّز رمزه ✓':'في انتظار رمز المنافس')+'</span></div></div>';
+ if(!finished&&(!ready||!secret)){
+  html+='<div class="panel-card"><div class="kicker">SET YOUR SECRET</div><h3>ثبّت رمزك الخاص</h3><p>اكتب أربعة أرقام مختلفة. احتفظ بها في ذاكرتك؛ مش هتظهر تاني على الشاشة.</p><div class="field"><label>الرمز السري</label><input id="secretCode" class="code-input" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off"></div><button class="primary" id="saveSecret">تثبيت الرمز</button><div class="feedback" id="cipherFeedback"></div></div>';
+ }else if(!finished&&s.phase==='setup'){
+  html+='<div class="waiting-box"><div class="waiting-ring">⌘</div><h3>الرموز اتجهزت؟</h3><p>أنت جاهز. أول ما المنافس يثبت رمزه، هتبدأ المحاولات بالتبادل تلقائيًا.</p></div>';
+ }
+ if(!finished&&s.phase==='playing'){
+  const myTurn=s.turnUserId===id;
+  html+='<div class="panel-card"><div class="kicker">BREAK THE CODE</div><h3>'+(myTurn?'دورك — حاول تكسر الرمز':'استعد — المنافس بيحاول يكسر رمزك')+'</h3><p>'+(myTurn?'اكتب تخمينًا من أربعة أرقام مختلفة. كل محاولة تكشف لك عدد الأرقام في أماكنها الصحيحة والأرقام الموجودة في مكان آخر.':'منافسك أرسل محاولة. جهازك هيحسب النتيجة تلقائيًا من الرمز المحفوظ عندك.')+'</p><div class="action-row"><span class="evidence-pill">محاولاتك: '+(count[id]||0)+'/8</span><span class="evidence-pill">محاولات المنافس: '+(count[op]||0)+'/8</span></div>';
+  if(myTurn&&(count[id]||0)<8)html+='<div class="field"><label>تخمينك</label><input id="guessCode" class="code-input" inputmode="numeric" maxlength="4" placeholder="0000" autocomplete="off"></div><button class="primary" id="sendGuess">إرسال المحاولة</button>';
+  else html+='<div class="feedback">'+(myTurn?'استهلكت محاولاتك الثمانية. انتظر نتيجة المنافس.':'الدور الحالي للمنافس.')+'</div>';
+  html+='</div>';
+ }
+ html+='<div class="panel-card"><div class="kicker">ATTEMPT HISTORY</div><h3>سجل المحاولات</h3><div class="code-history">';
+ guesses.slice().reverse().forEach(g=>{const label=g.by===id?'أنت':'المنافس';html+='<div class="guess-row '+(g.status==='pending'?'pending':'')+'"><small>'+label+'</small><b>'+safe(g.guess)+'</b><span>'+(g.status==='pending'?'جاري التحليل…':g.bulls+' في مكانها · '+g.cows+' في مكان آخر')+'</span></div>'});
+ if(!guesses.length)html+='<p style="font-size:11px;color:#98a9ba">مفيش محاولات لسه. أول تخمين هيبدأ السجل.</p>';
+ html+='</div></div></div><aside class="side-panel"><h4>قواعد غرفة الشفرات</h4><div class="side-player"><span>طول الرمز</span><b>4</b></div><div class="side-player"><span>أرقام متكررة</span><b>ممنوع</b></div><div class="side-player"><span>محاولات لكل لاعب</span><b>8</b></div><div class="side-player"><span>كل رقم صحيح بمكانه</span><b>أخضر</b></div><div class="side-player"><span>رقم صحيح بمكان خطأ</span><b>ذهبي</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">مهم: الرمز السري يظل على جهاز صاحبه فقط. اللي بيتشارك هو التخمين ونتيجته، مش الرمز.</p></aside></div>';
+ $('gameContent').innerHTML=html;
+ if($('saveSecret'))$('saveSecret').onclick=saveSecret;
+ if($('sendGuess'))$('sendGuess').onclick=sendGuess;
+}
+function validCode(code){return /^\d{4}$/.test(code)&&new Set(code.split('')).size===4}
+function hashText(text){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(text)).then(buf=>Array.from(new Uint8Array(buf)).map(x=>x.toString(16).padStart(2,'0')).join(''))}
+async function saveSecret(){
+ const code=$('secretCode').value.trim();if(!validCode(code)){toast('اكتب 4 أرقام مختلفة من غير تكرار.');return}
+ const salt=uid();localStorage.setItem(secretKey('cipher'),code);localStorage.setItem(secretKey('cipher-salt'),salt);
+ const commit=await hashText(room.id+'|'+me()+'|'+salt+'|'+code);
+ try{await mutateState(s=>{s.codes=s.codes||{};s.codes[me()]={ready:true,commit:commit};const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.codes[x]?.ready)){s.phase='playing';s.turnUserId=room.host_id}});toast('اتثبت الرمز السري. احتفظ بيه!')}catch(e){toast(e.message)}
+}
+function restoreCodePrompt(){
+ if(!room||room.state?.mode!=='cipher')return;
+ const code=localStorage.getItem(secretKey('cipher'));
+ if(code&&validCode(code)&&!room.state.codes?.[me()]?.ready)saveSecretSilent(code).catch(()=>{});
+}
+async function saveSecretSilent(code){
+ const salt=localStorage.getItem(secretKey('cipher-salt'))||uid();localStorage.setItem(secretKey('cipher-salt'),salt);
+ const commit=await hashText(room.id+'|'+me()+'|'+salt+'|'+code);
+ await mutateState(s=>{s.codes=s.codes||{};s.codes[me()]={ready:true,commit:commit};const ids=[room.host_id,room.guest_id];if(ids.every(x=>s.codes[x]?.ready)){s.phase='playing';s.turnUserId=room.host_id}});
+}
+async function sendGuess(){
+ const guess=$('guessCode').value.trim();if(!validCode(guess)){toast('التخمين لازم يكون 4 أرقام مختلفة.');return}
+ try{await mutateState(s=>{if(s.phase!=='playing'||s.turnUserId!==me()||(s.guessCounts?.[me()]||0)>=8)return false;s.guesses=s.guesses||[];s.guesses.push({id:uid(),by:me(),target:otherId(),guess:guess,status:'pending',at:new Date().toISOString()})});toast('وصل التخمين. مستني تحليل الجهاز الثاني.')}catch(e){toast(e.message)}
+}
+function scoreGuess(secret,guess){let bulls=0,cows=0;for(let i=0;i<4;i++){if(secret[i]===guess[i])bulls++;else if(secret.includes(guess[i]))cows++}return{bulls,cows}}
+async function resolvePending(){
+ if(!room||room.state?.mode!=='cipher'||room.state.phase!=='playing')return;
+ const pending=(room.state.guesses||[]).find(g=>g.status==='pending'&&g.target===me());
+ if(!pending||resolving.has(pending.id))return;
+ const secret=localStorage.getItem(secretKey('cipher'));if(!validCode(secret||'')){toast('أعد إدخال الرمز السري المحفوظ على جهازك لاستكمال الجولة.');return}
+ resolving.add(pending.id);
+ try{
+  const result=scoreGuess(secret,pending.guess);
+  await mutateState(s=>{
+   const g=(s.guesses||[]).find(x=>x.id===pending.id);if(!g||g.status!=='pending')return false;
+   g.status='answered';g.bulls=result.bulls;g.cows=result.cows;s.guessCounts=s.guessCounts||{};s.guessCounts[g.by]=(s.guessCounts[g.by]||0)+1;
+   if(result.bulls===4){s.phase='finished';s.winnerId=g.by;s.scores=s.scores||{};s.scores[g.by]=(s.scores[g.by]||0)+200+Math.max(0,8-(s.guessCounts[g.by]||0))*15}
+   else if((s.guessCounts[room.host_id]||0)>=8&&(s.guessCounts[room.guest_id]||0)>=8){s.phase='finished';s.winnerId=null}
+   else{s.turnUserId=g.by===room.host_id?room.guest_id:room.host_id}
+  },(s)=>({status:s.phase==='finished'?'finished':'playing',winner_id:s.winnerId||null}));
+ }catch(e){toast(e.message)}finally{resolving.delete(pending.id)}
+}
+function renderAgent(){
+ const s=room.state,id=me(),agent=s.agentId,hunter=s.hunterId,role=myRole(),isAgent=role==='agent',finished=s.phase==='finished',loc=localAgentLocation;
+ let html='<div class="game-layout"><div class="game-main">';
+ html+='<div class="panel-card"><div class="kicker">NIGHT CITY · ROUND '+s.round+' / '+s.maxRounds+'</div><h3>'+(isAgent?'أنت العميل — تحرك من غير ما تتكشف':'أنت المطارد — حدد مكان العميل')+'</h3><p>'+(isAgent?'اختار مكانك السري. بعد كل محاولة من المطارد، لازم تتحرك لحي مجاور قبل الجولة التالية. موقعك الحقيقي لا يظهر على الخريطة المشتركة.':'العميل بيتحرك سرًا بين الأحياء. اختار حي واحد للتفتيش في كل جولة، واستفد من إشارات القرب والبعد اللي هتظهر بعد التفتيش.')+'</p><div class="action-row"><span class="evidence-pill">دورك: '+(isAgent?'الاختباء والحركة':'التفتيش')+'</span><span class="evidence-pill">الجولات المتبقية: '+Math.max(0,s.maxRounds-s.round+1)+'</span></div></div>';
+ if(isAgent){
+  const pending=s.agentCommit?.round===s.round&&s.agentCommit?.ready;
+  const allowed=loc?districts.filter(d=>Math.abs(d.x-loc.x)+Math.abs(d.y-loc.y)===1):districts;
+  html+='<div class="panel-card"><div class="kicker">PRIVATE MOVEMENT</div><h3>'+(pending?'أنت مختبئ في مكانك الحالي':'اختر الحي السري التالي')+'</h3><p>'+(pending?'الموقع متخزن عندك فقط. انتظر المطارد يختار مكان التفتيش.':'اختار أي حي في أول جولة، وبعدها اتحرك لحي ملاصق لمكانك السابق.')+'</p><div class="map-grid">';
+  districts.forEach(d=>{const ok=allowed.some(x=>x.id===d.id);html+='<button class="district '+(!ok?'disabled ':'')+(loc?.id===d.id?'selected':'')+'" data-agent-move="'+d.id+'" '+(!ok||pending?'disabled':'')+'><b>'+d.name+'</b><small>'+d.sub+'</small></button>'});
+  html+='</div><div class="feedback" id="agentFeedback">'+(pending?'تم تأمين الحركة. موقعك غير ظاهر للمطارد.':'اختار مكانك، وخلي بالك من الأحياء اللي اتفتشت قبل كده.')+'</div></div>';
+ }else{
+  html+='<div class="panel-card"><div class="kicker">CITY SEARCH MAP</div><h3>'+(s.agentCommit?.ready?'اختار الحي اللي هتفتشه':'العميل بيجهز حركته')+'</h3><p>'+(s.agentCommit?.ready?'حدد حيًا واحدًا. مش هتقدر تغيّر اختيارك بعد الإرسال.':'انتظر العميل يختار مكانه السري.')+'</p><div class="map-grid">';
+  districts.forEach(d=>{const scanned=(s.clueLog||[]).some(x=>x.scan===d.id);html+='<button class="district '+(scanned?'disabled ':'')+'" data-agent-scan="'+d.id+'" '+(!s.agentCommit?.ready||s.scan||scanned?'disabled':'')+'><b>'+d.name+'</b><small>'+(scanned?'تم تفتيشه':'اضغط للتفتيش')+'</small></button>'});
+  html+='</div><div class="feedback">'+(s.scan?'تم إرسال التفتيش. انتظر نتيجة المطاردة.':s.agentCommit?.ready?'اختار حيًا واحدًا للتفتيش.':'العميل لم يثبت مكانه بعد.')+'</div></div>';
+ }
+ html+='<div class="panel-card"><div class="kicker">FIELD INTELLIGENCE</div><h3>سجل الإشارات</h3><div class="log-list">';
+ (s.clueLog||[]).forEach((x,i)=>{html+='<div class="log-item"><i>'+(i+1)+'</i><p>الجولة '+x.round+': '+safe(x.message)+'</p></div>'});
+ if(!(s.clueLog||[]).length)html+='<p style="font-size:11px;color:#9eacbd">لا توجد إشارات حتى الآن.</p>';
+ html+='</div></div></div><aside class="side-panel"><h4>أدوار المطاردة</h4><div class="side-player"><span>العميل السري</span><b>'+playerName(agent)+'</b></div><div class="side-player"><span>المطارد</span><b>'+playerName(hunter)+'</b></div><h4 style="margin-top:18px">قواعد المدينة</h4><div class="side-player"><span>عدد الأحياء</span><b>9</b></div><div class="side-player"><span>عدد الجولات</span><b>5</b></div><div class="side-player"><span>حركة العميل</span><b>حي مجاور</b></div><div class="side-player"><span>فوز المطارد</span><b>إصابة دقيقة</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">العميل يكسب إذا نجا من خمس عمليات تفتيش. المطارد يكسب إذا اختار موقع العميل بالضبط.</p></aside></div>';
+ $('gameContent').innerHTML=html;
+ document.querySelectorAll('[data-agent-move]').forEach(b=>b.onclick=()=>agentMove(b.dataset.agentMove));
+ document.querySelectorAll('[data-agent-scan]').forEach(b=>b.onclick=()=>agentScan(b.dataset.agentScan));
+}
+function restoreAgentLocation(){
+ if(!room||room.state?.mode!=='agent'||myRole()!=='agent')return;
+ try{localAgentLocation=JSON.parse(localStorage.getItem(secretKey('agent-location'))||'null')}catch{localAgentLocation=null}
+}
+async function agentMove(districtId){
+ if(myRole()!=='agent')return;
+ const chosen=districts.find(x=>x.id===districtId);if(!chosen)return;
+ if(localAgentLocation&&Math.abs(localAgentLocation.x-chosen.x)+Math.abs(localAgentLocation.y-chosen.y)!==1){toast('لازم تتحرك لحي ملاصق لمكانك السابق.');return}
+ const salt=uid();localAgentLocation=chosen;localStorage.setItem(secretKey('agent-location'),JSON.stringify(chosen));localStorage.setItem(secretKey('agent-salt'),salt);
+ const hash=await hashText(room.id+'|'+me()+'|'+salt+'|'+chosen.id);
+ try{await mutateState(s=>{if(s.phase==='finished'||s.agentId!==me()||s.scan)return false;s.agentCommit={round:s.round,hash:hash,ready:true};s.phase='scan'});toast('حركتك اتأمنت. مكانك مخفي.')}catch(e){toast(e.message)}
+}
+async function agentScan(districtId){
+ if(myRole()!=='hunter')return;
+ const d=districts.find(x=>x.id===districtId);if(!d)return;
+ try{await mutateState(s=>{if(!s.agentCommit?.ready||s.scan||s.phase==='finished'||(s.clueLog||[]).some(x=>x.scan===districtId))return false;s.scan={round:s.round,district:districtId,by:me(),at:new Date().toISOString()};s.phase='resolving'});toast('تم إرسال التفتيش. انتظر نتيجة العميل.')}catch(e){toast(e.message)}
+}
+async function resolvePendingAgent(){
+ if(!room||room.state?.mode!=='agent'||myRole()!=='agent')return;
+ const s=room.state;if(!s.scan||s.scan.round!==s.round||s.agentId!==me()||resolving.has('agent-'+s.round))return;
+ const loc=localAgentLocation;if(!loc){restoreAgentLocation();if(!localAgentLocation){toast('موقعك السري غير موجود على هذا الجهاز.');return}}
+ resolving.add('agent-'+s.round);
+ try{
+  const found=loc.id===s.scan.district;
+  const target=districts.find(x=>x.id===s.scan.district);
+  const distance=Math.abs(loc.x-target.x)+Math.abs(loc.y-target.y);
+  let message=found?'تم العثور على العميل في '+target.name+'.':distance===1?'التفتيش أخطأ، لكن الأثر قريب جدًا من المنطقة التي اختارها المطارد.':distance===2?'التفتيش بعيد خطوة أو خطوتين عن أثر العميل.':'لا يوجد أثر قريب. العميل في جهة أخرى من المدينة.';
+  await mutateState(st=>{
+   if(!st.scan||st.scan.round!==st.round||st.clueLog?.some(x=>x.round===st.round))return false;
+   st.clueLog=st.clueLog||[];st.clueLog.push({round:st.round,scan:st.scan.district,message:message,found:found});
+   if(found){st.phase='finished';st.winnerId=st.hunterId;st.scores[st.hunterId]=(st.scores[st.hunterId]||0)+250}
+   else if(st.round>=st.maxRounds){st.phase='finished';st.winnerId=st.agentId;st.scores[st.agentId]=(st.scores[st.agentId]||0)+250}
+   else{st.round++;st.agentCommit=null;st.scan=null;st.phase='move'}
+  },st=>({status:st.phase==='finished'?'finished':'playing',winner_id:st.winnerId||null}));
+ }catch(e){toast(e.message)}finally{resolving.delete('agent-'+s.round)}
+}
+function resolvePendingAgentScan(){return resolvePendingAgent()}
+function resolvePending(){
+ if(!room)return;
+ if(room.state?.mode==='cipher')resolvePendingCodeSafe();
+ if(room.state?.mode==='agent')resolvePendingAgentScan();
+}
+function resolvePendingCodeSafe(){resolvePending().catch(()=>{})}
+function updateClock(){}
+function renderRoomSafe(){try{renderRoom()}catch(e){console.error(e);toast('تعذر تحديث واجهة الغرفة.')}}
+async function loadProfile(){
+ const {data:{user:current},error}=await db.auth.getUser();
+ if(error)throw error;
+ if(!current){$('authWall').classList.add('open');return false}
+ user=current;
+ const {data:row}=await db.from('lames_profiles').select('display_name,username,avatar_url').eq('id',user.id).maybeSingle();
+ profile=row||{display_name:user.user_metadata?.display_name||user.user_metadata?.username||'لاعب لميس'};
+ const name=profile.display_name||profile.username||'لاعب لميس';
+ $('userName').textContent=name;$('userAvatar').textContent=name.slice(0,1).toUpperCase();
+ if(profile.avatar_url){$('userAvatar').style.backgroundImage='url('+JSON.stringify(profile.avatar_url)+')';$('userAvatar').style.backgroundSize='cover';$('userAvatar').textContent=''}
+ $('authWall').classList.remove('open');setConnection(true,'متصل بحساب لميس');return true;
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>createRoom(b.dataset.mode)));
+$('joinRoomBtn').onclick=()=>joinRoom($('joinCode').value);
+$('joinCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''));
+$('copyRoomCode').onclick=()=>room&&copyText(room.room_code);
+$('copyInvite').onclick=()=>room&&copyText(inviteUrl());
+$('leaveRoom').onclick=showHome;
+$('backHome').onclick=()=>room?showHome():location.href='./index.html';
+$('joinCode').addEventListener('keydown',e=>{if(e.key==='Enter')joinRoom($('joinCode').value)});
+window.addEventListener('beforeunload',()=>{if(roomChannel)db.removeChannel(roomChannel)});
+async function boot(){
+ try{
+  const ok=await loadProfile();if(!ok)return;
+  db.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'||!session){user=null;$('authWall').classList.add('open');setConnection(false,'غير متصل')}});
+  const params=new URLSearchParams(location.search);const code=params.get('room');if(code){$('joinCode').value=code.toUpperCase();joinRoom(code)}
+ }catch(e){console.error(e);setConnection(false,'تعذر الاتصال');toast(e.message||'تعذر تحميل حساب لميس.')}
+}
+boot();
+</script>
+</body>
+</html>
