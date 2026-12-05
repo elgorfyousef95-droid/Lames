@@ -403,7 +403,7 @@ function renderRoom(){
  const s=room.state||{};
  $('bannerTitle').textContent=s.phase==='finished'?'انتهت المواجهة':s.phase==='waiting'?'الغرفة جاهزة — في انتظار المنافس':'المواجهة شغالة';
  $('bannerText').textContent=s.phase==='waiting'?'ابعت كود الغرفة أو رابط الدعوة للاعب الثاني.':s.phase==='finished'?'شوف النتيجة النهائية وسجل الجولة.':'كل حركة بتتسجل مباشرة بين الجهازين.';
- if(!room.guest_id){$('gameContent').innerHTML='<div class="waiting-box"><div class="waiting-ring">⌘</div><h3>مستنيين اللاعب الثاني</h3><p>الغرفة اتعملت بنجاح. شارك الكود اللي فوق مع صاحبك، أول ما يدخل هتبدأ اللعبة تلقائيًا.</p><button class="primary" onclick="document.getElementById(\\'copyInvite\\').click()">نسخ رابط الدعوة</button></div>';return}
+ if(!room.guest_id){$('gameContent').innerHTML='<div class="waiting-box"><div class="waiting-ring">⌘</div><h3>مستنيين اللاعب الثاني</h3><p>الغرفة اتعملت بنجاح. شارك الكود اللي فوق مع صاحبك، أول ما يدخل هتبدأ اللعبة تلقائيًا.</p><button class="primary" onclick="document.getElementById(&quot;copyInvite&quot;).click()">نسخ رابط الدعوة</button></div>';return}
  if(s.phase==='finished'){renderFinished();return}
  if(s.mode==='case')renderCase();
  else if(s.mode==='cipher')renderCipher();
@@ -415,7 +415,7 @@ function renderFinished(){
  if(s.mode==='agent')title=winner?(winner===s.agentId?'العميل هرب من المدينة':'المطارد قبض على العميل'):'المطاردة انتهت بالتعادل';
  if(s.mode==='cipher'&&s.winnerId)title=playerName(winner)+' كسر الشفرة';
  if(s.mode==='case'&&s.winnerId)title=playerName(winner)+' حل القضية أولًا';
- $('gameContent').innerHTML='<div class="result-banner"><div class="trophy">✦</div><h2>'+safe(title)+'</h2><p>النتيجة النهائية محفوظة في غرفة لميس. تقدروا تبدأوا مواجهة جديدة من الصفحة الرئيسية.</p></div><div class="panel-card"><div class="kicker">FINAL SCORE</div><div class="players-bar"><div class="player-box"><small>'+playerName(room.host_id)+'</small><strong>'+(score[room.host_id]||0)+' نقطة</strong></div><div class="vs">VS</div><div class="player-box"><small>'+playerName(room.guest_id)+'</small><strong>'+(score[room.guest_id]||0)+' نقطة</strong></div></div><button class="primary" onclick="document.getElementById(\\'leaveRoom\\').click()">العودة إلى الألعاب</button></div>';
+ $('gameContent').innerHTML='<div class="result-banner"><div class="trophy">✦</div><h2>'+safe(title)+'</h2><p>النتيجة النهائية محفوظة في غرفة لميس. تقدروا تبدأوا مواجهة جديدة من الصفحة الرئيسية.</p></div><div class="panel-card"><div class="kicker">FINAL SCORE</div><div class="players-bar"><div class="player-box"><small>'+playerName(room.host_id)+'</small><strong>'+(score[room.host_id]||0)+' نقطة</strong></div><div class="vs">VS</div><div class="player-box"><small>'+playerName(room.guest_id)+'</small><strong>'+(score[room.guest_id]||0)+' نقطة</strong></div></div><button class="primary" onclick="document.getElementById(&quot;leaveRoom&quot;).click()">العودة إلى الألعاب</button></div>';
 }
 function renderCase(){
  const s=room.state,file=caseFile(),id=me(),mine=s.evidence?.[id]||[],links=s.links?.[id]||[],verdict=s.verdicts?.[id];
