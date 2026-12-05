@@ -505,7 +505,7 @@ async function sendGuess(){
  try{await mutateState(s=>{if(s.phase!=='playing'||s.turnUserId!==me()||(s.guessCounts?.[me()]||0)>=8)return false;s.guesses=s.guesses||[];s.guesses.push({id:uid(),by:me(),target:otherId(),guess:guess,status:'pending',at:new Date().toISOString()})});toast('وصل التخمين. مستني تحليل الجهاز الثاني.')}catch(e){toast(e.message)}
 }
 function scoreGuess(secret,guess){let bulls=0,cows=0;for(let i=0;i<4;i++){if(secret[i]===guess[i])bulls++;else if(secret.includes(guess[i]))cows++}return{bulls,cows}}
-async function resolvePending(){
+async function resolvePendingCodeGuess(){
  if(!room||room.state?.mode!=='cipher'||room.state.phase!=='playing')return;
  const pending=(room.state.guesses||[]).find(g=>g.status==='pending'&&g.target===me());
  if(!pending||resolving.has(pending.id))return;
@@ -584,10 +584,9 @@ async function resolvePendingAgent(){
 function resolvePendingAgentScan(){return resolvePendingAgent()}
 function resolvePending(){
  if(!room)return;
- if(room.state?.mode==='cipher')resolvePendingCodeSafe();
- if(room.state?.mode==='agent')resolvePendingAgentScan();
+ if(room.state?.mode==='cipher')resolvePendingCodeGuess().catch(()=>{});
+ if(room.state?.mode==='agent')resolvePendingAgentScan().catch(()=>{});
 }
-function resolvePendingCodeSafe(){resolvePending().catch(()=>{})}
 function updateClock(){}
 function renderRoomSafe(){try{renderRoom()}catch(e){console.error(e);toast('تعذر تحديث واجهة الغرفة.')}}
 async function loadProfile(){
