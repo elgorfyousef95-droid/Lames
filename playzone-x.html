@@ -452,7 +452,7 @@ async function attachRoom(row){
  const {data:latest}=await db.from('lames_game_rooms').select('*').eq('id',row.id).maybeSingle();
  if(latest){room=latest;if(room.state?.mode==='case')await loadCaseProgress();renderRoom();resolvePending()}
  if(room.state?.mode==='cipher')restoreCodePrompt();
- if(room.state?.mode==='agent')restoreAgentLocation();
+ if(room.state?.mode==='agent'){restoreAgentLocation();renderRoom()}
  resolvePending();
  if(ticker)clearInterval(ticker);ticker=setInterval(()=>{if(room)updateClock()},1000);
 }
