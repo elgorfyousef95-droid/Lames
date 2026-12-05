@@ -81,6 +81,9 @@ a{color:inherit;text-decoration:none}
 .stats-intro small,.stats-item small{font-size:9px;letter-spacing:2px;color:#aeb9c7}
 .stats-intro b{font-size:16px;color:#f4dfb3}.stats-intro span{font-size:10px;color:#94a4b7}
 .stats-item{border-right:1px solid #ffffff19}.stats-item b{font:800 28px "Playfair Display",serif;color:var(--gold)}
+.verdict-result,.result-detail{border:1px solid #e9c47a3b;border-radius:16px;padding:16px;background:#e9c47a0c;margin-top:15px}.verdict-result b,.result-detail b{color:#f0d49c;font-size:14px}.verdict-result p,.result-detail p{color:#d6deea;font-size:12px;line-height:2;margin:7px 0}.verdict-result.correct{border-color:#58d4a477;background:#58d4a410}.verdict-result.incorrect{border-color:#e18a7b77;background:#e18a7b10}.proof-status{font-size:11px;color:#e8c47a;margin-top:9px}.proof-status.proof-valid{color:#6dd9b0}
+.code-progress{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}.code-progress>div{border:1px solid #ffffff20;border-radius:13px;padding:12px;background:#ffffff07;display:flex;flex-direction:column;gap:4px}.code-progress small{color:#aab8c8;font-size:10px}.code-progress b{color:#e9c47a;font-size:18px}.code-progress span{font-size:10px;color:#b8c4d2}
+@media(max-width:520px){.code-progress{grid-template-columns:1fr}}
 .case-library{margin:35px 0 42px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:0 0 18px}.section-head small{color:var(--gold);font-size:9px;letter-spacing:3px;font-weight:900}.section-head h2{margin:5px 0;font-size:clamp(23px,4vw,34px)}.section-head p{margin:0;color:var(--muted);font-size:11px;line-height:1.9}.library-count{color:#e9c47a;border:1px solid #e9c47a55;border-radius:999px;padding:8px 13px;font-size:10px;white-space:nowrap}
 .case-library-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .case-tile{position:relative;min-height:190px;overflow:hidden;text-align:right;border:1px solid #ffffff24;border-radius:20px;padding:18px;background:#111b28;color:#f6f2e9;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;transition:.25s}
@@ -500,12 +503,40 @@ function renderRoom(){
  else if(s.mode==='agent')renderAgent();
 }
 function renderFinished(){
- const s=room.state||{},winner=s.winnerId,score=s.scores||{};
- let title=winner?playerName(winner)+' كسب الجولة':'تعادل مستحق';
- if(s.mode==='agent')title=winner?(winner===s.agentId?'العميل هرب من المدينة':'المطارد قبض على العميل'):'المطاردة انتهت بالتعادل';
- if(s.mode==='cipher'&&s.winnerId)title=playerName(winner)+' كسر الشفرة';
- if(s.mode==='case'&&s.winnerId)title=playerName(winner)+' حل القضية أولًا';
- $('gameContent').innerHTML='<div class="result-banner"><div class="trophy">✦</div><h2>'+safe(title)+'</h2><p>النتيجة النهائية محفوظة في غرفة لميس. تقدروا تبدأوا مواجهة جديدة من الصفحة الرئيسية.</p></div><div class="panel-card"><div class="kicker">FINAL SCORE</div><div class="players-bar"><div class="player-box"><small>'+playerName(room.host_id)+'</small><strong>'+(score[room.host_id]||0)+' نقطة</strong></div><div class="vs">VS</div><div class="player-box"><small>'+playerName(room.guest_id)+'</small><strong>'+(score[room.guest_id]||0)+' نقطة</strong></div></div><button class="primary" onclick="document.getElementById(&quot;leaveRoom&quot;).click()">العودة إلى الألعاب</button></div>';
+ const st=room.state||{},winner=st.winnerId,score=st.scores||{};
+ let title=winner?playerName(winner)+' كسب المواجهة':'تعادل مستحق';
+ if(st.mode==='agent')title=winner?(winner===st.agentId?'العميل هرب من المدينة':'المطارد قبض على العميل'):'المطاردة انتهت بالتعادل';
+ if(st.mode==='cipher'&&winner)title=playerName(winner)+' كسر الشفرة';
+ if(st.mode==='case'&&winner)title=playerName(winner)+' حل القضية بتقييم أعلى';
+ let detail='';
+ if(st.mode==='case'&&caseProgress?.submitted){
+  detail='<div class="result-detail"><b>'+(caseProgress.is_correct?'استنتاجك صحيح':'استنتاجك غير صحيح')+' · '+caseProgress.points+' نقطة</b><p>'+safe(caseProgress.explanation_ar||'تم حفظ نتيجة القضية.')+'</p></div>';
+ }
+ if(st.mode==='cipher'){
+  const solved=st.solvedBy||{},max=st.maxAttempts||10;
+  detail='<div class="result-detail"><b>نتيجة تحليل الشفرة</b><p>'+safe(playerName(room.host_id))+': '+(solved[room.host_id]?'كشف الرمز في '+solved[room.host_id]+' محاولة':'لم يكشف الرمز خلال '+max+' محاولات')+'</p><p>'+safe(playerName(room.guest_id))+': '+(solved[room.guest_id]?'كشف الرمز في '+solved[room.guest_id]+' محاولة':'لم يكشف الرمز خلال '+max+' محاولات')+'</p></div>';
+ }
+ if(st.mode==='agent'){
+  const reveal=st.agentReveal||[],mapDistricts=roomDistricts();
+  detail='<div class="result-detail"><b>مسار العميل بعد انتهاء المطاردة</b><p>'+(reveal.length?reveal.map(x=>{const d=mapDistricts.find(z=>z.id===x.district);return 'الجولة '+x.round+': '+safe(d?.name||x.district)}).join(' ← '):'لم يتوفر سجل الحركة على هذا الجهاز.')+'</p><div id="agentProof" class="proof-status">جاري التحقق من بصمات الحركة…</div></div>';
+ }
+ $('gameContent').innerHTML='<div class="result-banner"><div class="trophy">✦</div><h2>'+safe(title)+'</h2><p>تم إنهاء المواجهة وحفظ نتيجتها وإحصائيات اللاعبين في قاعدة بيانات لميس.</p></div><div class="panel-card"><div class="kicker">FINAL SCORE</div><div class="players-bar"><div class="player-box"><small>'+playerName(room.host_id)+'</small><strong>'+(score[room.host_id]||0)+' نقطة</strong></div><div class="vs">VS</div><div class="player-box"><small>'+playerName(room.guest_id)+'</small><strong>'+(score[room.guest_id]||0)+' نقطة</strong></div></div>'+detail+'<div class="action-row"><button class="primary" id="returnPlayzone">العودة إلى ساحة الألعاب</button></div></div>';
+ if($('returnPlayzone'))$('returnPlayzone').onclick=showHome;
+ if(st.mode==='agent')verifyAgentProof().catch(()=>{if($('agentProof'))$('agentProof').textContent='تعذر التحقق من سجل الحركة.'});
+}
+async function verifyAgentProof(){
+ if(!room||room.state?.mode!=='agent')return;
+ const commits=room.state.agentCommitHistory||[],reveals=room.state.agentReveal||[];
+ if(!reveals.length){if($('agentProof'))$('agentProof').textContent='سجل الحركة غير متاح للتحقق.';return}
+ let valid=true;
+ for(const reveal of reveals){
+  const commit=commits.find(x=>x.round===reveal.round);
+  if(!commit){valid=false;break}
+  const digest=await hashText(room.id+'|'+room.state.agentId+'|'+reveal.salt+'|'+reveal.district);
+  if(digest!==commit.hash||reveal.salt!==commit.salt){valid=false;break}
+ }
+ if($('agentProof'))$('agentProof').textContent=valid?'تم التحقق من جميع بصمات الحركة — السجل مطابق.':'تحذير: تعذر مطابقة إحدى حركات العميل.';
+ $('agentProof')?.classList.toggle('proof-valid',valid);
 }
 function renderCase(){
  const st=room.state||{},file=caseFile();
