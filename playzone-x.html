@@ -769,7 +769,7 @@ async function loadProfile(){
  if(profile.avatar_url){$('userAvatar').style.backgroundImage='url('+JSON.stringify(profile.avatar_url)+')';$('userAvatar').style.backgroundSize='cover';$('userAvatar').textContent=''}
  $('authWall').classList.remove('open');setConnection(true,'متصل بحساب لميس');return true;
 }
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>createRoom(b.dataset.mode)));
+document.querySelectorAll('[data-mode]').forEach(b=>{b.disabled=true;b.addEventListener('click',()=>createRoom(b.dataset.mode))});
 $('joinRoomBtn').onclick=()=>joinRoom($('joinCode').value);
 $('joinCode').addEventListener('input',e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,''));
 $('copyRoomCode').onclick=()=>room&&copyText(room.room_code);
