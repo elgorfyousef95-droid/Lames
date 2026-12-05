@@ -1783,7 +1783,7 @@ async function lgRefreshMatch(){
  const host=lg('lamesActiveMatch');
  if(match.status==='waiting'){
   host.innerHTML='<div class="lames-match-top"><h3>غرفة '+lgEsc(match.game_key)+'</h3><span class="lames-match-code">'+lgEsc(match.room_code)+'</span></div><div class="lames-match-body"><div class="lames-match-finish"><h2>مستنيين اللاعب الثاني</h2><p>ابعت كود الغرفة ده للحساب الثاني عشان يدخل معاك.<br><strong style="font-size:28px;letter-spacing:6px;color:#8de9ca">'+lgEsc(match.room_code)+'</strong></p><button class="lames-game-btn" id="lgCopyRoomCode">نسخ كود الغرفة</button></div></div>';
-  lg('lgCopyRoomCode')?.addEventListener('click',()=>{navigator.clipboard?.writeText(match.room_code);lgToast('تم نسخ كود الغرفة')});
+  lg('lgCopyRoomCode')?.addEventListener('click',()=>{if(navigator.clipboard?.writeText)navigator.clipboard.writeText(match.room_code).then(()=>lgToast('تم نسخ كود الغرفة')).catch(()=>lgToast('تعذر النسخ من المتصفح'));else lgToast('كود الغرفة: '+match.room_code)});
   return;
  }
  if(match.status==='finished'){
@@ -1819,7 +1819,7 @@ function lgStartTimer(match){
  const tick=async()=>{
   const remaining=Math.max(0,Math.ceil((new Date(match.question_deadline).getTime()-Date.now())/1000));
   const el=lg('lgQuestionTimer');if(el)el.textContent=remaining;
-  if(remaining<=0){clearInterval(lgTimer);lgTimer=null;const {data,error}=await lamesGameDb.rpc('lames_advance_game_question',{p_match_id:match.id});if(error&& !String(error.message).includes(''))console.warn(error);await lgRefreshMatch()}
+  if(remaining<=0){clearInterval(lgTimer);lgTimer=null;const {data,error}=await lamesGameDb.rpc('lames_advance_game_question',{p_match_id:match.id});if(error)console.warn('advance question:',error.message);await lgRefreshMatch()}
  };
  tick();lgTimer=setInterval(tick,300);
 }
@@ -1851,7 +1851,7 @@ async function lgInit(){
  const {data,error}=await lamesGameDb.auth.getSession();
  if(error){lgNotifyStatus('تعذر التحقق من جلسة لميس');return}
  lgSession=data.session;
- lamesGameDb.auth.onAuthStateChange((_event,session)=>{lgSession=session;if(!session){lgNotifyStatus('افتح لميس بحسابك الحالي للعب');lg('lamesGameCatalog').innerHTML='<div class="lames-game-empty">افتح لميس بحسابك الحالي للعب. لا تحتاج إلى تسجيل جديد.</div>'}});
+ lamesGameDb.auth.onAuthStateChange((_event,session)=>{lgSession=session;if(!session){lgClearMatchChannel();lgMatch=null;lgNotifyStatus('افتح لميس بحسابك الحالي للعب');lg('lamesGameCatalog').innerHTML='<div class="lames-game-empty">افتح لميس بحسابك الحالي للعب. لا تحتاج إلى تسجيل جديد.</div>'}});
  if(!lgSession){lgNotifyStatus('في انتظار حساب لميس');lg('lamesGameCatalog').innerHTML='<div class="lames-game-empty">افتح لميس بحسابك الحالي للعب. لا يوجد تسجيل دخول منفصل للألعاب.</div>';return}
  lgNotifyStatus('متصل بحساب لميس');
  await lgLoadCatalog();await lgLoadStats();
