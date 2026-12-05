@@ -695,27 +695,28 @@ async function resolvePendingCodeGuess(){
  }catch(e){toast(e.message)}finally{resolving.delete(pending.id)}
 }
 function renderAgent(){
- const s=room.state,id=me(),agent=s.agentId,hunter=s.hunterId,role=myRole(),isAgent=role==='agent',finished=s.phase==='finished',loc=localAgentLocation;
+ const st=room.state,id=me(),agent=st.agentId,hunter=st.hunterId,role=myRole(),isAgent=role==='agent',finished=st.phase==='finished',loc=localAgentLocation,mapDistricts=roomDistricts();
+ const map=agentMaps.find(x=>x.key===st.mapKey);
  let html='<div class="game-layout"><div class="game-main">';
- html+='<div class="panel-card"><div class="kicker">NIGHT CITY · ROUND '+s.round+' / '+s.maxRounds+'</div><h3>'+(isAgent?'أنت العميل — تحرك من غير ما تتكشف':'أنت المطارد — حدد مكان العميل')+'</h3><p>'+(isAgent?'اختار مكانك السري. بعد كل محاولة من المطارد، لازم تتحرك لحي مجاور قبل الجولة التالية. موقعك الحقيقي لا يظهر على الخريطة المشتركة.':'العميل بيتحرك سرًا بين الأحياء. اختار حي واحد للتفتيش في كل جولة، واستفد من إشارات القرب والبعد اللي هتظهر بعد التفتيش.')+'</p><div class="action-row"><span class="evidence-pill">دورك: '+(isAgent?'الاختباء والحركة':'التفتيش')+'</span><span class="evidence-pill">الجولات المتبقية: '+Math.max(0,s.maxRounds-s.round+1)+'</span></div></div>';
+ html+='<div class="panel-card"><div class="kicker">NIGHT CITY · '+safe(map?.title||st.mapTitle||'خريطة المطاردة')+' · ROUND '+st.round+' / '+st.maxRounds+'</div><h3>'+(isAgent?'أنت العميل — تحرك من غير ما تتكشف':'أنت المطارد — حدد مكان العميل')+'</h3><p>'+(isAgent?'اختر حيًا سريًا. بعد كل تفتيش، تحرك إلى حي مجاور قبل الجولة التالية. موقعك الحقيقي لا يظهر للمطارد حتى تنتهي المباراة.':'العميل يتحرك سرًا بين الأحياء. اختر حيًا واحدًا للتفتيش في كل جولة، ثم استخدم إشارة المسافة لتضييق الاحتمالات.')+'</p><div class="action-row"><span class="evidence-pill">دورك: '+(isAgent?'الاختباء والحركة':'التفتيش')+'</span><span class="evidence-pill">الجولات المتبقية: '+Math.max(0,st.maxRounds-st.round+1)+'</span><span class="evidence-pill">الخريطة: '+safe(map?.title||'مدينة الليل')+'</span></div></div>';
  if(isAgent){
-  const pending=s.agentCommit?.round===s.round&&s.agentCommit?.ready;
-  const allowed=loc?districts.filter(d=>Math.abs(d.x-loc.x)+Math.abs(d.y-loc.y)===1):districts;
-  html+='<div class="panel-card"><div class="kicker">PRIVATE MOVEMENT</div><h3>'+(pending?'أنت مختبئ في مكانك الحالي':'اختر الحي السري التالي')+'</h3><p>'+(pending?'الموقع متخزن عندك فقط. انتظر المطارد يختار مكان التفتيش.':'اختار أي حي في أول جولة، وبعدها اتحرك لحي ملاصق لمكانك السابق.')+'</p><div class="map-grid">';
-  districts.forEach(d=>{const ok=allowed.some(x=>x.id===d.id);html+='<button class="district '+(!ok?'disabled ':'')+(loc?.id===d.id?'selected':'')+'" data-agent-move="'+d.id+'" '+(!ok||pending?'disabled':'')+'><b>'+d.name+'</b><small>'+d.sub+'</small></button>'});
-  html+='</div><div class="feedback" id="agentFeedback">'+(pending?'تم تأمين الحركة. موقعك غير ظاهر للمطارد.':'اختار مكانك، وخلي بالك من الأحياء اللي اتفتشت قبل كده.')+'</div></div>';
+  const pending=st.agentCommit?.round===st.round&&st.agentCommit?.ready;
+  const allowed=loc?mapDistricts.filter(d=>Math.abs(d.x-loc.x)+Math.abs(d.y-loc.y)===1):mapDistricts;
+  html+='<div class="panel-card"><div class="kicker">PRIVATE MOVEMENT</div><h3>'+(pending?'أنت مختبئ في مكانك الحالي':'اختر الحي السري التالي')+'</h3><p>'+(pending?'تم تأمين الحركة. انتظر التفتيش؛ لا يمكن تغيير الموقع في هذه الجولة.':'في أول جولة اختر أي حي، وبعدها تحرك خطوة واحدة إلى حي متصل أفقيًا أو رأسيًا.')+'</p><div class="map-grid">';
+  mapDistricts.forEach(d=>{const ok=allowed.some(x=>x.id===d.id);html+='<button class="district '+(!ok?'disabled ':'')+(loc?.id===d.id?'selected':'')+'" data-agent-move="'+safe(d.id)+'" '+(!ok||pending||finished?'disabled':'')+'><b>'+safe(d.name)+'</b><small>'+safe(d.sub)+'</small></button>'});
+  html+='</div><div class="feedback">'+(pending?'حركتك اتسجلت ببصمة مشفرة. موقعك لا يظهر على خريطة المطارد.':'اختر مسارك بعناية؛ الرجوع إلى حي مجاور مسموح لكن كل خطوة تترك أثرًا.')+'</div></div>';
  }else{
-  html+='<div class="panel-card"><div class="kicker">CITY SEARCH MAP</div><h3>'+(s.agentCommit?.ready?'اختار الحي اللي هتفتشه':'العميل بيجهز حركته')+'</h3><p>'+(s.agentCommit?.ready?'حدد حيًا واحدًا. مش هتقدر تغيّر اختيارك بعد الإرسال.':'انتظر العميل يختار مكانه السري.')+'</p><div class="map-grid">';
-  districts.forEach(d=>{const scanned=(s.clueLog||[]).some(x=>x.scan===d.id);html+='<button class="district '+(scanned?'disabled ':'')+'" data-agent-scan="'+d.id+'" '+(!s.agentCommit?.ready||s.scan||scanned?'disabled':'')+'><b>'+d.name+'</b><small>'+(scanned?'تم تفتيشه':'اضغط للتفتيش')+'</small></button>'});
-  html+='</div><div class="feedback">'+(s.scan?'تم إرسال التفتيش. انتظر نتيجة المطاردة.':s.agentCommit?.ready?'اختار حيًا واحدًا للتفتيش.':'العميل لم يثبت مكانه بعد.')+'</div></div>';
+  html+='<div class="panel-card"><div class="kicker">CITY SEARCH MAP</div><h3>'+(st.agentCommit?.ready?'اختر حي التفتيش':'العميل يجهز حركته السرية')+'</h3><p>'+(st.agentCommit?.ready?'لديك تفتيش واحد في الجولة. اختر بدقة؛ لا يمكنك إعادة تفتيش الحي نفسه.':'انتظر العميل حتى يثبت حركته المشفرة.')+'</p><div class="map-grid">';
+  mapDistricts.forEach(d=>{const scanned=(st.clueLog||[]).some(x=>x.scan===d.id);html+='<button class="district '+(scanned?'disabled ':'')+'" data-agent-scan="'+safe(d.id)+'" '+(!st.agentCommit?.ready||st.scan||scanned||finished?'disabled':'')+'><b>'+safe(d.name)+'</b><small>'+(scanned?'تم تفتيشه':'اضغط للتفتيش')+'</small></button>'});
+  html+='</div><div class="feedback">'+(st.scan?'تم إرسال التفتيش. انتظر إشارة الجولة.':st.agentCommit?.ready?'اختار حيًا واحدًا للتفتيش.':'العميل لم يثبت مكانه بعد.')+'</div></div>';
  }
  html+='<div class="panel-card"><div class="kicker">FIELD INTELLIGENCE</div><h3>سجل الإشارات</h3><div class="log-list">';
- (s.clueLog||[]).forEach((x,i)=>{html+='<div class="log-item"><i>'+(i+1)+'</i><p>الجولة '+x.round+': '+safe(x.message)+'</p></div>'});
- if(!(s.clueLog||[]).length)html+='<p style="font-size:11px;color:#9eacbd">لا توجد إشارات حتى الآن.</p>';
- html+='</div></div></div><aside class="side-panel"><h4>أدوار المطاردة</h4><div class="side-player"><span>العميل السري</span><b>'+playerName(agent)+'</b></div><div class="side-player"><span>المطارد</span><b>'+playerName(hunter)+'</b></div><h4 style="margin-top:18px">قواعد المدينة</h4><div class="side-player"><span>عدد الأحياء</span><b>9</b></div><div class="side-player"><span>عدد الجولات</span><b>5</b></div><div class="side-player"><span>حركة العميل</span><b>حي مجاور</b></div><div class="side-player"><span>فوز المطارد</span><b>إصابة دقيقة</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">العميل يكسب إذا نجا من خمس عمليات تفتيش. المطارد يكسب إذا اختار موقع العميل بالضبط.</p></aside></div>';
+ (st.clueLog||[]).forEach((x,i)=>{html+='<div class="log-item"><i>'+(i+1)+'</i><p>الجولة '+x.round+': '+safe(x.message)+'</p></div>'});
+ if(!(st.clueLog||[]).length)html+='<p class="notice">لا توجد إشارات حتى الآن.</p>';
+ html+='</div></div></div><aside class="side-panel"><h4>أدوار المطاردة</h4><div class="side-player"><span>العميل السري</span><b>'+playerName(agent)+'</b></div><div class="side-player"><span>المطارد</span><b>'+playerName(hunter)+'</b></div><h4 style="margin-top:18px">قواعد الخريطة</h4><div class="side-player"><span>عدد الأحياء</span><b>'+mapDistricts.length+'</b></div><div class="side-player"><span>عدد الجولات</span><b>'+st.maxRounds+'</b></div><div class="side-player"><span>حركة العميل</span><b>حي متصل</b></div><div class="side-player"><span>فرصة المطارد</span><b>تفتيش واحد/جولة</b></div><p style="font-size:10px;color:#9eacbd;line-height:1.9;margin-top:12px">العميل يكسب إذا نجا من جميع الجولات. المطارد يكسب إذا اختار موقع العميل بالضبط. تُكشف خريطة الحركة بعد انتهاء المباراة.</p></aside></div>';
  $('gameContent').innerHTML=html;
- document.querySelectorAll('[data-agent-move]').forEach(b=>b.onclick=()=>agentMove(b.dataset.agentMove));
- document.querySelectorAll('[data-agent-scan]').forEach(b=>b.onclick=()=>agentScan(b.dataset.agentScan));
+ document.querySelectorAll('[data-agent-move]').forEach(btn=>btn.onclick=()=>agentMove(btn.dataset.agentMove));
+ document.querySelectorAll('[data-agent-scan]').forEach(btn=>btn.onclick=()=>agentScan(btn.dataset.agentScan));
 }
 function restoreAgentLocation(){
  if(!room||room.state?.mode!=='agent'||myRole()!=='agent')return;
@@ -723,35 +724,56 @@ function restoreAgentLocation(){
 }
 async function agentMove(districtId){
  if(myRole()!=='agent')return;
- const chosen=districts.find(x=>x.id===districtId);if(!chosen)return;
- if(localAgentLocation&&Math.abs(localAgentLocation.x-chosen.x)+Math.abs(localAgentLocation.y-chosen.y)!==1){toast('لازم تتحرك لحي ملاصق لمكانك السابق.');return}
- const salt=uid();localAgentLocation=chosen;localStorage.setItem(secretKey('agent-location'),JSON.stringify(chosen));localStorage.setItem(secretKey('agent-salt'),salt);
+ const chosen=roomDistricts().find(x=>x.id===districtId);if(!chosen)return;
+ if(localAgentLocation&&Math.abs(localAgentLocation.x-chosen.x)+Math.abs(localAgentLocation.y-chosen.y)!==1){toast('لازم تتحرك لحي متصل بمكانك السابق.');return}
+ const salt=uid(),historyKey=secretKey('agent-history');
+ let history=[];try{history=JSON.parse(localStorage.getItem(historyKey)||'[]')}catch{}
+ history.push({round:room.state.round,district:chosen.id,salt});
+ localAgentLocation=chosen;localStorage.setItem(secretKey('agent-location'),JSON.stringify(chosen));localStorage.setItem(historyKey,JSON.stringify(history));
  const hash=await hashText(room.id+'|'+me()+'|'+salt+'|'+chosen.id);
- try{await mutateState(s=>{if(s.phase==='finished'||s.agentId!==me()||s.scan)return false;s.agentCommit={round:s.round,hash:hash,ready:true};s.phase='scan'});toast('حركتك اتأمنت. مكانك مخفي.')}catch(e){toast(e.message)}
+ try{
+  await mutateState(st=>{
+   if(st.phase==='finished'||st.agentId!==me()||st.scan||st.agentCommit?.round===st.round)return false;
+   st.agentCommitHistory=st.agentCommitHistory||[];
+   st.agentCommitHistory.push({round:st.round,hash:hash,salt:salt,ready:true});
+   st.agentCommit={round:st.round,hash:hash,ready:true};st.phase='scan';
+  });
+  toast('حركتك اتأمنت ببصمة مشفرة. موقعك مخفي.');
+ }catch(e){toast(e.message)}
 }
 async function agentScan(districtId){
  if(myRole()!=='hunter')return;
- const d=districts.find(x=>x.id===districtId);if(!d)return;
- try{await mutateState(s=>{if(!s.agentCommit?.ready||s.scan||s.phase==='finished'||(s.clueLog||[]).some(x=>x.scan===districtId))return false;s.scan={round:s.round,district:districtId,by:me(),at:new Date().toISOString()};s.phase='resolving'});toast('تم إرسال التفتيش. انتظر نتيجة العميل.')}catch(e){toast(e.message)}
+ const d=roomDistricts().find(x=>x.id===districtId);if(!d)return;
+ try{
+  await mutateState(st=>{
+   if(!st.agentCommit?.ready||st.scan||st.phase==='finished'||(st.clueLog||[]).some(x=>x.scan===districtId))return false;
+   st.scan={round:st.round,district:districtId,by:me(),at:new Date().toISOString()};st.phase='resolving';
+  });
+  toast('تم إرسال التفتيش. انتظر نتيجة المطاردة.');
+ }catch(e){toast(e.message)}
 }
 async function resolvePendingAgent(){
  if(!room||room.state?.mode!=='agent'||myRole()!=='agent')return;
- const s=room.state;if(!s.scan||s.scan.round!==s.round||s.agentId!==me()||resolving.has('agent-'+s.round))return;
- const loc=localAgentLocation;if(!loc){restoreAgentLocation();if(!localAgentLocation){toast('موقعك السري غير موجود على هذا الجهاز.');return}}
- resolving.add('agent-'+s.round);
+ const st=room.state;
+ if(!st.scan||st.scan.round!==st.round||st.agentId!==me()||resolving.has('agent-'+st.round))return;
+ const loc=localAgentLocation;
+ if(!loc){restoreAgentLocation();if(!localAgentLocation){toast('الموقع السري غير موجود على هذا الجهاز.');return}}
+ const actual=localAgentLocation,mapDistricts=roomDistricts();
+ resolving.add('agent-'+st.round);
  try{
-  const found=loc.id===s.scan.district;
-  const target=districts.find(x=>x.id===s.scan.district);
-  const distance=Math.abs(loc.x-target.x)+Math.abs(loc.y-target.y);
-  let message=found?'تم العثور على العميل في '+target.name+'.':distance===1?'التفتيش أخطأ، لكن الأثر قريب جدًا من المنطقة التي اختارها المطارد.':distance===2?'التفتيش بعيد خطوة أو خطوتين عن أثر العميل.':'لا يوجد أثر قريب. العميل في جهة أخرى من المدينة.';
-  await mutateState(st=>{
-   if(!st.scan||st.scan.round!==st.round||st.clueLog?.some(x=>x.round===st.round))return false;
-   st.clueLog=st.clueLog||[];st.clueLog.push({round:st.round,scan:st.scan.district,message:message,found:found});
-   if(found){st.phase='finished';st.winnerId=st.hunterId;st.scores[st.hunterId]=(st.scores[st.hunterId]||0)+250}
-   else if(st.round>=st.maxRounds){st.phase='finished';st.winnerId=st.agentId;st.scores[st.agentId]=(st.scores[st.agentId]||0)+250}
-   else{st.round++;st.agentCommit=null;st.scan=null;st.phase='move'}
-  },st=>({status:st.phase==='finished'?'finished':'playing',winner_id:st.winnerId||null}));
- }catch(e){toast(e.message)}finally{resolving.delete('agent-'+s.round)}
+  const found=actual.id===st.scan.district,target=mapDistricts.find(x=>x.id===st.scan.district);
+  if(!target)throw new Error('منطقة التفتيش غير موجودة في الخريطة الحالية');
+  const distance=Math.abs(actual.x-target.x)+Math.abs(actual.y-target.y);
+  const message=found?'تم العثور على العميل في '+target.name+'.':distance===1?'التفتيش أخطأ، لكن الأثر قريب جدًا من المنطقة التي اختارها المطارد.':distance===2?'التفتيش بعيد خطوة أو خطوتين عن أثر العميل.':'لا يوجد أثر قريب. العميل في جهة أخرى من المدينة.';
+  let revealed=[];try{revealed=JSON.parse(localStorage.getItem(secretKey('agent-history'))||'[]')}catch{}
+  await mutateState(next=>{
+   if(!next.scan||next.scan.round!==next.round||next.clueLog?.some(x=>x.round===next.round))return false;
+   next.clueLog=next.clueLog||[];next.clueLog.push({round:next.round,scan:next.scan.district,message:message,found:found});
+   if(found){next.phase='finished';next.winnerId=next.hunterId;next.scores[next.hunterId]=(next.scores[next.hunterId]||0)+250;next.agentReveal=revealed}
+   else if(next.round>=next.maxRounds){next.phase='finished';next.winnerId=next.agentId;next.scores[next.agentId]=(next.scores[next.agentId]||0)+250;next.agentReveal=revealed}
+   else{next.round++;next.agentCommit=null;next.scan=null;next.phase='move'}
+  },next=>({status:next.phase==='finished'?'finished':'playing',winner_id:next.winnerId||null}));
+ }catch(e){toast(e.message)}finally{resolving.delete('agent-'+st.round)}
 }
 function resolvePendingAgentScan(){return resolvePendingAgent()}
 function resolvePending(){
