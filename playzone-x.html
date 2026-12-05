@@ -753,7 +753,6 @@ function resolvePending(){
  if(room.state?.mode==='cipher')resolvePendingCodeGuess().catch(()=>{});
  if(room.state?.mode==='agent')resolvePendingAgentScan().catch(()=>{});
 }
-function renderRoomSafe(){try{renderRoom()}catch(e){console.error(e);toast('تعذر تحديث واجهة الغرفة.')}}
 async function loadProfile(){
  const {data:{user:current},error}=await db.auth.getUser();
  if(error)throw error;
